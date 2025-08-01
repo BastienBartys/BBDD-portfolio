@@ -19,7 +19,7 @@ export interface Project {
   name: string;
   description: string;
   tags: string[];
-  icon: ReactNode;
+  iconKey: keyof typeof import('../components/ProjectIcons/ProjectIcons').ProjectIcons;
   color: string;
 }
 

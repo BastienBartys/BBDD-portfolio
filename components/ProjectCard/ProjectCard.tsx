@@ -1,12 +1,13 @@
 import React from 'react';
 import { ProjectCardProps } from '../../types';
+import { ProjectIcons } from '../ProjectIcons/ProjectIcons';
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow duration-200">
       <div className="flex items-center space-x-4 mb-4">
         <div className={`${project.color} rounded-lg p-3 text-white`}>
-          {project.icon}
+          {React.createElement(ProjectIcons[project.iconKey])}
         </div>
         <div className="flex-1">
           <h3 className="text-lg font-semibold text-gray-900 mb-1">

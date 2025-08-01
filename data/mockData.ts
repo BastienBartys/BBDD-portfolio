@@ -1,15 +1,4 @@
 import { ChatSession, ChatMessage, Project } from '../types';
-import { 
-  Send, 
-  MessageCircle, 
-  User, 
-  Folder, 
-  Code, 
-  Palette, 
-  Database, 
-  Globe, 
-  Smartphone 
-} from 'lucide-react';
 
 export const mockChatSessions: ChatSession[] = [
   { 
@@ -38,7 +27,7 @@ export const mockProjects: Project[] = [
     name: "E-Commerce Platform",
     description: "Full-stack online store with payment integration",
     tags: ["React", "Node.js", "MongoDB"],
-    icon: <Globe className="w-8 h-8" />,
+    iconKey: "Globe",
     color: "bg-blue-500"
   },
   {
@@ -46,7 +35,7 @@ export const mockProjects: Project[] = [
     name: "Task Management App",
     description: "Collaborative project management tool",
     tags: ["Next.js", "TypeScript", "Prisma"],
-    icon: <Folder className="w-8 h-8" />,
+    iconKey: "Folder",
     color: "bg-green-500"
   },
   {
@@ -54,7 +43,7 @@ export const mockProjects: Project[] = [
     name: "AI Chat Interface",
     description: "Conversational AI with natural language processing",
     tags: ["Python", "TensorFlow", "FastAPI"],
-    icon: <MessageCircle className="w-8 h-8" />,
+    iconKey: "MessageCircle",
     color: "bg-purple-500"
   },
   {
@@ -62,7 +51,7 @@ export const mockProjects: Project[] = [
     name: "Mobile Weather App",
     description: "Real-time weather tracking with location services",
     tags: ["React Native", "Expo", "Weather API"],
-    icon: <Smartphone className="w-8 h-8" />,
+    iconKey: "Smartphone",
     color: "bg-orange-500"
   },
   {
@@ -70,7 +59,7 @@ export const mockProjects: Project[] = [
     name: "Data Visualization Dashboard",
     description: "Interactive charts and analytics platform",
     tags: ["D3.js", "React", "PostgreSQL"],
-    icon: <Database className="w-8 h-8" />,
+    iconKey: "Database",
     color: "bg-indigo-500"
   },
   {
@@ -78,7 +67,7 @@ export const mockProjects: Project[] = [
     name: "Design System Library",
     description: "Reusable UI components and design tokens",
     tags: ["Storybook", "CSS", "Figma"],
-    icon: <Palette className="w-8 h-8" />,
+    iconKey: "Palette",
     color: "bg-pink-500"
   },
   {
@@ -86,7 +75,7 @@ export const mockProjects: Project[] = [
     name: "Code Editor Extension",
     description: "VS Code plugin for enhanced productivity",
     tags: ["TypeScript", "VS Code API", "Node.js"],
-    icon: <Code className="w-8 h-8" />,
+    iconKey: "Code",
     color: "bg-red-500"
   },
   {
@@ -94,7 +83,7 @@ export const mockProjects: Project[] = [
     name: "Blockchain Wallet",
     description: "Secure cryptocurrency wallet application",
     tags: ["Solidity", "Web3.js", "React"],
-    icon: <Database className="w-8 h-8" />,
+    iconKey: "Database",
     color: "bg-yellow-500"
   }
 ];
