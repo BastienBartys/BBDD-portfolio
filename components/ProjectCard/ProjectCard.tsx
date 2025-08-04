@@ -10,10 +10,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           {React.createElement(ProjectIcons[project.iconKey])}
         </div>
         <div className="flex-1">
-          <h3 className="text-lg font-semibold text-gray-900 mb-1">
+          <h3 className="text-lg font-semibold text-gray-900 mb-1 font-sans">
             {project.name}
           </h3>
-          <p className="text-sm text-gray-600 leading-relaxed">
+          <p className="text-sm text-gray-600 leading-relaxed font-sans">
             {project.description}
           </p>
         </div>

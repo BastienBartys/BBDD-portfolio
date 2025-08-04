@@ -4,6 +4,8 @@ import { ChatSession, ChatMessage } from '../../types';
 import { ChatMessage as ChatMessageComponent } from '../ChatMessage/ChatMessage';
 import { ChatInput } from '../ChatInput/ChatInput';
 import { createUserMessage, createBotResponse, generateBotResponse } from '../../utils/chatUtils';
+import { typography } from '@/utils/typography';
+import MyIcon from '../../assets/icons/logo.svg';
 
 interface SidebarProps {
   chatSessions: ChatSession[];
@@ -37,7 +39,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     setMessageInput('');
     setIsLoading(true);
 
-    // Simulate bot response
+    // Simulate bot response 
     setTimeout(() => {
       const botResponseText = generateBotResponse(messageInput);
       const botResponse = createBotResponse(botResponseText, chatMessages);
@@ -47,46 +49,52 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <div className="w-80 bg-gray-50 border-r border-gray-200 flex flex-col h-screen">
-      {/* Profile Section */}
-      <div className="p-4 border-b border-gray-200 bg-white">
-        <div className="flex items-center space-x-3">
-          <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-            <User className="w-6 h-6 text-white" />
-          </div>
-          <div>
-            <h3 className="font-semibold text-gray-900">AI Clone</h3>
-            <p className="text-sm text-gray-600">Always here to help</p>
-          </div>
-        </div>
-      </div>
+    <div id="sidebar" className="flex flex-col w-[480px] h-screen">
+    {/* Sidebar */}
 
-      {/* Chat Sessions */}
-      <div className="p-4 border-b border-gray-200">
-        <h4 className="text-sm font-medium text-gray-700 mb-3">Recent Chats</h4>
-        <div className="space-y-2">
-          {chatSessions.map((session) => (
-            <div
-              key={session.id}
-              onClick={() => setSelectedChatSession(session)}
-              className={`p-3 rounded-lg cursor-pointer transition-colors ${
-                selectedChatSession.id === session.id 
-                  ? 'bg-blue-100 border border-blue-200' 
-                  : 'bg-white hover:bg-gray-100'
-              }`}
-            >
-              <div className="flex justify-between items-start">
-                <h5 className="text-sm font-medium text-gray-900 truncate">
-                  {session.title}
-                </h5>
-                <span className="text-xs text-gray-500">{session.timestamp}</span>
+    <div id="head" className="flex flex-col h-fit p-8 space-y-2">
+      {/* Head */}
+        <div className="flex flex-row h-[52px] items-center space-x-3">
+        {/* Title */}
+        <MyIcon className="text-black opacity-80" />
+        <h1 className="font-serif text-[40px] leading-none align-middle text-black opacity-80">Bastien BARTYS</h1>
+      </div>
+      <div className="flex flex-row h-fit space-x-2">
+      {/* Links */}
+        <h1 className="text-4xl font-serif text-gray-800">Bastien</h1>
+        <h1 className="text-4xl font-serif text-gray-800">BARTYS</h1>
+        <h1 className="text-4xl font-serif text-gray-800">Bastien</h1>
+      </div>
+    </div>
+
+      <div id="chat" className="flex flex-col h-full p-8">
+      {/* Chat */}
+        <div className="p-4 border-b border-gray-200">
+        {/* Chat Sessions */}
+          <h4 className="text-sm font-medium text-gray-700 mb-3">Recent Chats</h4>
+          <div className="space-y-2">
+            {chatSessions.map((session) => (
+              <div
+                key={session.id}
+                onClick={() => setSelectedChatSession(session)}
+                className={`p-3 rounded-lg cursor-pointer transition-colors ${
+                  selectedChatSession.id === session.id 
+                    ? 'bg-blue-100 border border-blue-200' 
+                    : 'bg-white hover:bg-gray-100'
+                }`}
+              >
+                <div className="flex justify-between items-start">
+                  <h5 className="text-sm font-medium text-gray-900 truncate">
+                    {session.title}
+                  </h5>
+                  <span className="text-xs text-gray-500">{session.timestamp}</span>
+                </div>
+                <p className="text-xs text-gray-600 mt-1 truncate">
+                  {session.lastMessage}
+                </p>
               </div>
-              <p className="text-xs text-gray-600 mt-1 truncate">
-                {session.lastMessage}
-              </p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
       </div>
 
       {/* Chat Messages */}
@@ -104,6 +112,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         onSendMessage={handleSendMessage}
         isLoading={isLoading}
       />
+    </div>
     </div>
   );
 }; 

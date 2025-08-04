@@ -17,6 +17,8 @@
 body {
   color: var(--foreground);
   background: var(--background);
+  font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  font-weight: 400;
 }
 
 /* Custom scrollbar styles */
