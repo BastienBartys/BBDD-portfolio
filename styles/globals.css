@@ -39,7 +39,7 @@ body {
   background: #a8a8a8;
 }
 
-/* Custom local gradient background */
+/* Custom local gradient backgrounds */
 .bg-local-gradient {
   background: linear-gradient(180deg, #A4BCD6 0%, #A4BBE4 20%, #FBD3A0 50%, #FCB77C 70%, #F99D5B 90%, #F37645 100%);
 } 
