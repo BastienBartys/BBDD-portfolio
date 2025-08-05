@@ -8,6 +8,7 @@ import { typography } from '@/utils/typography';
 import { LogoIcon, CvIcon, EmailIcon, LinkedInIcon, TwitterIcon } from '../../assets/icons';
 import Button from '../Button/Button';
 
+
 interface SidebarProps {
   chatSessions: ChatSession[];
   initialMessages: ChatMessage[];
@@ -47,10 +48,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       setChatMessages(prev => [...prev, botResponse]);
       setIsLoading(false);
     }, 1000);
-  };
-
+    };
+ 
   return (
-    <div id="sidebar" className="flex flex-col w-[480px] h-screen bg-[#f5f5f5] bg-blend-luminosity">
+    <div id="sidebar" className="relative flex flex-col w-[480px] h-screen">
     {/* Sidebar */}
 
     <div id="head" className="flex flex-col h-fit p-8 gap-2">
@@ -83,7 +84,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   selectedChatSession.id === session.id 
                     ? 'bg-blue-100 border border-blue-200' 
                     : 'bg-white hover:bg-gray-100'
-                }`}
+                  }`}
               >
                 <div className="flex justify-between items-start">
                   <h5 className="text-sm font-medium text-gray-900 truncate">
@@ -115,6 +116,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
         isLoading={isLoading}
       />
     </div>
+    
+    {/* Background - behind everything */}
+    <div id="background" className="absolute -z-10 inset-0 mix-blend-luminosity bg-[#f5f5f5]"></div>
     </div>
   );
 }; 
