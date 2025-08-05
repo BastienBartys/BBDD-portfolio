@@ -54,12 +54,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
     <div id="head" className="flex flex-col h-fit p-8 space-y-2">
       {/* Head */}
-        <div className="flex flex-row h-[52px] items-center space-x-3">
+        <div className="flex h-[52px] items-center space-x-3">
         {/* Title */}
         <MyIcon className="text-black opacity-80" />
         <h1 className="font-serif text-[40px] leading-none align-middle text-black opacity-80">Bastien BARTYS</h1>
       </div>
-      <div className="flex flex-row h-fit space-x-2">
+      <div className="flex h-fit space-x-2">
       {/* Links */}
         <h1 className="text-4xl font-serif text-gray-800">Bastien</h1>
         <h1 className="text-4xl font-serif text-gray-800">BARTYS</h1>
