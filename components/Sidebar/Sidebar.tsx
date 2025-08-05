@@ -5,7 +5,8 @@ import { ChatMessage as ChatMessageComponent } from '../ChatMessage/ChatMessage'
 import { ChatInput } from '../ChatInput/ChatInput';
 import { createUserMessage, createBotResponse, generateBotResponse } from '../../utils/chatUtils';
 import { typography } from '@/utils/typography';
-import MyIcon from '../../assets/icons/logo.svg';
+import { LogoIcon, CvIcon, EmailIcon, LinkedInIcon, TwitterIcon } from '../../assets/icons';
+import Button from '../Button/Button';
 
 interface SidebarProps {
   chatSessions: ChatSession[];
@@ -49,25 +50,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <div id="sidebar" className="flex flex-col w-[480px] h-screen">
+    <div id="sidebar" className="flex flex-col w-[480px] h-screen bg-[#f5f5f5] bg-blend-luminosity">
     {/* Sidebar */}
 
-    <div id="head" className="flex flex-col h-fit p-8 space-y-2">
+    <div id="head" className="flex flex-col h-fit p-8 gap-2">
       {/* Head */}
-        <div className="flex h-[52px] items-center space-x-3">
+        <div className="flex items-center gap-3 opacity-80">
         {/* Title */}
-        <MyIcon className="text-black opacity-80" />
-        <h1 className="font-serif text-[40px] leading-none align-middle text-black opacity-80">Bastien BARTYS</h1>
+        <LogoIcon className="text-black" />
+        <h1 className="font-serif text-[40px] leading-[52px] align-middle text-black">Bastien BARTYS</h1>
       </div>
-      <div className="flex h-fit space-x-2">
+      <div className="flex gap-2">
       {/* Links */}
-        <h1 className="text-4xl font-serif text-gray-800">Bastien</h1>
-        <h1 className="text-4xl font-serif text-gray-800">BARTYS</h1>
-        <h1 className="text-4xl font-serif text-gray-800">Bastien</h1>
+        <Button icon={<CvIcon/>}>cv</Button>
+        <Button icon={<EmailIcon/>}>email</Button>
+        <Button icon={<LinkedInIcon/>}>linkedin</Button>
+        <Button icon={<TwitterIcon/>}>twitter</Button>
       </div>
     </div>
 
-      <div id="chat" className="flex flex-col h-full p-8">
+      <div id="chat" className="flex flex-col h-screen p-8">
       {/* Chat */}
         <div className="p-4 border-b border-gray-200">
         {/* Chat Sessions */}
