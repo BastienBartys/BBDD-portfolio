@@ -4,7 +4,7 @@ import { mockChatSessions, mockProjects, initialChatMessages } from '../data/moc
 export default function HomePage() {
   return (
     <Layout>
-      <div className="relative z-0 flex h-screen bg-local-gradient">
+      <div className="relative z-0 flex flex-row h-screen bg-local-gradient">
         <Sidebar 
           chatSessions={mockChatSessions}
           initialMessages={initialChatMessages}

@@ -51,74 +51,80 @@ export const Sidebar: React.FC<SidebarProps> = ({
     };
  
   return (
-    <div id="sidebar" className="relative flex flex-col w-[480px] h-screen">
+    <div id="sidebar" className="relative flex flex-col w-[480px] h-full overflow-hidden">
     {/* Sidebar */}
 
-    <div id="head" className="flex flex-col h-fit p-8 gap-2">
-      {/* Head */}
-        <div className="flex items-center gap-3 opacity-80">
-        {/* Title */}
-        <LogoIcon className="text-black" />
-        <h1 className="font-serif text-[40px] leading-[52px] align-middle text-black">Bastien BARTYS</h1>
-      </div>
-      <div className="flex gap-2">
-      {/* Links */}
-        <Button icon={<CvIcon/>}>cv</Button>
-        <Button icon={<EmailIcon/>}>email</Button>
-        <Button icon={<LinkedInIcon/>}>linkedin</Button>
-        <Button icon={<TwitterIcon/>}>twitter</Button>
-      </div>
-    </div>
+      <div id="content-wrapper" className="flex flex-col w-full h-full z-10">
+      {/* Wrapper for z-index */}
 
-      <div id="chat" className="flex flex-col h-screen p-8">
-      {/* Chat */}
-        <div className="p-4 border-b border-gray-200">
-        {/* Chat Sessions */}
-          <h4 className="text-sm font-medium text-gray-700 mb-3">Recent Chats</h4>
-          <div className="space-y-2">
-            {chatSessions.map((session) => (
-              <div
-                key={session.id}
-                onClick={() => setSelectedChatSession(session)}
-                className={`p-3 rounded-lg cursor-pointer transition-colors ${
-                  selectedChatSession.id === session.id 
-                    ? 'bg-blue-100 border border-blue-200' 
-                    : 'bg-white hover:bg-gray-100'
-                  }`}
-              >
-                <div className="flex justify-between items-start">
-                  <h5 className="text-sm font-medium text-gray-900 truncate">
-                    {session.title}
-                  </h5>
-                  <span className="text-xs text-gray-500">{session.timestamp}</span>
-                </div>
-                <p className="text-xs text-gray-600 mt-1 truncate">
-                  {session.lastMessage}
-                </p>
-              </div>
-            ))}
+        <div id="head" className="flex flex-col h-fit p-8 gap-2">
+        {/* Head */}
+          <div id="title-flex" className="flex items-center gap-3 opacity-80">
+          {/* Title */}
+            <LogoIcon className="text-black" />
+           <h1 className="font-serif text-[40px] leading-[52px] align-middle text-black">Bastien BARTYS</h1>
           </div>
-      </div>
+          <div id="links-layout" className="flex gap-2">
+          {/* Links */}
+            <Button icon={<CvIcon/>}>cv</Button>
+            <Button icon={<EmailIcon/>}>email</Button>
+            <Button icon={<LinkedInIcon/>}>linkedin</Button>
+            <Button icon={<TwitterIcon/>}>twitter</Button>
+          </div>
+        </div>
 
-      {/* Chat Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
-        {chatMessages.map((message) => (
-          <ChatMessageComponent key={message.id} message={message} />
-        ))}
-        <div ref={chatEndRef} />
-      </div>
 
-      {/* Message Input */}
-      <ChatInput
-        messageInput={messageInput}
-        onMessageInputChange={setMessageInput}
-        onSendMessage={handleSendMessage}
-        isLoading={isLoading}
-      />
+        <div id="chat" className="flex flex-auto flex-col w-full h-full p-8 gap-4 overflow-hidden">
+        {/* Chat */}
+
+          <div id="recent-chat" className="flex flex-col flex-none h-fit gap-4 border-gray-200">
+          {/* Chat Sessions */}
+            <h4 className="text-sm font-medium text-black/60">Recent Chats</h4>
+            <div className="flex flex-col gap-2">
+              {chatSessions.map((session) => (
+                <div
+                  key={session.id}
+                  onClick={() => setSelectedChatSession(session)}
+                  className={`p-3 rounded-lg cursor-pointer transition-colors ${
+                    selectedChatSession.id === session.id 
+                      ? 'bg-blue-100 border border-blue-200'
+                      : 'bg-white hover:bg-gray-100'
+                    }`}
+                >
+                  <div className="flex justify-between items-start">
+                    <h5 className="text-sm font-medium text-gray-900 truncate">
+                      {session.title}
+                    </h5>
+                    <span className="text-xs text-gray-500">{session.timestamp}</span>
+                  </div>
+                  <p className="text-xs text-gray-600 mt-1 truncate">
+                    {session.lastMessage}
+                  </p>
+                </div>
+              ))}
+            </div>
+         </div>
+
+        {/* Chat Messages */}
+        <div className="flex flex-1 flex-col justify-end overflow-y-auto gap-8">
+          {chatMessages.map((message) => (
+            <ChatMessageComponent key={message.id} message={message} />
+          ))}
+          <div ref={chatEndRef} />
+        </div>
+
+        {/* Message Input */}
+        <ChatInput
+          messageInput={messageInput}
+          onMessageInputChange={setMessageInput}
+          onSendMessage={handleSendMessage}
+          isLoading={isLoading}
+        />
+      </div>
     </div>
-    
+
     {/* Background - behind everything */}
-    <div id="background" className="absolute -z-10 inset-0 mix-blend-luminosity bg-[#f5f5f5]"></div>
+    <div id="added-background" className="absolute z-0 inset-0 bg-[#f5f5f5] mix-blend-soft-light"></div>
     </div>
   );
 }; 

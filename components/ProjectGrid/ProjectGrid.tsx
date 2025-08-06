@@ -8,7 +8,7 @@ interface ProjectGridProps {
 
 export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects }) => {
   return (
-    <div className="flex-1 p-8 bg-gray-50 overflow-y-auto">
+    <div className="flex-1 p-8 overflow-y-auto">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2 font-sans">My Projects</h1>

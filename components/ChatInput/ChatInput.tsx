@@ -9,7 +9,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   isLoading = false 
 }) => {
   return (
-    <div className="p-4 border-t border-gray-200 bg-white">
+    <div className="border-t border-gray-200">
       <div className="flex space-x-2">
         <input
           type="text"
