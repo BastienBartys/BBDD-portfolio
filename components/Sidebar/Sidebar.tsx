@@ -124,7 +124,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     </div>
 
     {/* Background - behind everything */}
-    <div id="added-background" className="absolute z-0 inset-0 bg-[#f5f5f5] mix-blend-soft-light"></div>
+    <div id="added-background" className="absolute z-0 inset-0 bg-[#f5f5f5] mix-blend-luminosity"></div>
     </div>
   );
 }; 
