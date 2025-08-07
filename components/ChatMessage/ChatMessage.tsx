@@ -7,20 +7,13 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
   return (
     <div className={`flex ${isUserMessage ? 'justify-end' : 'justify-start'}`}>
       <div 
-        className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
+        className={`max-w-xs lg:max-w-md ${
           isUserMessage 
-            ? 'bg-blue-500 text-white' 
-            : 'bg-white border border-gray-200 text-gray-900'
+            ? 'p-2 rounded-lg rounded-tr-[1px] bg-black/80 text-white/75'
+            : 'text-gray-900'
         }`}
       >
-        <p className="text-sm">{message.text}</p>
-        <p 
-          className={`text-xs mt-1 ${
-            isUserMessage ? 'text-blue-100' : 'text-gray-500'
-          }`}
-        >
-          {message.timestamp}
-        </p>
+        <p className="font-sans leading-[20px]">{message.text}</p>
       </div>
     </div>
   );
