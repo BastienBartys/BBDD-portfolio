@@ -52,7 +52,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
  
   return (
     <div id="sidebar" className="relative flex flex-col w-[480px] h-full shadow-[8px_0_16px_-8px_rgba(0,0,0,0.10)]">
-      {/* Sidebar */}
+    {/* Sidebar */}
 
       <div id="content-wrapper" className="flex flex-col w-full h-full z-10">
       {/* Wrapper for z-index */}
@@ -66,10 +66,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
           <div id="links-layout" className="flex gap-2">
           {/* Links */}
-            <Button icon={<CvIcon/>}>cv</Button>
-            <Button icon={<EmailIcon/>}>email</Button>
-            <Button icon={<LinkedInIcon/>}>linkedin</Button>
-            <Button icon={<TwitterIcon/>}>twitter</Button>
+            <Button icon={<CvIcon/>} href="">cv</Button>
+            <Button icon={<EmailIcon/>} href="mailto:deborahdordoni@gmail.com">email</Button>
+            <Button icon={<LinkedInIcon/>} href="https://linkedin.com/in/bb-dd/">linkedin</Button>
+            <Button icon={<TwitterIcon/>} href="https://twitter.com/BastienBartys">twitter</Button>
           </div>
         </div>
 
@@ -125,6 +125,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
     {/* Background - behind everything */}
     <div id="added-background" className="absolute z-0 inset-0 bg-[#f5f5f5] mix-blend-luminosity"></div>
+
     </div>
   );
 }; 

@@ -7,22 +7,24 @@ interface ProjectGridProps {
 }
 
 export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects }) => {
+
   return (
-    <div className="flex-1 p-8 overflow-y-auto">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2 font-sans">My Projects</h1>
-          <p className="text-gray-600 font-sans">
-            A collection of projects I've been working on
-          </p>
-        </div>
+    <div id="Master frame" className="relative flex flex-1 inset-0">
+    {/* Grid master frame */}
+
+      <div id="content-wrapper" className="w-full p-4 pl-[48px] z-10 overflow-auto">
+      {/* Wrapper for z-index */}
         
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
+          <div className="aspect-square w-full grid grid-cols-8 grid-rows-8">
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
       </div>
+
+      {/* Background - behind everything */}
+      <div id="added-background" className="absolute z-0 inset-0 bg-[#ebebeb] mix-blend-luminosity"></div>
+
     </div>
-  );
-}; 
+    );
+  };
