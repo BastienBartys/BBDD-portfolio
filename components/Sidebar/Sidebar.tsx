@@ -51,8 +51,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
     };
  
   return (
-    <div id="sidebar" className="relative flex flex-col w-[480px] h-full overflow-hidden">
-    {/* Sidebar */}
+    <div id="sidebar" className="relative flex flex-col w-[480px] h-full shadow-[8px_0_16px_-8px_rgba(0,0,0,0.10)]">
+      {/* Sidebar */}
 
       <div id="content-wrapper" className="flex flex-col w-full h-full z-10">
       {/* Wrapper for z-index */}
