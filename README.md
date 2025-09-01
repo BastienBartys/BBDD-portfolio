@@ -50,13 +50,6 @@ AI-portfolio/
 
 3. **Open your browser** and navigate to `http://localhost:3000`
 
-## Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
-
 ## Customization
 
 - **Projects**: Edit `data/mockData.ts` to add or modify projects
