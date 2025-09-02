@@ -5,8 +5,8 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
   const isUserMessage = message.sender === 'user';
   const username = isUserMessage ? 'Dovahkiin' : 'Bastien';
   const usernameClass = isUserMessage
-    ? 'font-sans font-bold text-left text-gray/80'
-    : 'font-sans font-bold text-left text-black/80';
+    ? 'font-sans font-bold text-left text-gray/80 leading-[20px]'
+    : 'font-sans font-bold text-left text-black/80 leading-[20px]';
   const usernameExtra = !isUserMessage ? '*' : '';
 
   return (
@@ -23,7 +23,7 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
               : 'text-gray-900'
           }`}
         >
-          <p className="font-sans text-sm whitespace-pre-line">{message.text}</p>
+          <p className="font-sans whitespace-pre-line">{message.text}</p>
         </div>
       </div>
     </div>
