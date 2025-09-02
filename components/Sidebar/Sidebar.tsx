@@ -73,14 +73,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         </div>
 
-          {/* Chat Messages */}
-          <div className="relative flex flex-col flex-1 overflow-y-auto mt-auto p-8 gap-8 overlay-scroll">
-            {chatMessages.map((message) => (
-              <ChatMessageComponent key={message.id} message={message} />
-            ))}
-            {/* Take end marker out of layout so it doesn't create a gap */}
-            <div ref={chatEndRef} className="absolute bottom-0" />
+
+          {/* Scrollable section */}
+          <div id="content-wrapper" className="flex flex-col h-full overflow-auto overlay-scroll">
+            {/* Chat Messages, inner flex */}
+            <div className="relative flex flex-col h-fit p-8 gap-8 mt-auto">
+              {chatMessages.map((message) => (
+                <ChatMessageComponent key={message.id} message={message} />
+              ))}
+              {/* Take end marker out of layout so it doesn't create a gap */}
+              <div ref={chatEndRef} className="absolute bottom-0" />
+            </div>
           </div>
+
 
           {/* Message Input */}
           <ChatInput
