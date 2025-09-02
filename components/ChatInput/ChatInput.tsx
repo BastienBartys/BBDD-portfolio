@@ -10,8 +10,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   isLoading = false 
 }) => {
   return (
-    <div className="flex flex-col p-4 gap-2 bg-[#F5F5F5] shadow-inset-neutral rounded-xl m-4 mt-0">
-    {/* Wrapper */}
+    <div className="z-10 flex flex-col p-4 gap-2 bg-[#F5F5F5] shadow-inset-neutral rounded-xl m-8 mt-0 input-drop-shadow ">
+      {/* Wrapper */}
 
         <input
           type="text"
