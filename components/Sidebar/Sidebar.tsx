@@ -51,13 +51,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
     };
  
   return (
-    <div id="sidebar" className="relative flex flex-col w-[480px] h-full shadow-[8px_0_16px_-8px_rgba(0,0,0,0.10)]">
+    <div id="sidebar" className="relative flex flex-col w-[480px] overflow-hidden min-h-0 shadow-[8px_0_16px_-8px_rgba(0,0,0,0.10)]">
     {/* Sidebar */}
 
-      <div id="content-wrapper" className="flex flex-col w-full h-full z-10">
+      <div id="content-wrapper" className="flex flex-col w-full h-screen min-h-0 z-10">
       {/* Wrapper for z-index */}
 
-        <div id="head" className="flex flex-col h-fit p-8 gap-2">
+        <div id="head" className="flex flex-none flex-col h-fit p-8 gap-2">
         {/* Head */}
           <div id="title-flex" className="flex items-center gap-3 opacity-80">
           {/* Title */}
@@ -66,62 +66,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
           <div id="links-layout" className="flex gap-2">
           {/* Links */}
-            <Button icon={<CvIcon/>} href="">cv</Button>
+            <Button icon={<CvIcon/>} href="https://drive.google.com/file/d/1xWrxrr6IjyuHDrdQHii3zbb6HwbqAUtV/view?usp=drive_link">cv</Button>
             <Button icon={<EmailIcon/>} href="mailto:deborahdordoni@gmail.com">email</Button>
             <Button icon={<LinkedInIcon/>} href="https://linkedin.com/in/bb-dd/">linkedin</Button>
             <Button icon={<TwitterIcon/>} href="https://twitter.com/BastienBartys">twitter</Button>
           </div>
         </div>
 
+          {/* Chat Messages */}
+          <div className="relative flex flex-col flex-1 overflow-y-auto mt-auto p-8 gap-8 overlay-scroll">
+            {chatMessages.map((message) => (
+              <ChatMessageComponent key={message.id} message={message} />
+            ))}
+            {/* Take end marker out of layout so it doesn't create a gap */}
+            <div ref={chatEndRef} className="absolute bottom-0" />
+          </div>
 
-        <div id="chat" className="flex flex-auto flex-col w-full h-full p-8 gap-4 overflow-hidden">
-        {/* Chat */}
-
-          <div id="recent-chat" className="flex flex-col flex-none h-fit gap-4 border-gray-200">
-          {/* Chat Sessions */}
-            <h4 className="text-sm font-medium text-black/60">Recent Chats</h4>
-            <div className="flex flex-col gap-2">
-              {chatSessions.map((session) => (
-                <div
-                  key={session.id}
-                  onClick={() => setSelectedChatSession(session)}
-                  className={`p-3 rounded-lg cursor-pointer transition-colors ${
-                    selectedChatSession.id === session.id 
-                      ? 'bg-blue-100 border border-blue-200'
-                      : 'bg-white hover:bg-gray-100'
-                    }`}
-                >
-                  <div className="flex justify-between items-start">
-                    <h5 className="text-sm font-medium text-gray-900 truncate">
-                      {session.title}
-                    </h5>
-                    <span className="text-xs text-gray-500">{session.timestamp}</span>
-                  </div>
-                  <p className="text-xs text-gray-600 mt-1 truncate">
-                    {session.lastMessage}
-                  </p>
-                </div>
-              ))}
-            </div>
-         </div>
-
-        {/* Chat Messages */}
-        <div className="flex flex-1 flex-col justify-end overflow-y-auto gap-8">
-          {chatMessages.map((message) => (
-            <ChatMessageComponent key={message.id} message={message} />
-          ))}
-          <div ref={chatEndRef} />
+          {/* Message Input */}
+          <ChatInput
+            messageInput={messageInput}
+            onMessageInputChange={setMessageInput}
+            onSendMessage={handleSendMessage}
+            isLoading={isLoading}
+          />
         </div>
-
-        {/* Message Input */}
-        <ChatInput
-          messageInput={messageInput}
-          onMessageInputChange={setMessageInput}
-          onSendMessage={handleSendMessage}
-          isLoading={isLoading}
-        />
-      </div>
-    </div>
 
     {/* Background - behind everything */}
     <div id="added-background" className="absolute z-0 inset-0 bg-[#f5f5f5] mix-blend-luminosity"></div>

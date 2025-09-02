@@ -91,20 +91,17 @@ export const mockProjects: Project[] = [
 export const initialChatMessages: ChatMessage[] = [
   { 
     id: 1, 
-    text: "Hello! I'm your AI clone. How can I help you today?", 
+    text: `Hi, I’m Bastien, a freelance 360° designer.
+
+I have a master in product design management (whatever that means) and certificates from one of the best business schools in the world.
+
+I love learning new things, testing new tools, and lately, I've been getting into code.
+
+When I’m not designing, you’ll find me playing violin, sketching architecture concepts, or overthinking my next chess move.
+
+I’m currently open to new opportunities in anything design related.`,
+
     sender: "bot", 
     timestamp: "10:30 AM" 
-  },
-  { 
-    id: 2, 
-    text: "Hi! Can you tell me about your latest projects?", 
-    sender: "user", 
-    timestamp: "10:31 AM" 
-  },
-  { 
-    id: 3, 
-    text: "I'd be happy to! I've been working on several exciting projects lately. You can see them in the project grid to the right. Is there a particular type of project you're interested in?", 
-    sender: "bot", 
-    timestamp: "10:32 AM" 
-  },
+  }
 ]; 

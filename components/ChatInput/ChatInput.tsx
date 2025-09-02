@@ -1,6 +1,7 @@
 import React from 'react';
 import { Send } from 'lucide-react';
 import { ChatInputProps } from '../../types';
+import Button from '../Button/Button';
 
 export const ChatInput: React.FC<ChatInputProps> = ({ 
   messageInput, 
@@ -9,25 +10,30 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   isLoading = false 
 }) => {
   return (
-    <div className="border-t border-gray-200">
-      <div className="flex space-x-2">
+    <div className="flex flex-col p-4 gap-2 bg-[#F5F5F5] shadow-inset-neutral rounded-xl m-4 mt-0">
+    {/* Wrapper */}
+
         <input
           type="text"
           value={messageInput}
           onChange={(e) => onMessageInputChange(e.target.value)}
           onKeyPress={(e) => e.key === 'Enter' && onSendMessage(e)}
-          placeholder="Type your message..."
+          placeholder="Ask about projects, hobbies..."
           disabled={isLoading}
-          className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
+          className="flex bg-transparent font-sans leading-[20px] focus:outline-none disabled:opacity-50"
         />
+
+      <div className='flex flex-row justify-between'>
+        <Button>add context</Button>
         <button
           onClick={onSendMessage}
           disabled={isLoading || !messageInput.trim()}
-          className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex p-2 bg-[#f5f5f5] text-black rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <Send className="w-4 h-4" />
+          <Send className="w-5 h-5" />
         </button>
       </div>
+
     </div>
   );
 }; 
