@@ -77,7 +77,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {/* Scrollable section */}
           <div id="content-wrapper" className="flex flex-col h-full overflow-auto overlay-scroll -mb-2">
             {/* Chat Messages, Inner flex */}
-            <div className="relative flex flex-col h-fit p-8 gap-8 mt-auto">
+            <div className="relative flex flex-col h-fit p-8 gap-8">
               {chatMessages.map((message) => (
                 <ChatMessageComponent key={message.id} message={message} />
               ))}
