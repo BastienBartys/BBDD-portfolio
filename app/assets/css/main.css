@@ -1,1 +1,52 @@
 @import "tailwindcss";
+
+/* CSS Variables for dark mode */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Global body styles */
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-instrument-sans);
+}
+
+/* Custom scrollbar styles */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.overlay-scroll::-webkit-scrollbar {
+  position: absolute;
+}
+
+/* Custom local gradient backgrounds */
+.bg-local-gradient {
+  background: linear-gradient(180deg, #a4bcd6 0%, #a4bbe4 20%, #fbd3a0 50%, #fcb77c 70%, #f99d5b 90%, #f37645 100%);
+}
+
+.bg-local-gradient-night {
+  background: linear-gradient(180deg, #191970 0%, #002 100%);
+}
