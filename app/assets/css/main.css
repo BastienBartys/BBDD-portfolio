@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Instrument Sans", "sans-serif";
+}
+
 /* CSS Variables for dark mode */
 :root {
   --background: #ffffff;

@@ -8,13 +8,13 @@
           <img src="/img/logo.svg" class="size-8 text-black" />
           <h1 class="text-[40px] text-black">Bastien BARTYS</h1>
         </div>
-        <div class="flex gap-2">
+        <div class="flex gap-2 font-sans">
           <NuxtLink
             to="/"
             class="flex items-center gap-1 p-2 rounded-lg bg-white/40 border-gray-300/90 border leading-[20px] text-black/60"
           >
             <Icon name="material-symbols:article-person-rounded" size="16px"></Icon>
-            <p class="text-sm font-medium">CV</p>
+            <p class="text-sm font-medium">cv</p>
           </NuxtLink>
           <NuxtLink
             to="mailto:bastien.bartys@example.com"
@@ -38,6 +38,7 @@
             <p class="text-sm font-medium">twitter</p>
           </NuxtLink>
         </div>
+        <ChatBox />
       </div>
     </div>
 

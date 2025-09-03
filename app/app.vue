@@ -6,5 +6,6 @@
 <style>
 body {
   font-family: "Instrument Serif";
+  color: black;
 }
 </style>
