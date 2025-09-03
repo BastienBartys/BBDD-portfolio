@@ -1,57 +1,75 @@
-# AI Portfolio
+# Nuxt Minimal Starter
 
-Working on my custom portfolio. The nightmare of every designer.
+Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
-A modern, responsive portfolio showcasing AI-powered projects and development work. Built with Next.js, TypeScript, and Tailwind CSS.
+## Setup
 
-## Features
+Make sure to install dependencies:
 
-   **Interactive Chat Interface**: AI-powered chat sidebar.
-   **Project Showcase**: Grid layout displaying various elements.
-   **BB-DD UI**: Clean, professional design with smooth animations.
+```bash
+# npm
+npm install
 
-## Tech Stack
+# pnpm
+pnpm install
 
-   **Framework**: Next.js 14
-   **Language**: TypeScript
-   **Styling**: Tailwind CSS
-   **Icons**: Lucide React
-   **State Management**: React Hooks
+# yarn
+yarn install
 
-## Project Structure
-
-```
-AI-portfolio/
-├── components/           # Reusable UI components
-│   ├── ChatInput/       # Message input component
-│   ├── ChatMessage/     # Individual chat message
-│   ├── Layout/          # Page layout wrapper
-│   ├── ProjectCard/     # Individual project card
-│   ├── ProjectGrid/     # Projects grid layout
-│   └── Sidebar/         # Chat sidebar component
-├── data/                # Mock data and constants
-├── pages/               # Next.js pages
-├── styles/              # Global styles
-├── types/               # TypeScript type definitions
-└── public/              # Static assets
+# bun
+bun install
 ```
 
-## Getting Started
+## Development Server
 
-1. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+Start the development server on `http://localhost:3000`:
 
-2. **Run the development server**:
-   ```bash
-   npm run dev
-   ```
+```bash
+# npm
+npm run dev
 
-3. **Open your browser** and navigate to `http://localhost:3000`
+# pnpm
+pnpm dev
 
-## Customization
+# yarn
+yarn dev
 
-- **Projects**: Edit `data/mockData.ts` to add or modify projects
-- **Styling**: Modify `styles/globals.css` for global styles
-- **Components**: Each component is in its own folder for easy customization
+# bun
+bun run dev
+```
+
+## Production
+
+Build the application for production:
+
+```bash
+# npm
+npm run build
+
+# pnpm
+pnpm build
+
+# yarn
+yarn build
+
+# bun
+bun run build
+```
+
+Locally preview production build:
+
+```bash
+# npm
+npm run preview
+
+# pnpm
+pnpm preview
+
+# yarn
+yarn preview
+
+# bun
+bun run preview
+```
+
+Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
