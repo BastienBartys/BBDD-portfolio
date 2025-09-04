@@ -5,7 +5,12 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   css: ["~/assets/css/main.css"],
-  modules: ["@nuxt/fonts", "@nuxt/icon", "@nuxt/eslint"],
+  modules: [
+    "@nuxt/fonts",
+    "@nuxt/icon",
+    "@nuxt/eslint",
+    "@vueuse/nuxt",
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
@@ -14,7 +19,7 @@ export default defineNuxtConfig({
   },
   fonts: {
     defaults: {
-      weights: [300, 400, 500, 600, 700, 800, 900],
+      weights: [400, 500, 600, 700, 800, 900],
     },
   },
 });
