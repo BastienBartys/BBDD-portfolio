@@ -23,7 +23,7 @@ body {
   background: var(--background);
 }
 
-/* Custom scrollbar styles */
+/* Custom scrollbar styles
 ::-webkit-scrollbar {
   width: 4px;
 }
@@ -43,4 +43,4 @@ body {
 
 .overlay-scroll::-webkit-scrollbar {
   position: absolute;
-}
+} */

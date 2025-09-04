@@ -11,33 +11,33 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
 </script>
 
 <template>
-  <div class="relative h-full font-sans">
+  <div class="relative font-sans h-full flex flex-col">
     <!-- Messages -->
-    <div class="flex flex-col gap-2">
+    <div class="flex-1 flex flex-col gap-2 overflow-y-auto p-4">
       <div class="font-sans mt-12">
         <p class="font-bold">Bastien <span class="text-green-500">*</span></p>
         <div class="flex flex-col gap-4 leading-5">
-          <p class="mt-2">Hi, I’m Bastien, a freelance 360° designer.</p>
+          <p class="mt-2">Hi, I'm Bastien, a freelance 360° designer.</p>
           <p>
             I have a master in product design management (whatever that means) and certificates from one of the best
             business schools in the world.
           </p>
           <p>I love learning new things, testing new tools, and lately, I've been getting into code.</p>
           <p>
-            When I’m not designing, you’ll find me playing violin, sketching architecture concepts, or overthinking my
+            When I'm not designing, you'll find me playing violin, sketching architecture concepts, or overthinking my
             next chess move.
           </p>
-          <p>I’m currently open to new opportunities in anything design related.</p>
+          <p>I'm currently open to new opportunities in anything design related.</p>
         </div>
       </div>
 
       <div class="font-sans">
         <p class="font-bold text-right">Matéo</p>
         <p class="bg-black/80 text-neutral-200 p-2 rounded-lg rounded-tr-none">
-          Hi, I’m Bastien, a freelance 360° designer. I have a master in product design management (whatever that means)
+          Hi, I'm Bastien, a freelance 360° designer. I have a master in product design management (whatever that means)
           and certificates from one of the best business schools in the world. I love learning new things, testing new
-          tools, and lately, I've been getting into code. When I’m not designing, you’ll find me playing violin,
-          sketching architecture concepts, or overthinking my next chess move. I’m currently open to new opportunities
+          tools, and lately, I've been getting into code. When I'm not designing, you'll find me playing violin,
+          sketching architecture concepts, or overthinking my next chess move. I'm currently open to new opportunities
           in anything design related.
         </p>
       </div>
@@ -45,17 +45,63 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
       <div class="font-sans">
         <p class="font-bold text-right">Matéo</p>
         <p class="bg-black/80 text-neutral-200 p-2 rounded-lg rounded-tr-none">
-          Hi, I’m Bastien, a freelance 360° designer. I have a master in product design management (whatever that means)
+          Hi, I'm Bastien, a freelance 360° designer. I have a master in product design management (whatever that means)
           and certificates from one of the best business schools in the world. I love learning new things, testing new
-          tools, and lately, I've been getting into code. When I’m not designing, you’ll find me playing violin,
-          sketching architecture concepts, or overthinking my next chess move. I’m currently open to new opportunities
+          tools, and lately, I've been getting into code. When I'm not designing, you'll find me playing violin,
+          sketching architecture concepts, or overthinking my next chess move. I'm currently open to new opportunities
           in anything design related.
+        </p>
+      </div>
+
+      <!-- Add more messages to test scrolling -->
+      <div class="font-sans">
+        <p class="font-bold">Bastien <span class="text-green-500">*</span></p>
+        <p class="bg-amber-800/50 text-white p-2 rounded-lg rounded-tl-none">
+          That's great! What kind of design projects are you most passionate about?
+        </p>
+      </div>
+
+      <div class="font-sans">
+        <p class="font-bold text-right">Matéo</p>
+        <p class="bg-black/80 text-neutral-200 p-2 rounded-lg rounded-tr-none">
+          I really enjoy working on product interfaces and user experiences. There's something satisfying about solving
+          complex user problems with elegant design solutions.
+        </p>
+      </div>
+
+      <div class="font-sans">
+        <p class="font-bold">Bastien <span class="text-green-500">*</span></p>
+        <p class="bg-amber-800/50 text-white p-2 rounded-lg rounded-tl-none">
+          How did you get into combining design with code?
+        </p>
+      </div>
+
+      <div class="font-sans">
+        <p class="font-bold text-right">Matéo</p>
+        <p class="bg-black/80 text-neutral-200 p-2 rounded-lg rounded-tr-none">
+          I started learning code to better understand what's possible and to communicate more effectively with
+          developers. It's opened up a whole new dimension of creative problem-solving!
+        </p>
+      </div>
+
+      <div class="font-sans">
+        <p class="font-bold">Bastien <span class="text-green-500">*</span></p>
+        <p class="bg-amber-800/50 text-white p-2 rounded-lg rounded-tl-none">
+          That's a smart approach. Do you have a portfolio I could check out?
+        </p>
+      </div>
+
+      <div class="font-sans">
+        <p class="font-bold text-right">Matéo</p>
+        <p class="bg-black/80 text-neutral-200 p-2 rounded-lg rounded-tr-none">
+          Absolutely! I'd be happy to share some of my recent work. I've been focusing on SaaS interfaces and mobile app
+          design lately.
         </p>
       </div>
     </div>
 
     <!-- Input Box -->
-    <div class="absolute bottom-0 pb-20 flex flex-col items-center w-full">
+    <div class="flex-shrink-0 pb-20 flex flex-col items-center w-full p-4">
       <div
         class="flex flex-col bg-white p-4 pb-2 rounded-2xl w-full border-[2px] border-neutral-300 shadow-xl shadow-black/30"
       >
