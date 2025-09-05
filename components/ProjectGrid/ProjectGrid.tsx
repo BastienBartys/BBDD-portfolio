@@ -15,7 +15,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects }) => {
       <div id="content-wrapper" className="w-full p-4 pl-[48px] z-10 overflow-auto overlay-scroll">
       {/* Wrapper for z-index */}
         
-          <div className="aspect-square w-full grid grid-cols-8 grid-rows-8">
+          <div className="aspect-square w-full grid grid-cols-8 grid-rows-8 gap-2">
             {projects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
