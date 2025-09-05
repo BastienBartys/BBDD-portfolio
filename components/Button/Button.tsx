@@ -7,7 +7,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const Button: React.FC<ButtonProps> = ({ icon, children, className, href, ...props }) => {
-  const classes = `flex items-center gap-1 p-2 rounded-lg bg-white/40 inset-neutral font-sans leading-[20px] text-black/60 ${className || ""}`;
+  const classes = `flex items-center gap-1 p-2 rounded-lg bg-white/40 button-shadow font-sans leading-[20px] text-black/60 ${className || ""}`;
 
   if (href) {
     return (

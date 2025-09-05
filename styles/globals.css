@@ -50,19 +50,23 @@ body {
   inset 0px 0px 0px 1px rgba(0, 0, 0, 0.25);
 }
 
-.thumbnail-shadows {
+.thumbnail-shadow {
   box-shadow:
   0px 0px 0px 6px rgba(245, 245, 245, 1.0),
   0px 0px 0px 8px rgba(0 ,0 ,0 ,0.1),
   0px 0px 16px 4px rgba(0, 0, 0, 0.25);
 }
 
+.card-shadow {
+  box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
+}
+
 .mateo-shadow {
   box-shadow: inset 0px -2px 2px rgba(255, 255, 255, 0.25);
 }
 
-.inset-neutral {
-  box-shadow: inset 0 0 0 1px rgba(0 0 0 / 0.25)
+.button-shadow {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1)
 }
 
 /* Custom local gradient backgrounds */
