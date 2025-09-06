@@ -2,7 +2,7 @@
 <template>
   <div class="h-full flex bg-local-gradient">
     <Sidebar></Sidebar>
-    <!-- <ProjectGrid></ProjectGrid> -->
+    <ProjectGrid></ProjectGrid>
   </div>
 </template>
 <style scoped>
