@@ -53,7 +53,7 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
       <div v-for="(message, index) in chat.messages" :key="message.id || index" class="font-sans">
         <template v-if="message.role === 'user'">
           <p class="font-bold text-right">Matéo</p>
-          <div class="bg-black/80 text-neutral-200 p-2 rounded-lg rounded-tr-none">
+          <div class="bg-black/80 text-neutral-200 p-2 rounded-lg text-right rounded-tr-none">
             <div v-for="(part, partIndex) in message.parts" :key="`${message.id}-${part.type}-${partIndex}`">
               <div v-if="part.type === 'text'">{{ part.text }}</div>
             </div>
