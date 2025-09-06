@@ -1,5 +1,5 @@
 <template>
-  <div class="relative flex flex-col w-[480px] min-h-0 h-screen shadow-[8px_0_16px_-8px_rgba(0,0,0,0.10)]">
+  <div class="relative flex flex-col w-[480px]">
     <div class="p-8 flex flex-col z-10 h-full">
       <!-- Head -->
       <div class="flex flex-col">
