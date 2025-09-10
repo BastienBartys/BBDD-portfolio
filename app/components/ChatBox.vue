@@ -74,7 +74,7 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
     <!-- Input Box -->
     <div class="flex flex-col items-center w-full p-4">
       <div
-        class="flex flex-col bg-white p-4 pb-2 rounded-2xl w-full border-[2px] border-neutral-300 input-shadow"
+        class="flex flex-col bg-white p-4 pb-2 rounded-2xl w-full border-[2px] border-neutral-300 shadow-input"
       >
         <div ref="target">
           <textarea

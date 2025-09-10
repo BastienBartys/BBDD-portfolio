@@ -1,7 +1,9 @@
 <script setup lang="ts"></script>
 <template>
-  <div class="h-full flex bg-local-gradient">
+  <div class="relative h-full flex bg-transparent">
     <Sidebar></Sidebar>
     <ProjectGrid></ProjectGrid>
+    <div class="absolute -z-10 inset-0 bg-local-gradient"></div>
   </div>
+
 </template>

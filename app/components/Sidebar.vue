@@ -1,8 +1,8 @@
 <template>
-  <div class="relative flex flex-col w-[480px] overflow-hidden sidebar-shadow">
+  <div class="relative flex flex-col w-[480px] overflow-hidden shadow-sidebar">
   <!-- Sidebar -->
 
-    <div class="flex flex-col w-full h-screen min-h-0 z-10">
+    <div class="flex flex-col w-full h-screen z-10">
     <!-- Wrapper for z-index -->
 
       <div class="flex flex-col p-8 gap-2">
@@ -27,6 +27,6 @@
     </div>
 
     <!-- Background - behind everything -->
-    <div class="absolute z-0 inset-0 bg-[#f5f5f5] mix-blend-luminosity"></div>
+    <div class="absolute -z-1 inset-0 bg-[#f5f5f5] mix-blend-luminosity"></div>
   </div>
 </template>

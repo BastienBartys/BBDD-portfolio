@@ -14,6 +14,6 @@ html,
   height: 100%;
   font-family: "Instrument Serif";
   color: black;
-  background-color: red;
+  background-color: transparent;
 }
 </style>
