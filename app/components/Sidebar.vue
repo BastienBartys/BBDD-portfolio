@@ -1,44 +1,27 @@
 <template>
-  <div class="relative flex flex-col w-[480px]">
-    <div class="p-8 flex flex-col z-10 h-full">
+  <div class="relative flex flex-col w-[480px] overflow-hidden sidebar-shadow">
+  <!-- Sidebar -->
+
+    <div class="flex flex-col w-full h-screen min-h-0 z-10">
+    <!-- Wrapper for z-index -->
+
+      <div class="flex flex-col p-8 gap-2">
       <!-- Head -->
-      <div class="flex flex-col">
         <div class="flex items-center gap-3 opacity-80">
-          <!-- Title -->
-          <img src="/img/logo.svg" class="size-8 text-black" />
+        <!-- Title -->
+          <img src="/icons/logo.svg" class="size-8 text-black" />
           <h1 class="text-[40px] text-black">Bastien BARTYS</h1>
         </div>
-        <div class="flex items-center gap-2 font-sans mt-1">
-          <NuxtLink
-            to="/"
-            class="flex items-center gap-1 px-2 py-1 rounded-md bg-white/40 border-gray-300/90 border leading-[20px] text-black/60"
-          >
-            <Icon name="material-symbols:article-person-rounded" size="16px"></Icon>
-            <p class="text-sm font-medium">cv</p>
-          </NuxtLink>
-          <NuxtLink
-            to="mailto:bastien.bartys@example.com"
-            class="flex items-center gap-1 px-2 py-1 rounded-md bg-white/40 border-gray-300/90 border leading-[20px] text-black/60"
-          >
-            <Icon name="material-symbols:mail-rounded" size="16px"></Icon>
-            <p class="text-sm font-medium">email</p>
-          </NuxtLink>
-          <NuxtLink
-            to="https://fr.linkedin.com/in/bb-dd/fr"
-            class="flex items-center gap-1 px-2 py-1 rounded-md bg-white/40 border-gray-300/90 border leading-[20px] text-black/60"
-          >
-            <Icon name="simple-icons:linkedin" size="12px"></Icon>
-            <p class="text-sm font-medium">linkedin</p>
-          </NuxtLink>
-          <NuxtLink
-            to="https://twitter.com/bastienbartys"
-            class="flex items-center gap-1 px-2 py-1 rounded-md bg-white/40 border-gray-300/90 border leading-[20px] text-black/60"
-          >
-            <Icon name="simple-icons:x" size="12px"></Icon>
-            <p class="text-sm font-medium">twitter</p>
-          </NuxtLink>
+
+        <div class="flex gap-2">
+        <!-- Links -->
+          <Button to="https://drive.google.com/file/d/1xWrxrr6IjyuHDrdQHii3zbb6HwbqAUtV/view?usp=drive_link" text="cv" icon-name="cv" />
+          <Button to="mailto:bastien.bartys@protonmail.com" text="email" icon-name="email" />
+          <Button to="https://linkedin.com/in/bb-dd/" text="linkedin" icon-name="linkedin" />
+          <Button to="https://x.com/bastienbartys" text="twitter" icon-name="twitter" />
         </div>
       </div>
+
       <!-- ChatBox -->
       <ChatBox />
     </div>

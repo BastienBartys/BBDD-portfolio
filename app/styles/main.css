@@ -4,6 +4,23 @@
   --font-sans: "Instrument Sans", "sans-serif";
 }
 
+/* CSS Variables for drop and inner shadows */
+
+.shadow-button {
+  box-shadow: 
+  0px 0px 0px 1px rgba(0, 0, 0, 0.1);
+}
+
+.input-shadow {
+  box-shadow: 
+  0px 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar-shadow {
+  box-shadow:
+  8px, 0px, 16px, 8px rgba(0, 0, 0, 0.1) ;
+}
+
 /* CSS Variables for dark mode */
 :root {
   --background: #ffffff;
@@ -23,7 +40,7 @@ body {
   background: var(--background);
 }
 
-/* Custom scrollbar styles
+/* CSS Variables for scrollbar styles*/
 ::-webkit-scrollbar {
   width: 4px;
 }
@@ -43,4 +60,14 @@ body {
 
 .overlay-scroll::-webkit-scrollbar {
   position: absolute;
-} */
+}
+
+
+/* CSS Variables for local gradient backgrounds */
+.bg-local-gradient {
+  background: linear-gradient(180deg, #a4bcd6 0%, #a4bbe4 20%, #fbd3a0 50%, #fcb77c 70%, #f99d5b 90%, #f37645 100%);
+}
+
+.bg-local-gradient-night {
+  background: linear-gradient(180deg, #191970 0%, #002 100%);
+}

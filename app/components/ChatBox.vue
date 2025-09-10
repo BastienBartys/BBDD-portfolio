@@ -74,7 +74,7 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
     <!-- Input Box -->
     <div class="flex flex-col items-center w-full p-4">
       <div
-        class="flex flex-col bg-white p-4 pb-2 rounded-2xl w-full border-[2px] border-neutral-300 shadow-xl shadow-black/30"
+        class="flex flex-col bg-white p-4 pb-2 rounded-2xl w-full border-[2px] border-neutral-300 input-shadow"
       >
         <div ref="target">
           <textarea
@@ -82,7 +82,7 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
             v-model="messageInput"
             type="text"
             placeholder="Ask about projects, hobbies..."
-            class="w-full resize-none text-gray-900 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none min-h-10 placeholder:font-medium max-h-[150px]"
+            class="w-full resize-none text-gray-900 placeholder-gray-400 dark:placeholder-gray-500  focus:outline-none min-h-10 placeholder:font-medium max-h-[150px]"
             @keypress="handleTextareaKeyPress"
           ></textarea>
         </div>
