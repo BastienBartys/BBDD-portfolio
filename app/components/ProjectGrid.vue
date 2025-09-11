@@ -73,10 +73,10 @@ const projects = ref([
   <div id="Master frame" class="relative flex flex-1 inset-0">
     <!-- Grid master frame -->
 
-    <div id="content-wrapper" class="w-full p-4 pl-[48px] z-10 overflow-auto overlay-scroll">
+    <div id="content-wrapper" class="w-full p-8 z-10 overflow-auto overlay-scroll">
       <!-- Wrapper for z-index -->
 
-      <div class="aspect-square w-full grid grid-cols-8 grid-rows-8">
+      <div class="aspect-square w-full grid grid-cols-8 grid-rows-8 gap-4">
         <div v-for="project in projects" :key="project.id">
           <div class="flex col-span-2 row-span-2 w-full h-full bg-[#f5f5f5] bg-opacity-50 rounded-xl shadow-sm p-4">
             <div class="flex items-center space-x-4 mb-4">
