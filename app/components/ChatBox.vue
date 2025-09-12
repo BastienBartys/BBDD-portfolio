@@ -32,7 +32,7 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
   <div class="flex flex-col flex-1 overflow-hidden font-sans leading-5">
 
     <!-- Scrollable section -->
-    <div class="flex flex-col h-full overflow-auto overlay-scroll p-8 -mb-2">
+    <div class="relative flex flex-col h-full overflow-auto overlay-scroll gap-4 p-8 -mb-2">
       <!-- Initial message from Bastien -->
         <div class="flex flex-col gap-2">
           <p class="font-bold">Bastien <span class="text-green-500">*</span></p>
@@ -49,10 +49,10 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
         </div>
 
         <!-- AI SDK Vue Messages -->
-        <div v-for="(message, index) in chat.messages" :key="message.id || index" class="">
+        <div v-for="(message, index) in chat.messages" :key="message.id || index" class="sticky top-0">
           <template v-if="message.role === 'user'">
-            <p class="font-bold text-right">Matéo</p>
-            <div class="bg-black/80 text-neutral-200 rounded-lg text-right rounded-tr-none">
+            <p class="font-bold">Wonderful Visitor</p>
+            <div class="flex overflow-hidden p-2 bg-black/80 leading-5 text-neutral-200 rounded-lg rounded-tl-xs mt-1">
               <div v-for="(part, partIndex) in message.parts" :key="`${message.id}-${part.type}-${partIndex}`">
                 <div v-if="part.type === 'text'">{{ part.text }}</div>
               </div>
@@ -70,20 +70,22 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
 
     <!-- Input Box Wrapper -->
     <div class="items-center flex flex-col w-full p-4 pt-0">
+
       <!-- Input Box -->
-      <div class="flex flex-col w-full bg-white rounded-2xl shadow-input">
-        <div ref="target" class="flex p-4">
+      <div class="flex flex-col items-end w-full bg-white rounded-2xl shadow-input">
+        <div ref="target" class="w-full p-4">
           <textarea
             ref="messageTextarea"
             v-model="messageInput"
             type="text"
             placeholder="Ask about projects, hobbies..."
-            class="text-gray-900 placeholder-gray-400 dark:placeholder-gray-500  focus:outline-none"
+            class="w-full resize-none  text-gray-900 placeholder-gray-400 dark:placeholder-gray-500  focus:outline-none"
             @keypress="handleTextareaKeyPress"
           ></textarea>
         </div>
 
-        <div class="flex h-8 w-8">
+        <!-- Button -->
+        <div class="flex h-8 w-8 mb-4 mr-4">
           <button
             class="hover:bg-gray-200 bg-neutral-300 inset-shadow-xs inset-shadow-white shadow-xs shadow-black hover:text-gray-900 rounded-md p-[9px] transition-all ease-in-out"
             :disabled="!messageInput.trim() || chat.status === 'streaming'"
@@ -107,7 +109,7 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
       <div class="flex w-fit rounded-b-lg p-2 text-[10px] leading-[12px] text-white/50 bg-black/80 mateo-shadow">
         Thanks to my friend <span class="text-white/75">&nbsp;@Matéo&nbsp;</span>who helped me build this.
       </div>
-      
+
     </div>
   </div>
 </template>
