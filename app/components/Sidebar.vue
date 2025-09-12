@@ -2,7 +2,7 @@
   <div class="relative flex flex-col w-[480px] shadow-sidebar">
   <!-- Sidebar -->
 
-    <div class="flex flex-col w-full h-screen z-10">
+    <div class="flex flex-col h-screen z-10">
     <!-- Wrapper for z-index -->
 
       <div class="flex flex-col p-8 gap-2">

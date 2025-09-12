@@ -28,16 +28,15 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 overflow-hidden">
-    <!-- Messages -->
+  <!-- Messages -->
+  <div class="flex flex-col flex-1 overflow-hidden font-sans leading-5">
 
-    <div class="flex flex-col h-full overflow-scroll overlay-scroll -mb-2">
-    <!-- Scrollable section -->      
-      <div class="relative flex flex-col h-fit p-8 gap-8">
+    <!-- Scrollable section -->
+    <div class="flex flex-col h-full overflow-auto overlay-scroll p-8 -mb-2">
       <!-- Initial message from Bastien -->
-        <div class="flex flex-col gap-2 font-sans">
+        <div class="flex flex-col gap-2">
           <p class="font-bold">Bastien <span class="text-green-500">*</span></p>
-          <div class="flex flex-col gap-2 leading-5">
+          <div class="flex flex-col gap-5">
             <p class="">Hi, I'm Bastien, a freelance 360° designer.</p>
             <p>I have a master in product design management (whatever that means) and certificates from one of the best
               business schools in the world.</p>
@@ -50,10 +49,10 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
         </div>
 
         <!-- AI SDK Vue Messages -->
-        <div v-for="(message, index) in chat.messages" :key="message.id || index" class="font-sans">
+        <div v-for="(message, index) in chat.messages" :key="message.id || index" class="">
           <template v-if="message.role === 'user'">
             <p class="font-bold text-right">Matéo</p>
-            <div class="bg-black/80 text-neutral-200 p-2 rounded-lg text-right rounded-tr-none">
+            <div class="bg-black/80 text-neutral-200 rounded-lg text-right rounded-tr-none">
               <div v-for="(part, partIndex) in message.parts" :key="`${message.id}-${part.type}-${partIndex}`">
                 <div v-if="part.type === 'text'">{{ part.text }}</div>
               </div>
@@ -62,33 +61,29 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
 
           <template v-else-if="message.role === 'assistant'">
             <p class="font-bold">Bastien <span class="text-green-500">*</span></p>
-            <div class="bg-amber-800/50 text-white p-2 rounded-lg rounded-tl-none">
               <div v-for="(part, partIndex) in message.parts" :key="`${message.id}-${part.type}-${partIndex}`">
                 <div v-if="part.type === 'text'">{{ part.text }}</div>
               </div>
-            </div>
           </template>
-        </div>
       </div>
     </div>
 
-    <!-- Input Box -->
-    <div class="flex flex-col items-center w-full p-4 bg-white">
-      <div
-        class="flex flex-col bg-white p-4 pb-2 rounded-2xl w-full border-[2px] border-neutral-300 shadow-input"
-      >
-        <div ref="target">
+    <!-- Input Box Wrapper -->
+    <div class="items-center flex flex-col w-full p-4 pt-0">
+      <!-- Input Box -->
+      <div class="flex flex-col w-full bg-white rounded-2xl shadow-input">
+        <div ref="target" class="flex p-4">
           <textarea
             ref="messageTextarea"
             v-model="messageInput"
             type="text"
             placeholder="Ask about projects, hobbies..."
-            class="w-full resize-none text-gray-900 placeholder-gray-400 dark:placeholder-gray-500  focus:outline-none min-h-10 placeholder:font-medium max-h-[150px]"
+            class="text-gray-900 placeholder-gray-400 dark:placeholder-gray-500  focus:outline-none"
             @keypress="handleTextareaKeyPress"
           ></textarea>
         </div>
 
-        <div class="flex w-full justify-end">
+        <div class="flex h-8 w-8">
           <button
             class="hover:bg-gray-200 bg-neutral-300 inset-shadow-xs inset-shadow-white shadow-xs shadow-black hover:text-gray-900 rounded-md p-[9px] transition-all ease-in-out"
             :disabled="!messageInput.trim() || chat.status === 'streaming'"
@@ -107,12 +102,12 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
           </button>
         </div>
       </div>
-
-      <div
-        class="flex w-fit rounded-b-lg pt-2 px-2 py-[5px] font-sans text-[10px] text-white/50 bg-black/80 mateo-shadow"
-      >
+      
+      <!-- Thank You Matéo Box -->
+      <div class="flex w-fit rounded-b-lg p-2 text-[10px] leading-[12px] text-white/50 bg-black/80 mateo-shadow">
         Thanks to my friend <span class="text-white/75">&nbsp;@Matéo&nbsp;</span>who helped me build this.
       </div>
+      
     </div>
   </div>
 </template>
