@@ -1,5 +1,5 @@
 <template>
-  <div class="relative flex flex-col w-[480px] overflow-hidden shadow-sidebar">
+  <div class="relative flex flex-col w-[480px] shadow-sidebar">
   <!-- Sidebar -->
 
     <div class="flex flex-col w-full h-screen z-10">
