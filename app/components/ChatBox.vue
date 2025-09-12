@@ -69,7 +69,7 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
     </div>
 
     <!-- Input Box Wrapper -->
-    <div class="items-center flex flex-col w-full p-4 pt-0">
+    <div class="z-10 items-center flex flex-col w-full p-4 pt-0">
 
       <!-- Input Box -->
       <div class="flex flex-col items-end w-full bg-white rounded-2xl shadow-input">
