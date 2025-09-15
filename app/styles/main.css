@@ -72,7 +72,7 @@ body {
 }
 
 .overlay-scroll::-webkit-scrollbar {
-  position: absolute;
+position: absolute;
 }
 
 
