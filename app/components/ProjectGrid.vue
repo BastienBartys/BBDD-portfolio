@@ -85,13 +85,15 @@ const projects = ref([
                 <h3 class="font-sans text-md text-black/60 leading-[20px]">
                   {{ project.name }}
                 </h3>
-                <div class="absolute aspect-video flex h-full left-[38px] top-[68px] rounded-tl-xl bg-gray-300  shadow-screen"></div>
+                <div class="absolute overflow-hidden aspect-video flex h-full left-[38px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen">
+                  <img src="/images/alt.jpg" alt="project.name" class="h-full w-full object-cover object-top object-left">
+                </div>
               </div>
             </div>
           </div>
       </div>
     </div>
       <!-- Background - behind everything -->
-      <div id="added-background" class="absolute -z-10 inset-0 bg-[#ebebeb] mix-blend-luminosity"></div>
+      <div id="added-background" class="absolute -z-1 inset-0 bg-[#ebebeb] mix-blend-luminosity"></div>
   </div>
 </template>
