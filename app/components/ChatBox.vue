@@ -63,7 +63,7 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
   <!-- Messages -->
   <div class="flex flex-col flex-1 overflow-hidden font-sans leading-5">
     <!-- Scrollable section -->
-    <div class="relative overflow-auto flex flex-col h-full overlay-scroll gap-4 -mb-4">
+    <div class="relative overflow-auto flex flex-col h-full overlay-scroll gap-4 pb-8 -mb-4">
       <!-- Initial message from Bastien -->
       <div class="flex flex-col px-8 gap-2">
         <p class="font-bold">Bastien <span class="text-green-500">*</span></p>
