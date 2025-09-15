@@ -80,15 +80,12 @@ const projects = ref([
         <!-- Project Card Wrapper -->
         <div v-for="project in projects" :key="project.id" class="flex col-span-2 row-span-2 p-1 w-full h-full">
             <!-- Project Card Style -->
-            <div class="relative flex bg-[#f5f5f5] bg-opacity-50 w-full h-full rounded-lg shadow-card p-4">
+            <div class="relative overflow-hidden flex bg-[#f5f5f5] bg-opacity-50 w-full h-full rounded-lg shadow-card p-4">
               <div class="flex items-start">
                 <h3 class="font-sans text-md text-black/60 leading-[20px]">
                   {{ project.name }}
                 </h3>
-                <p class="text-sm text-black/60 leading-relaxed font-sans">
-                  {{ project.description }}
-                </p>
-                <div class="absolute flex shadow-screen"></div>
+                <div class="absolute aspect-video flex h-full left-[38px] top-[68px] rounded-tl-xl bg-gray-300  shadow-screen"></div>
               </div>
             </div>
           </div>
