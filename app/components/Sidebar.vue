@@ -9,8 +9,8 @@
       <!-- Head -->
         <div class="flex items-center gap-3 opacity-80">
         <!-- Title -->
-          <img src="/icons/logo.svg" class="size-8 text-black" />
-          <h1 class="text-[40px] text-black">Bastien BARTYS</h1>
+          <img src="/icons/logo.svg" class="size-[40px]" />
+          <h1 class="text-[52px] leading-[56px]">Bastien BARTYS</h1>
         </div>
 
         <div class="flex gap-2">

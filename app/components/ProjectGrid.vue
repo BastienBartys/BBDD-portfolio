@@ -70,31 +70,31 @@ const projects = ref([
 </script>
 
 <template>
+  <!-- Grid master frame -->
   <div id="Master frame" class="relative flex flex-1 inset-0">
-    <!-- Grid master frame -->
 
-    <div id="content-wrapper" class="w-full p-8 z-10 overflow-auto overlay-scroll">
-      <!-- Wrapper for z-index -->
-
-      <div class="aspect-square w-full grid grid-cols-8 grid-rows-8 gap-4">
-        <div v-for="project in projects" :key="project.id">
-          <div class="flex col-span-2 row-span-2 w-full h-full bg-[#f5f5f5] bg-opacity-50 rounded-xl shadow-sm p-4">
-            <div class="flex items-center space-x-4 mb-4">
-              <div class="flex-1">
-                <h3 class="text-lg font-semibold text-gray-900 mb-1 font-sans">
+    <!-- Wrapper for z-index -->
+    <div id="content-wrapper" class="w-full p-4 z-10 overflow-auto overlay-scroll">
+      <!-- Grid Style -->  
+      <div class="aspect-square grid grid-cols-8 grid-rows-8">
+        <!-- Project Card Wrapper -->
+        <div v-for="project in projects" :key="project.id" class="flex col-span-2 row-span-2 p-1 w-full h-full">
+            <!-- Project Card Style -->
+            <div class="relative flex bg-[#f5f5f5] bg-opacity-50 w-full h-full rounded-lg shadow-card p-4">
+              <div class="flex items-start">
+                <h3 class="font-sans text-md text-black/60 leading-[20px]">
                   {{ project.name }}
                 </h3>
-                <p class="text-sm text-black-600 leading-relaxed font-sans">
+                <p class="text-sm text-black/60 leading-relaxed font-sans">
                   {{ project.description }}
                 </p>
+                <div class="absolute flex shadow-screen"></div>
               </div>
             </div>
           </div>
-        </div>
       </div>
     </div>
-
-    <!-- Background - behind everything -->
-    <div id="added-background" class="absolute -z-1 inset-0 bg-[#ebebeb] mix-blend-luminosity"></div>
+      <!-- Background - behind everything -->
+      <div id="added-background" class="absolute -z-10 inset-0 bg-[#ebebeb] mix-blend-luminosity"></div>
   </div>
 </template>
