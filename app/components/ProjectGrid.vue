@@ -9,7 +9,6 @@
     <div class="w-full p-4 z-10 overflow-auto overlay-scroll">
       <!-- Grid Style -->
       <div class="grid grid-cols-4 grid-rows-3 gap-2 size-full">
-        <!-- 12 manually written divs with Project 1, 2, 3 -->
         <div class="flex bg-[#f5f5f5]/50 rounded-lg shadow-card flex-col p-4">
           <p class="text-sm text-neutral-500 font-sans">Project 1</p>
         </div>
