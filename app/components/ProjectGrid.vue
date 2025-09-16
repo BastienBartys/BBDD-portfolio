@@ -5,39 +5,63 @@
 <template>
   <!-- Grid master frame -->
   <div class="relative flex flex-1 inset-0">
-    <!-- Wrapper for z-index -->
-    <div class="w-full p-4 z-10 overflow-auto overlay-scroll">
-      <!-- Grid Style -->
-      <div class="grid grid-cols-4 grid-rows-3 gap-2 size-full">
-        <div class="flex bg-[#f5f5f5]/50 rounded-lg shadow-card flex-col p-4">
-          <p class="text-sm text-neutral-500 font-sans">Project 1</p>
+    <div class="p-4 w-full h-full flex">
+      <div class="flex w-full border border-neutral-500/20">
+        <!-- Numbers -->
+        <div
+          class="grid grid-cols-1 grid-rows-6 text-center items-center px-3 text-black/60 border-r border-neutral-500/20"
+        >
+          <span>1</span>
+          <span>2</span>
+          <span>3</span>
+          <span>4</span>
+          <span>5</span>
+          <span>6</span>
         </div>
-        <div class="flex bg-[#f5f5f5]/50 rounded-lg shadow-card flex-col p-4">
-          <p class="text-sm text-neutral-500 font-sans">Project 2</p>
-        </div>
-        <div class="flex bg-[#f5f5f5]/50 rounded-lg shadow-card p-4 col-span-2">
-          <p class="text-sm text-neutral-500 font-sans">Project 3</p>
-        </div>
-        <div class="flex bg-[#f5f5f5]/50 rounded-lg shadow-card p-4 col-span-2">
-          <p class="text-sm text-neutral-500 font-sans">Project 4</p>
-        </div>
-        <div class="flex bg-[#f5f5f5]/50 rounded-lg shadow-card p-4">
-          <p class="text-sm text-neutral-500 font-sans">Project 5</p>
-        </div>
-        <div class="flex bg-[#f5f5f5]/50 rounded-lg shadow-card p-4">
-          <p class="text-sm text-neutral-500 font-sans">Project 6</p>
-        </div>
-        <div class="flex bg-[#f5f5f5]/50 rounded-lg shadow-card p-4">
-          <p class="text-sm text-neutral-500 font-sans">Project 7</p>
-        </div>
-        <div class="flex bg-[#f5f5f5]/50 rounded-lg shadow-card p-4">
-          <p class="text-sm text-neutral-500 font-sans">Project 8</p>
-        </div>
-        <div class="flex bg-[#f5f5f5]/50 rounded-lg shadow-card p-4">
-          <p class="text-sm text-neutral-500 font-sans">Project 9</p>
-        </div>
-        <div class="flex bg-[#f5f5f5]/50 rounded-lg shadow-card p-4">
-          <p class="text-sm text-neutral-500 font-sans">Project 10</p>
+        <!-- Grid -->
+        <div class="flex flex-col w-full">
+          <div class="grid grid-cols-4 grid-rows-3 gap-2 size-full p-1 border-b border-neutral-500/20">
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg flex-col p-4">
+              <p class="text-sm text-neutral-500 font-sans">Project 1</p>
+            </div>
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg flex-col p-4">
+              <p class="text-sm text-neutral-500 font-sans">Project 2</p>
+            </div>
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4 col-span-2">
+              <p class="text-sm text-neutral-500 font-sans">Project 3</p>
+            </div>
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4 col-span-2">
+              <p class="text-sm text-neutral-500 font-sans">Project 4</p>
+            </div>
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
+              <p class="text-sm text-neutral-500 font-sans">Project 5</p>
+            </div>
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
+              <p class="text-sm text-neutral-500 font-sans">Project 6</p>
+            </div>
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
+              <p class="text-sm text-neutral-500 font-sans">Project 7</p>
+            </div>
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
+              <p class="text-sm text-neutral-500 font-sans">Project 8</p>
+            </div>
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
+              <p class="text-sm text-neutral-500 font-sans">Project 9</p>
+            </div>
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
+              <p class="text-sm text-neutral-500 font-sans">Project 10</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-8 grid-rows-1 text-center items-center px-3 text-black/60">
+            <span>A</span>
+            <span>B</span>
+            <span>C</span>
+            <span>D</span>
+            <span>E</span>
+            <span>F</span>
+            <span>G</span>
+            <span>H</span>
+          </div>
         </div>
       </div>
     </div>
