@@ -21,14 +21,28 @@
         <!-- Grid -->
         <div class="flex flex-col w-full">
           <div class="grid grid-cols-4 grid-rows-3 gap-2 size-full p-1 border-b border-neutral-500/20">
-            <div class="flex bg-[#f5f5f5]/50 rounded-lg flex-col p-4">
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg flex-col p-4 relative overflow-hidden">
               <p class="text-sm text-neutral-500 font-sans">Project 1</p>
+              <div
+                class="absolute overflow-hidden aspect-video flex h-full left-[38px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen"
+              >
+                <img
+                  src="https://picsum.photos/1920/1080"
+                  alt="Project 1 Thumbnail"
+                  class="object-cover w-full h-full"
+                />
+              </div>
             </div>
             <div class="flex bg-[#f5f5f5]/50 rounded-lg flex-col p-4">
               <p class="text-sm text-neutral-500 font-sans">Project 2</p>
             </div>
-            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4 col-span-2">
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4 col-span-2 relative overflow-hidden">
               <p class="text-sm text-neutral-500 font-sans">Project 3</p>
+              <div
+                class="absolute overflow-hidden w-[87%] flex h-full left-[38px] top-[68px] rounded-t-xl bg-gray-300 shadow-screen"
+              >
+                <img src="https://picsum.photos/1920/580" alt="Project 3 Thumbnail" class="object-cover" />
+              </div>
             </div>
             <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4 col-span-2">
               <p class="text-sm text-neutral-500 font-sans">Project 4</p>
@@ -52,6 +66,7 @@
               <p class="text-sm text-neutral-500 font-sans">Project 10</p>
             </div>
           </div>
+          <!-- Letters -->
           <div class="grid grid-cols-8 grid-rows-1 text-center items-center px-3 text-black/60">
             <span>A</span>
             <span>B</span>
