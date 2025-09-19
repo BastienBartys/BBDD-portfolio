@@ -84,3 +84,7 @@ position: absolute;
 .bg-local-gradient-night {
   background: linear-gradient(180deg, #191970 0%, #002 100%);
 }
+
+.bg-bg {
+  background: #f5f5f5;
+}

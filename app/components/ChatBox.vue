@@ -63,7 +63,7 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
   <!-- Messages -->
   <div class="flex flex-col flex-1 overflow-hidden font-sans leading-5">
     <!-- Scrollable section -->
-    <div class="relative overflow-auto flex flex-col h-full overlay-scroll gap-4 pb-8 -mb-4">
+    <div class="relative z-0 overflow-auto flex flex-col h-full overlay-scroll pb-8 -mb-4">
       <!-- Initial message from Bastien -->
       <div class="flex flex-col px-8 gap-2">
         <p class="font-bold">Bastien <span class="text-green-500">*</span></p>
@@ -86,8 +86,8 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
       <!-- AI SDK Vue Messages -->
       <div v-for="group in groupedMessages" :key="group.user.id" class="relative flex flex-col gap-2">
         <!-- User -->
-        <div class="sticky top-0 flex p-4">
-          <div class="overflow-hidden flex w-full p-2 bg-[#33312E] leading-5 text-neutral-200 rounded-lg">
+        <div class="sticky top-0 flex p-8">
+          <div class="overflow-hidden flex w-full justify-center p-2 bg-[#33312E] leading-5 text-neutral-200 rounded-lg">
             <div v-for="(part, partIndex) in group.user.parts" :key="`user-${group.user.id}-${partIndex}`">
               <div v-if="part.type === 'text'">{{ part.text }}</div>
             </div>
@@ -106,40 +106,40 @@ const { textarea: messageTextarea, input: messageInput } = useTextareaAutosize()
       </div>
     </div>
 
-    <!-- Input Box Wrapper -->
-    <div class="z-10 items-center flex flex-col w-full p-4 pt-0">
+    <!-- Input Wrapper -->
+    <div class="z-10 flex flex-col w-full p-8 pt-0 items-center bg-bg">
+
       <!-- Input Box -->
-      <div class="flex flex-col items-end w-full bg-white rounded-2xl shadow-input">
-        <div ref="target" class="w-full p-4">
+      <div class="flex w-full items-center rounded-2xl shadow-input">
+        <!-- Input -->
+        <div ref="target" class="flex flex-1 p-4">
           <textarea
             ref="messageTextarea"
             v-model="messageInput"
             type="text"
             placeholder="Ask about projects, hobbies..."
-            class="w-full resize-none text-gray-900 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none"
+            class="w-full text-gray-900 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none resize-none"
             @keypress="handleTextareaKeyPress"
           ></textarea>
         </div>
 
         <!-- Button -->
-        <div class="flex h-8 w-8 mb-4 mr-4">
-          <button
-            class="hover:bg-gray-200 bg-neutral-300 inset-shadow-xs inset-shadow-white shadow-xs shadow-black hover:text-gray-900 rounded-md p-[9px] transition-all ease-in-out"
-            :disabled="!messageInput.trim() || chat.status === 'streaming'"
-            @click="submitMessage"
+        <button
+          class="flex items-center justify-center w-9 h-9 mr-2 bg-neutral-300 hover:bg-gray-200 inset-shadow-xs inset-shadow-white shadow-xs shadow-black hover:text-gray-900 rounded-lg transition-all ease-in-out"
+          :disabled="!messageInput.trim() || chat.status === 'streaming'"
+          @click="submitMessage"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-3"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="size-3"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-            </svg>
-          </button>
-        </div>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+          </svg>
+        </button>
       </div>
 
       <!-- Thank You Matéo Box -->
