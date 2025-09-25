@@ -5,7 +5,7 @@
 <template>
   <!-- Grid master frame -->
   <div class="relative flex flex-1 inset-0">
-    <div class="p-4 w-full h-full flex">
+    <div class="w-full h-full flex">
       <div class="flex w-full border border-neutral-500/20">
         <!-- Numbers -->
         <div
@@ -19,37 +19,27 @@
           <span>6</span>
         </div>
         <!-- Grid -->
-        <div class="flex flex-col w-full">
+        <div class="flex flex-col p-1 w-full">
           <div class="grid grid-cols-4 grid-rows-3 gap-2 size-full p-1 border-b border-neutral-500/20">
-            <div class="flex bg-[#f5f5f5]/50 rounded-lg flex-col p-4 relative overflow-hidden">
-              <p class="text-sm text-neutral-500 font-sans">Project 1</p>
-              <div
-                class="absolute overflow-hidden aspect-video flex h-full left-[38px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen"
-              >
-                <img
-                  src="https://picsum.photos/1920/1080"
-                  alt="Project 1 Thumbnail"
-                  class="object-cover w-full h-full"
-                />
-              </div>
+            <div class="relative overflow-hidden flex bg-[#f5f5f5]/50 rounded-lg flex-col p-4 shadow-card">
+              <p class="text-sm text-neutral-500 font-sans">Project · Luteria</p>
+              <div class="absolute overflow-hidden aspect-video flex h-full left-[48px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen bg-[url('/images/projects/luteria/luteria-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:left-[38px] "></div>
             </div>
-            <div class="flex bg-[#f5f5f5]/50 rounded-lg flex-col pt-4">
-              <p class="text-sm text-neutral-500 font-sans px-4">Project 2</p>
+            <div class="flex bg-[#f5f5f5]/50 rounded-lg flex-col shadow-card pt-4">
+              <p class="text-sm text-neutral-500 font-sans px-4">Reading · The Design of Everyday Things</p>
               <Book></Book>
             </div>
-            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4 col-span-2 relative overflow-hidden">
-              <p class="text-sm text-neutral-500 font-sans">Project 3</p>
-              <div
-                class="absolute overflow-hidden w-[85%] flex h-full left-[38px] top-[68px] rounded-t-xl bg-gray-300 shadow-screen"
-              >
-                <img src="https://picsum.photos/1920/580" alt="Project 3 Thumbnail" class="object-cover" />
-              </div>
+            <div class="relative overflow-hidden flex bg-[#f5f5f5]/50 rounded-lg p-4 col-span-2 shadow-card">
+              <p class="text-sm text-neutral-500 font-sans">Project · Sève</p>
+              <div class="absolute overflow-hidden aspect-video flex inset-x-[48px] top-[68px] rounded-t-xl bg-gray-300 shadow-screen bg-[url('/images/projects/sève/sève-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:inset-x-[38px]"></div>
             </div>
-            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4 col-span-2">
-              <p class="text-sm text-neutral-500 font-sans">Project 4</p>
+            <div class="relative overflow-hidden flex bg-[#f5f5f5]/50 rounded-lg p-4 col-span-2 shadow-card">
+              <p class="text-sm text-neutral-500 font-sans">Project · Holoffice</p>
+              <div class="absolute overflow-hidden aspect-video flex inset-x-[48px] top-[68px] rounded-t-xl bg-gray-300 shadow-screen bg-[url('/images/projects/holoffice/holoffice-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:inset-x-[38px]"></div>
             </div>
-            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
-              <p class="text-sm text-neutral-500 font-sans">Project 5</p>
+            <div class="relative overflow-hidden flex bg-[#f5f5f5]/50 rounded-lg flex-col p-4 shadow-card">
+              <p class="text-sm text-neutral-500 font-sans">Project · Debby Drago</p>
+              <div class="absolute overflow-hidden aspect-video flex h-full left-[48px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen bg-[url('/images/projects/debby/debby-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:left-[38px] "></div>
             </div>
             <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
               <p class="text-sm text-neutral-500 font-sans">Project 6</p>
@@ -57,14 +47,17 @@
             <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
               <p class="text-sm text-neutral-500 font-sans">Project 7</p>
             </div>
-            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
-              <p class="text-sm text-neutral-500 font-sans">Project 8</p>
+            <div class="relative overflow-hidden flex bg-[#f5f5f5]/50 rounded-lg flex-col p-4 shadow-card">
+              <p class="text-sm text-neutral-500 font-sans">Project · Get Star</p>
+              <div class="absolute overflow-hidden aspect-video flex h-full left-[48px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen bg-[url('/images/projects/getstar/getstar-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:left-[38px] "></div>
+            </div>
+            <div class="relative overflow-hidden flex bg-[#f5f5f5]/50 rounded-lg flex-col p-4 shadow-card">
+              <p class="text-sm text-neutral-500 font-sans">Project · ARMoni</p>
+              <div class="absolute overflow-hidden aspect-video flex h-full left-[48px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen bg-[url('/images/projects/armoni/armoni-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:left-[38px] "></div>
             </div>
             <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
-              <p class="text-sm text-neutral-500 font-sans">Project 9</p>
-            </div>
-            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
-              <p class="text-sm text-neutral-500 font-sans">Project 10</p>
+              <p class="text-sm text-neutral-500 font-sans">Reading · Fend Shui Modern</p>
+              <Book></Book>
             </div>
           </div>
           <!-- Letters -->
