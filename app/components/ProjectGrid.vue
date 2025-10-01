@@ -25,8 +25,8 @@
               <p class="text-sm text-neutral-500 font-sans">Project · Luteria</p>
               <div class="absolute overflow-hidden aspect-video flex h-full left-[48px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen bg-[url('/images/projects/luteria/luteria-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:left-[38px] "></div>
             </div>
-            <div class="flex bg-[#f5f5f5]/50 rounded-lg flex-col shadow-card pt-4">
-              <p class="text-sm text-neutral-500 font-sans px-4">Reading · The Design of Everyday Things</p>
+            <div class="relative overflow-hidden flex bg-[#f5f5f5]/50 rounded-lg flex-col shadow-card p-4">
+              <p class="text-sm text-neutral-500 font-sans">Reading · The Design of Everyday Things</p>
               <Book></Book>
             </div>
             <div class="relative overflow-hidden flex bg-[#f5f5f5]/50 rounded-lg p-4 col-span-2 shadow-card">
@@ -55,7 +55,7 @@
               <p class="text-sm text-neutral-500 font-sans">Project · ARMoni</p>
               <div class="absolute overflow-hidden aspect-video flex h-full left-[48px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen bg-[url('/images/projects/armoni/armoni-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:left-[38px] "></div>
             </div>
-            <div class="flex bg-[#f5f5f5]/50 rounded-lg p-4">
+            <div class="relative overflow-hidden flex bg-[#f5f5f5]/50 rounded-lg flex-col shadow-card p-4">
               <p class="text-sm text-neutral-500 font-sans">Reading · Fend Shui Modern</p>
               <Book></Book>
             </div>
