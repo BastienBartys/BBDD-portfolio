@@ -27,7 +27,7 @@
             </div>
             <div class="relative overflow-hidden flex bg-[#f5f5f5]/50 rounded-lg flex-col shadow-card p-4">
               <p class="text-sm text-neutral-500 font-sans">Reading · The Design of Everyday Things</p>
-              <Book></Book>
+              <Book imageUrl="/images/books/designeveryday.jpg"></Book>
             </div>
             <div class="relative overflow-hidden flex bg-[#f5f5f5]/50 rounded-lg p-4 col-span-2 shadow-card">
               <p class="text-sm text-neutral-500 font-sans">Project · Sève</p>
