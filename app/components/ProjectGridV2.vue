@@ -93,7 +93,5 @@ const projects = ref([
           </div>
       </div>
     </div>
-      <!-- Background - behind everything -->
-      <div id="added-background" class="absolute -z-1 inset-0 bg-[#ebebeb] mix-blend-luminosity"></div>
   </div>
 </template>
