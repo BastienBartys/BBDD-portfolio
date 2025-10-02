@@ -15,41 +15,41 @@
       <span>6</span>
     </div>
     <!-- Grid Flex -->
-    <div class="flex flex-col w-full h-screen">
+    <div class="flex flex-col w-full h-screen overflow-auto">
         <!-- Grid -->
-        <div class="flex flex-col h-fit md:h-full md:grid md:grid-cols-4 md:grid-rows-3 gap-2 p-8 md:p-2 md:border-b border-neutral-500/20">
+        <div class="h-fit md:h-full grid md:grid-cols-4 row-auto gap-2 p-8 md:p-2 md:border-b border-neutral-500/20">
           <!-- Grid Content -->
-          <div class="aspect-video md:aspect-auto relative overflow-hidden flex bg-card p-4 rounded-lg shadow-card">
+          <div class="aspect-square md:aspect-auto relative overflow-hidden flex bg-card p-4 rounded-lg shadow-card">
               <p class="text-sm text-neutral-500 font-sans">Project · Luteria</p>
               <div class="absolute overflow-hidden aspect-video flex h-full left-[48px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen bg-[url('/images/projects/luteria/luteria-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:left-[38px] "></div>
           </div>
-          <div class="aspect-video md:aspect-auto relative overflow-hidden flex bg-card p-4 shadow-card rounded-lg">
+          <div class="aspect-square md:aspect-auto relative overflow-hidden flex bg-card p-4 shadow-card rounded-lg">
               <p class="text-sm text-neutral-500 font-sans">Reading · The Design of Everyday Things</p>
               <Book image-url="/images/books/designeveryday.jpg"></Book>
           </div>
-          <div class="aspect-video md:aspect-auto relative overflow-hidden flex bg-card rounded-lg p-4 col-span-2 shadow-card">
+          <div class="aspect-video md:aspect-auto relative overflow-hidden flex bg-card rounded-lg p-4 col-span-1 md:col-span-2 shadow-card">
               <p class="text-sm text-neutral-500 font-sans">Project · Sève</p>
               <div class="absolute overflow-hidden aspect-video flex inset-x-[48px] top-[68px] rounded-t-xl bg-gray-300 shadow-screen bg-[url('/images/projects/sève/sève-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:inset-x-[38px]"></div>
           </div>
-          <div class="aspect-video md:aspect-auto relative overflow-hidden flex bg-card rounded-lg p-4 col-span-2 shadow-card">
+          <div class="aspect-video md:aspect-auto relative overflow-hidden flex bg-card rounded-lg p-4 col-span-1 md:col-span-2 shadow-card">
               <p class="text-sm text-neutral-500 font-sans">Project · Holoffice</p>
               <div class="absolute overflow-hidden aspect-video flex inset-x-[48px] top-[68px] rounded-t-xl bg-gray-300 shadow-screen bg-[url('/images/projects/holoffice/holoffice-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:inset-x-[38px]"></div>
           </div>
           <div class="aspect-video md:aspect-auto flex rounded-lg bg-[url('/images/3dshader1.png')] bg-cover bg-center shadow-card"></div>
-          <div class="aspect-video md:aspect-auto relative overflow-hidden flex bg-card rounded-lg flex-col p-4 shadow-card">
+          <div class="aspect-square md:aspect-auto relative overflow-hidden flex bg-card rounded-lg flex-col p-4 shadow-card">
               <p class="text-sm text-neutral-500 font-sans">Project · Debby Drago</p>
               <div class="absolute overflow-hidden aspect-video flex h-full left-[48px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen bg-[url('/images/projects/debby/debby-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:left-[38px] "></div>
           </div>
           <div class="aspect-video md:aspect-auto flex rounded-lg bg-[url('/images/3dshader2.png')] bg-cover bg-center shadow-card"></div>
-          <div class="aspect-video md:aspect-auto relative overflow-hidden flex bg-card rounded-lg flex-col p-4 shadow-card">
+          <div class="aspect-square md:aspect-auto relative overflow-hidden flex bg-card rounded-lg flex-col p-4 shadow-card">
               <p class="text-sm text-neutral-500 font-sans">Project · Get Star</p>
               <div class="absolute overflow-hidden aspect-video flex h-full left-[48px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen bg-[url('/images/projects/getstar/getstar-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:left-[38px] "></div>
           </div>
-          <div class="aspect-video md:aspect-auto relative overflow-hidden flex bg-card rounded-lg flex-col p-4 shadow-card">
+          <div class="aspect-square md:aspect-auto relative overflow-hidden flex bg-card rounded-lg flex-col p-4 shadow-card">
               <p class="text-sm text-neutral-500 font-sans">Project · ARMoni</p>
               <div class="absolute overflow-hidden aspect-video flex h-full left-[48px] top-[68px] rounded-tl-xl bg-gray-300 shadow-screen bg-[url('/images/projects/armoni/armoni-thumbnail.png')] bg-cover transition-all duration-250 ease-out hover:left-[38px] "></div>
           </div>
-          <div class="aspect-video md:aspect-auto relative overflow-hidden flex bg-card rounded-lg flex-col shadow-card p-4">
+          <div class="aspect-square md:aspect-auto relative overflow-hidden flex bg-card rounded-lg flex-col shadow-card p-4">
               <p class="text-sm text-neutral-500 font-sans">Reading · Fend Shui Modern</p>
               <Book></Book>
           </div>
