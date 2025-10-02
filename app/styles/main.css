@@ -94,3 +94,7 @@ position: absolute;
 .bg-bg {
   background: #f5f5f5;
 }
+
+.bg-card {
+  background: #f5f5f580;
+}
