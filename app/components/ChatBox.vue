@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed } from "vue";
+import { nextTick, onMounted } from "vue";
 import { Chat } from "@ai-sdk/vue";
 import { DefaultChatTransport } from "ai";
 import { getTextFromMessage } from "@nuxt/ui/utils/ai";
@@ -11,36 +11,9 @@ const chat = new Chat({
   }),
 });
 
-interface MessageGroup {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  user: any;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  assistants: any[];
-}
-
-const groupedMessages = computed<MessageGroup[]>(() => {
-  const groups: MessageGroup[] = [];
-  let currentGroup: MessageGroup | null = null;
-  for (const message of chat.messages) {
-    if (message.role === "user") {
-      if (currentGroup) {
-        groups.push(currentGroup);
-      }
-      currentGroup = {
-        user: message,
-        assistants: [],
-      };
-    } else if (message.role === "assistant") {
-      if (currentGroup) {
-        currentGroup.assistants.push(message);
-      }
-    }
-  }
-  if (currentGroup) {
-    groups.push(currentGroup);
-  }
-  return groups;
-});
+// Refs
+const messageInput = ref("");
+const messageTextarea = ref();
 
 // Event Handlers
 const submitMessage = (e: Event) => {
@@ -51,63 +24,71 @@ const submitMessage = (e: Event) => {
   }
 };
 
-const messageInput = ref("");
+// Auto-resize textarea
+const adjustTextareaHeight = () => {
+  nextTick(() => {
+    if (messageTextarea.value) {
+      messageTextarea.value.style.height = "auto";
+      messageTextarea.value.style.height = messageTextarea.value.scrollHeight + "px";
+    }
+  });
+};
+
+onMounted(adjustTextareaHeight);
+
+watch(messageInput, adjustTextareaHeight);
 </script>
 
 <template>
   <!-- Messages -->
-  <div class="flex flex-col flex-1 overflow-hidden font-sans leading-5">
-    <!-- Initial message from Bastien -->
-    <div class="flex flex-col px-8 gap-2">
-      <p class="font-bold">Bastien <span class="text-green-500">*</span></p>
-      <div class="flex flex-col gap-5">
-        <p class="">Hi, I'm Bastien, a freelance 360° designer.</p>
-        <p>
-          I have a master in product design management (whatever that means) and certificates from one of the best
-          business schools in the world.
-        </p>
-        <p>I love learning new things, testing new tools, and lately, I've been getting into code.</p>
-        <p>
-          When I'm not designing, you'll find me playing violin, sketching architecture concepts, or overthinking my
-          next chess move.
-        </p>
-        <p>I'm currently open to new opportunities in anything design related.</p>
+  <div class="flex flex-col flex-1 min-h-0 font-sans leading-5">
+    <!-- Scrollable Messages Area -->
+    <div class="flex-1 min-h-0 overflow-y-auto">
+      <!-- Initial message from Bastien -->
+      <div class="px-8 py-4">
+        <div class="flex flex-col gap-2">
+          <p class="font-bold">Bastien <span class="text-green-500">*</span></p>
+          <div class="flex flex-col gap-5">
+            <p class="">Hi, I'm Bastien, a freelance 360° designer.</p>
+            <p>
+              I have a master in product design management (whatever that means) and certificates from one of the best
+              business schools in the world.
+            </p>
+            <p>I love learning new things, testing new tools, and lately, I've been getting into code.</p>
+            <p>
+              When I'm not designing, you'll find me playing violin, sketching architecture concepts, or overthinking my
+              next chess move.
+            </p>
+            <p>I'm currently open to new opportunities in anything design related.</p>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <!-- Messages -->
-    <UChatMessages :status="chat.status" :should-auto-scroll="true">
-      <!-- AI SDK Vue Messages with custom user/assistant handling -->
-      <div v-for="group in groupedMessages" :key="group.user.id" class="relative flex flex-col gap-2">
-        <!-- User Message - Original styling (no Nuxt UI) -->
-        <div class="sticky top-0 flex py-8 px-6">
+      <div class="space-y-6 px-8">
+        <div v-for="message in chat.messages" :key="message.id" class="flex justify-center">
           <div
-            class="overflow-hidden flex w-full justify-center p-2 bg-[#33312E] leading-5 text-neutral-200 rounded-lg"
+            v-if="message.role === 'user'"
+            class="w-full text-center bg-[#33312E] leading-5 text-neutral-200 rounded-lg p-2"
           >
-            <div v-for="(part, partIndex) in group.user.parts" :key="`user-${group.user.id}-${partIndex}`">
-              <div v-if="part.type === 'text'">{{ part.text }}</div>
-            </div>
+            <MDC :value="getTextFromMessage(message)" :cache-key="message.id" unwrap="p" />
+          </div>
+          <div v-else class="w-full">
+            <MDC :value="getTextFromMessage(message)" :cache-key="message.id" unwrap="p" />
           </div>
         </div>
 
-        <!-- Assistant Messages - Use Nuxt UI with MDC -->
-        <div class="flex flex-col px-8 gap-2">
-          <UChatMessage
-            v-for="assistant in group.assistants"
-            :key="assistant.id"
-            :id="assistant.id"
-            :role="assistant.role"
-            :parts="assistant.parts"
-            variant="naked"
-            side="left"
-          >
-            <template #content>
-              <MDC :value="getTextFromMessage(assistant)" :cache-key="assistant.id" unwrap="p" />
-            </template>
-          </UChatMessage>
+        <!-- Loading indicator -->
+        <div v-if="chat.status === 'streaming'" class="flex justify-center">
+          <div class="flex items-center gap-2 px-3 py-2 text-neutral-500">
+            <div class="flex gap-1">
+              <div class="size-2 bg-current rounded-full animate-[bounce_1s_infinite]"></div>
+              <div class="size-2 bg-current rounded-full animate-[bounce_1s_0.1s_infinite]"></div>
+              <div class="size-2 bg-current rounded-full animate-[bounce_1s_0.2s_infinite]"></div>
+            </div>
+          </div>
         </div>
       </div>
-    </UChatMessages>
+    </div>
 
     <!-- Input Wrapper -->
     <div class="z-10 flex flex-col w-full p-8 pt-0 items-center bg-bg">
