@@ -47,19 +47,13 @@ watch(messageInput, adjustTextareaHeight);
       <!-- Initial message from Bastien -->
       <div class="px-8 py-4">
         <div class="flex flex-col gap-2">
-          <p class="font-bold">Bastien <span class="text-green-500">*</span></p>
+          <p class="font-bold">{{ $t("chat.bastien_name") }} <span class="text-green-500">*</span></p>
           <div class="flex flex-col gap-5">
-            <p class="">Hi, I'm Bastien, a freelance 360° designer.</p>
-            <p>
-              I have a master in product design management (whatever that means) and certificates from one of the best
-              business schools in the world.
-            </p>
-            <p>I love learning new things, testing new tools, and lately, I've been getting into code.</p>
-            <p>
-              When I'm not designing, you'll find me playing violin, sketching architecture concepts, or overthinking my
-              next chess move.
-            </p>
-            <p>I'm currently open to new opportunities in anything design related.</p>
+            <p class="">{{ $t("chat.bastien_intro") }}</p>
+            <p>{{ $t("chat.bastien_master") }}</p>
+            <p>{{ $t("chat.bastien_learning") }}</p>
+            <p>{{ $t("chat.bastien_hobbies") }}</p>
+            <p>{{ $t("chat.bastien_opportunities") }}</p>
           </div>
         </div>
       </div>
@@ -100,7 +94,7 @@ watch(messageInput, adjustTextareaHeight);
             ref="messageTextarea"
             v-model="messageInput"
             type="text"
-            placeholder="Ask about projects, hobbies..."
+            :placeholder="$t('chat.placeholder')"
             class="w-full text-gray-900 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none resize-none"
             @keydown.enter.exact.prevent="submitMessage"
             @keydown.enter.shift.exact="() => {}"
@@ -128,10 +122,10 @@ watch(messageInput, adjustTextareaHeight);
 
       <!-- Thank You Matéo Box -->
       <div class="flex w-fit rounded-b-lg p-2 text-[10px] leading-[12px] text-white/50 bg-black/80 mateo-shadow">
-        Thanks to my friend
+        {{ $t("chat.thanks_friend") }}
         <a href="https://www.linkedin.com/in/matéo-siam" class="text-white/75 hover:text-white underline"
           >&nbsp;@Matéo&nbsp;</a
-        >who helped me build this.
+        >
       </div>
     </div>
   </div>
