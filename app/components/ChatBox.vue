@@ -123,7 +123,7 @@ watch(messageInput, adjustTextareaHeight);
       <!-- Thank You Matéo Box -->
       <div class="flex w-fit rounded-b-lg p-2 text-[10px] leading-[12px] text-white/50 bg-black/80 mateo-shadow">
         {{ $t("chat.thanks_friend") }}
-        <a href="https://www.linkedin.com/in/matéo-siam" class="text-white/75 hover:text-white underline"
+        <a href="https://mateo-siam.com/" target="_blank" class="text-white/75 hover:text-white underline"
           >&nbsp;@Matéo&nbsp;</a
         >
       </div>
