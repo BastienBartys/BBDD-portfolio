@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { t, locale, setLocale } = useI18n();
+const { setLocale } = useI18n();
 </script>
 <template>
   <div class="relative h-full flex bg-transparent">
