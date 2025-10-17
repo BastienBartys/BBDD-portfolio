@@ -1,40 +1,55 @@
 <script setup lang="ts">
 import { getTextFromMessage } from "@nuxt/ui/utils/ai";
 import { useChat } from "~/composables/useChat";
+import { useView } from "~/composables/useView";
 
 const { setLocale } = useI18n();
 const { chat, messageInput, messageTextarea, submitMessage } = useChat();
+const { currentView, showChat, showProjects } = useView();
 
-// Mobile drawer open state
-const drawerOpen = ref(false);
+const el = useTemplateRef("el");
+// Swipe detection using useSwipe
+const { direction } = useSwipe(el);
 
-// Open drawer when new message is sent
+// Handle swipe gestures
+watch(direction, (newDirection) => {
+  if (newDirection === "right") {
+    // Swipe right: show projects if on chat
+    if (currentView.value === "chat") {
+      showProjects();
+    }
+  } else if (newDirection === "left") {
+    // Swipe left: show chat if on projects
+    if (currentView.value === "projects") {
+      showChat();
+    }
+  }
+});
+
+// Switch view when user sends a message (only if on projects view)
 watch(
-  () => chat.messages.length,
+  () => chat.messages?.length ?? 0,
   (newLen, oldLen) => {
-    if (newLen > oldLen) {
-      drawerOpen.value = true;
+    if (newLen > oldLen && currentView.value === "projects") {
+      showChat();
     }
   }
 );
 </script>
 <template>
-  <div class="relative h-full flex bg-transparent">
+  <div ref="el" class="relative h-full flex bg-transparent">
     <HeaderMobile class="md:hidden"></HeaderMobile>
     <Sidebar class="hidden md:flex"></Sidebar>
-    <ProjectGrid class=""></ProjectGrid>
 
-    <!-- Mobile Chat Drawer (only for mobile) -->
-    <UDrawer
-      v-model:open="drawerOpen"
-      direction="left"
-      :title="$t('chat.title')"
-      class="md:hidden"
-      :ui="{ content: 'bg-bg' }"
-    >
-      <template #body>
+    <!-- Conditionally show content based on view -->
+    <ProjectGrid v-if="currentView === 'projects'" class=""></ProjectGrid>
+
+    <!-- Chat view for mobile -->
+    <div v-else class="md:hidden flex flex-col h-full w-full bg-bg">
+      <!-- Messages -->
+      <div class="flex-1 min-h-0 overflow-y-auto font-sans leading-5">
         <!-- Initial message from Bastien -->
-        <div class="px-4 py-4">
+        <div class="px-8 py-4">
           <div class="flex flex-col gap-2">
             <p class="font-bold">{{ $t("chat.bastien_name") }} <span class="text-green-500">*</span></p>
             <div class="flex flex-col gap-5">
@@ -47,8 +62,8 @@ watch(
           </div>
         </div>
 
-        <div class="space-y-6 px-4">
-          <div v-for="message in chat.messages" :key="message.id" class="flex justify-center">
+        <div class="space-y-6 px-8 pb-20">
+          <div v-for="message in chat.messages ?? []" :key="message.id" class="flex justify-center">
             <div
               v-if="message.role === 'user'"
               class="w-full text-center bg-[#33312E] leading-5 text-neutral-200 rounded-lg p-2"
@@ -71,8 +86,8 @@ watch(
             </div>
           </div>
         </div>
-      </template>
-    </UDrawer>
+      </div>
+    </div>
 
     <div class="md:hidden absolute right-0 bottom-0 w-full">
       <div class="relative flex w-full h-full z-50">

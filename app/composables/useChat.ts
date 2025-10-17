@@ -4,7 +4,6 @@ import { DefaultChatTransport } from "ai";
 
 // Composable for chat functionality
 export const useChat = () => {
-  // AI SDK Vue setup
   const chat = new Chat({
     transport: new DefaultChatTransport({
       api: "/api/v1/chat",
