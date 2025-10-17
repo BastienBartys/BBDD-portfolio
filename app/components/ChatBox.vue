@@ -1,42 +1,8 @@
 <script lang="ts" setup>
-import { nextTick, onMounted } from "vue";
-import { Chat } from "@ai-sdk/vue";
-import { DefaultChatTransport } from "ai";
 import { getTextFromMessage } from "@nuxt/ui/utils/ai";
+import { useChat } from "~/composables/useChat";
 
-// AI SDK Vue setup
-const chat = new Chat({
-  transport: new DefaultChatTransport({
-    api: "/api/v1/chat",
-  }),
-});
-
-// Refs
-const messageInput = ref("");
-const messageTextarea = ref();
-
-// Event Handlers
-const submitMessage = (e: Event) => {
-  e.preventDefault();
-  if (messageInput.value.trim()) {
-    chat.sendMessage({ text: messageInput.value.trim() });
-    messageInput.value = "";
-  }
-};
-
-// Auto-resize textarea
-const adjustTextareaHeight = () => {
-  nextTick(() => {
-    if (messageTextarea.value) {
-      messageTextarea.value.style.height = "auto";
-      messageTextarea.value.style.height = messageTextarea.value.scrollHeight + "px";
-    }
-  });
-};
-
-onMounted(adjustTextareaHeight);
-
-watch(messageInput, adjustTextareaHeight);
+const { chat, messageInput, messageTextarea, submitMessage } = useChat();
 </script>
 
 <template>
