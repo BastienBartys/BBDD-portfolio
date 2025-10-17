@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@nuxt/ui";
 
 @theme {
   --font-sans: "Instrument Sans", "sans-serif";
@@ -7,37 +8,28 @@
 /* CSS Variables for drop and inner shadows */
 
 .shadow-button {
-  box-shadow: 
-  0px 0px 0px 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
 }
 
 .shadow-input {
-  box-shadow: 
-  0px 8px 16px -8px rgba(0, 0, 0, 0.5),
-  inset 0px 0px 0px 1px rgba(0, 0, 0, 0.25);
+  box-shadow: 0px 8px 16px -8px rgba(0, 0, 0, 0.5), inset 0px 0px 0px 1px rgba(0, 0, 0, 0.25);
 }
-  
+
 .shadow-sidebar {
-  box-shadow:
-  8px 0px 16px -8px rgba(0, 0, 0, 0.1);
+  box-shadow: 8px 0px 16px -8px rgba(0, 0, 0, 0.1);
 }
 
 .shadow-card {
-  box-shadow:
-  0px 0px 0px 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
 }
 
 .shadow-screen {
-  box-shadow:
-  0px 0px 0px 6px rgba(245, 245, 245, 1),
-  0px 0px 0px 8px rgba(0, 0, 0, 0.1),
-  0px 0px 16px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 0px 0px 0px 6px rgba(245, 245, 245, 1), 0px 0px 0px 8px rgba(0, 0, 0, 0.1),
+    0px 0px 16px 4px rgba(0, 0, 0, 0.25);
 }
 
 .shadow-book {
-  box-shadow:
-  0px 8px 16px 0px rgba(0, 0, 0, 0.1),
-  inset -2px 0px 2px 0px rgba(255, 255, 255, 0.5);
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1), inset -2px 0px 2px 0px rgba(255, 255, 255, 0.5);
 }
 
 /* CSS Variables for dark mode */
@@ -78,9 +70,8 @@ body {
 }
 
 .overlay-scroll::-webkit-scrollbar {
-position: absolute;
+  position: absolute;
 }
-
 
 /* CSS Variables for local gradient backgrounds */
 .bg-local-gradient {
