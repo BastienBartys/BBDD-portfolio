@@ -41,52 +41,55 @@ watch(
     <HeaderMobile class="md:hidden"></HeaderMobile>
     <Sidebar class="hidden md:flex"></Sidebar>
 
-    <!-- Conditionally show content based on view -->
-    <ProjectGrid v-if="currentView === 'projects'" class=""></ProjectGrid>
-
-    <!-- Chat view for mobile -->
-    <div v-else class="md:hidden flex flex-col h-full w-full bg-bg">
-      <!-- Messages -->
-      <div class="flex-1 min-h-0 overflow-y-auto font-sans leading-5">
-        <!-- Initial message from Bastien -->
-        <div class="px-8 py-4">
-          <div class="flex flex-col gap-2">
-            <p class="font-bold">{{ $t("chat.bastien_name") }} <span class="text-green-500">*</span></p>
-            <div class="flex flex-col gap-5">
-              <p>{{ $t("chat.bastien_intro") }}</p>
-              <p>{{ $t("chat.bastien_master") }}</p>
-              <p>{{ $t("chat.bastien_learning") }}</p>
-              <p>{{ $t("chat.bastien_hobbies") }}</p>
-              <p>{{ $t("chat.bastien_opportunities") }}</p>
+    <div>
+      <!-- Conditionally show content based on view -->
+      <Transition name="slide" mode="out-in">
+        <ProjectGrid v-if="currentView === 'projects'" key="projects" class=""></ProjectGrid>
+      </Transition>
+      <!-- Chat view for mobile -->
+      <Transition name="slide" mode="out-in">
+        <div v-if="currentView === 'chat'" key="chat" class="md:hidden flex flex-col h-full w-full bg-bg">
+          <!-- Messages -->
+          <div class="flex-1 min-h-0 overflow-y-auto font-sans leading-5">
+            <!-- Initial message from Bastien -->
+            <div class="px-8 py-4">
+              <div class="flex flex-col gap-2">
+                <p class="font-bold">{{ $t("chat.bastien_name") }} <span class="text-green-500">*</span></p>
+                <div class="flex flex-col gap-5">
+                  <p>{{ $t("chat.bastien_intro") }}</p>
+                  <p>{{ $t("chat.bastien_master") }}</p>
+                  <p>{{ $t("chat.bastien_learning") }}</p>
+                  <p>{{ $t("chat.bastien_hobbies") }}</p>
+                  <p>{{ $t("chat.bastien_opportunities") }}</p>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <div class="space-y-6 px-8 pb-20">
-          <div v-for="message in chat.messages ?? []" :key="message.id" class="flex justify-center">
-            <div
-              v-if="message.role === 'user'"
-              class="w-full text-center bg-[#33312E] leading-5 text-neutral-200 rounded-lg p-2"
-            >
-              <MDC :value="getTextFromMessage(message)" :cache-key="message.id" unwrap="p" />
-            </div>
-            <div v-else class="w-full">
-              <MDC :value="getTextFromMessage(message)" :cache-key="message.id" unwrap="p" />
-            </div>
-          </div>
-
-          <!-- Loading indicator -->
-          <div v-if="chat.status === 'streaming'" class="flex justify-center">
-            <div class="flex items-center gap-2 px-3 py-2 text-neutral-500">
-              <div class="flex gap-1">
-                <div class="size-2 bg-current rounded-full animate-[bounce_1s_infinite]"></div>
-                <div class="size-2 bg-current rounded-full animate-[bounce_1s_0.1s_infinite]"></div>
-                <div class="size-2 bg-current rounded-full animate-[bounce_1s_0.2s_infinite]"></div>
+            <div class="space-y-6 px-8 pb-20">
+              <div v-for="message in chat.messages ?? []" :key="message.id" class="flex justify-center">
+                <div
+                  v-if="message.role === 'user'"
+                  class="w-full text-center bg-[#33312E] leading-5 text-neutral-200 rounded-lg p-2"
+                >
+                  <MDC :value="getTextFromMessage(message)" :cache-key="message.id" unwrap="p" />
+                </div>
+                <div v-else class="w-full">
+                  <MDC :value="getTextFromMessage(message)" :cache-key="message.id" unwrap="p" />
+                </div>
+              </div>
+              <!-- Loading indicator -->
+              <div v-if="chat.status === 'streaming'" class="flex justify-center">
+                <div class="flex items-center gap-2 px-3 py-2 text-neutral-500">
+                  <div class="flex gap-1">
+                    <div class="size-2 bg-current rounded-full animate-[bounce_1s_infinite]"></div>
+                    <div class="size-2 bg-current rounded-full animate-[bounce_1s_0.1s_infinite]"></div>
+                    <div class="size-2 bg-current rounded-full animate-[bounce_1s_0.2s_infinite]"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </Transition>
     </div>
 
     <div class="md:hidden absolute right-0 bottom-0 w-full">
@@ -143,3 +146,19 @@ watch(
     </div>
   </div>
 </template>
+
+<style scoped>
+/* Blur transitions for view switching */
+.slide-enter-active,
+.slide-leave-active {
+  transition: all 0.2s ease-in-out;
+}
+.slide-enter-from {
+  opacity: 0;
+  filter: blur(1rem);
+}
+.slide-leave-to {
+  opacity: 0;
+  filter: blur(1rem);
+}
+</style>
