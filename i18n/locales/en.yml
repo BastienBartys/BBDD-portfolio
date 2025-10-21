@@ -20,6 +20,7 @@ projects:
   fengshui: "Reading · Feng Shui Modern"
 
 chat:
+  title: "Chat"
   bastien_name: "Bastien"
   bastien_intro: "Hi, I'm Bastien, a freelance 360° designer."
   bastien_master:
