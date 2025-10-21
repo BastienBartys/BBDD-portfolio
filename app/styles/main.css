@@ -15,6 +15,14 @@
   box-shadow: 0px 8px 16px -8px rgba(0, 0, 0, 0.5), inset 0px 0px 0px 1px rgba(0, 0, 0, 0.25);
 }
 
+.shadow-input-button {
+  box-shadow: inset 0px -2px 2px 0px rgba(0, 0, 0, 0.5), inset 0px 2px 2px 0px rgba(255, 255, 255, 0.6), inset 0px 1px 0px 0px rgba(50, 80, 50, 0.2), inset 0px -1px 0px 0px rgba(50, 80, 50, 0.6), inset 1px 0px 0px 0px rgba(50, 80, 50, 0.2), inset -1px 0px 0px 0px rgba(50, 80, 50, 0.2);
+}
+
+.shadow-input-button-icon {
+  box-shadow: 0px -1px 0px 0px rgba(0, 0, 0, 0.2), 0px 1px 0px 0px rgba(255, 255, 255, 1);
+}
+
 .shadow-sidebar {
   box-shadow: 8px 0px 16px -8px rgba(0, 0, 0, 0.1);
 }
@@ -24,12 +32,15 @@
 }
 
 .shadow-screen {
-  box-shadow: 0px 0px 0px 6px rgba(245, 245, 245, 1), 0px 0px 0px 8px rgba(0, 0, 0, 0.1),
-    0px 0px 16px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 0px 0px 0px 6px rgba(245, 245, 245, 1), 0px 0px 0px 8px rgba(0, 0, 0, 0.1), 0px 0px 16px 4px rgba(0, 0, 0, 0.25);
 }
 
 .shadow-book {
   box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1), inset -2px 0px 2px 0px rgba(255, 255, 255, 0.5);
+}
+
+.shadow-projectgrid {
+  box-shadow: inset 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
 }
 
 /* CSS Variables for dark mode */

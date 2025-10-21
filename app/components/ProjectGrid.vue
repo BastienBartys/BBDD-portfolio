@@ -2,7 +2,7 @@
 
 <template>
   <!-- Master -->
-  <div class="relative flex flex-1">
+  <div class="overflow-hidden relative flex flex-1 rounded-lg rounded-tr-xl shadow-projectgrid">
     <!-- Numbers -->
     <div
       class="hidden md:grid grid-cols-1 grid-rows-6 text-center items-center px-3 text-black/60 border-r border-neutral-500/20"
@@ -15,7 +15,7 @@
       <span>6</span>
     </div>
     <!-- Grid Flex -->
-    <div class="flex flex-col w-full h-screen overflow-auto">
+    <div class="flex flex-col w-full h-full overflow-auto">
       <!-- Grid -->
       <div class="h-fit md:h-full grid md:grid-cols-4 row-auto gap-2 p-8 md:p-2 md:border-b border-neutral-500/20">
         <!-- Grid Content -->
@@ -95,5 +95,7 @@
         <span>H</span>
       </div>
     </div>
+    <!-- Background Mix - behind everything -->
+    <div class="absolute -z-1 inset-0 bg-[#ebebeb] mix-blend-luminosity"></div>
   </div>
 </template>

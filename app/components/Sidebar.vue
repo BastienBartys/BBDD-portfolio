@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div class="flex flex-col shadow-sidebar w-[440px] bg-bg">
+  <div class="overflow-hidden flex flex-col shadow-sidebar w-[440px] bg-bg rounded-lg">
     <!-- Sidebar -->
 
     <div class="flex flex-col h-full z-10">
@@ -9,13 +9,13 @@
 
       <div class="flex flex-col p-8 gap-2">
         <!-- Head -->
-        <div class="flex justify-center items-center gap-3 opacity-80">
+        <div class="flex justify-start items-center gap-3 opacity-80">
           <!-- Title -->
           <img src="/icons/logo.svg" class="size-[40px]" />
           <h1 class="text-[48px] leading-[62px]">{{ $t("sidebar.name") }}</h1>
         </div>
 
-        <div class="flex justify-center gap-2">
+        <div class="flex justify-start gap-2">
           <!-- Links -->
           <Button
             to="https://drive.google.com/file/d/1xWrxrr6IjyuHDrdQHii3zbb6HwbqAUtV/view?usp=drive_link"
