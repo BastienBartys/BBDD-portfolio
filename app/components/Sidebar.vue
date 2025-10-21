@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div class="overflow-hidden flex flex-col shadow-sidebar w-[440px] bg-bg rounded-lg">
+  <div class="overflow-hidden flex flex-col w-[440px] bg-bg rounded-lg shadow-sidebar">
     <!-- Sidebar -->
 
     <div class="flex flex-col h-full z-10">
@@ -30,9 +30,7 @@
 
       <!-- ChatBox -->
       <ChatBox />
-    </div>
 
-    <!-- Background - behind everything -->
-    <!-- <div class="absolute -z-1 inset-0 bg-[#f5f5f5] mix-blend-luminosity"></div> -->
+    </div>
   </div>
 </template>

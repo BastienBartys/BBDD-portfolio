@@ -51,10 +51,10 @@ const { chat, messageInput, messageTextarea, submitMessage } = useChat();
     </div>
 
     <!-- Input & Thank U Wrapper -->
-    <div class="z-10 flex flex-col items-center w-full p-8 pt-0 bg-bg">
+    <div class="z-10 flex flex-col items-center w-full p-8 pt-0">
 
       <!-- Input Box -->
-      <div class="overflow-hidden flex w-full h-fit rounded-2xl shadow-input">
+      <div class="overflow-hidden flex w-full h-fit bg-bg rounded-2xl shadow-input">
         <!-- Input -->
         <div ref="target" class="flex w-full h-fit">
           <textarea
