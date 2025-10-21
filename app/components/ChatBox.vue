@@ -84,38 +84,40 @@ watch(messageInput, adjustTextareaHeight);
       </div>
     </div>
 
-    <!-- Input Wrapper -->
-    <div class="z-10 flex flex-col w-full p-8 pt-0 items-center bg-bg">
+    <!-- Input & Thank U Wrapper -->
+    <div class="z-10 flex flex-col items-center w-full p-8 pt-0 bg-bg">
+
       <!-- Input Box -->
-      <div class="flex w-full items-center rounded-2xl shadow-input">
+      <div class="overflow-hidden flex w-full h-fit rounded-2xl shadow-input">
         <!-- Input -->
-        <div ref="target" class="flex flex-1 p-4">
+        <div ref="target" class="flex w-full h-fit">
           <textarea
             ref="messageTextarea"
             v-model="messageInput"
             type="text"
             :placeholder="$t('chat.placeholder')"
-            class="w-full text-gray-900 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none resize-none"
+            class="flex w-full h-[40px] p-4 align-middle leading-5 text-gray-900 resize-none placeholder-gray-400 focus:outline-none"
+            rows="1"
             @keydown.enter.exact.prevent="submitMessage"
             @keydown.enter.shift.exact="() => {}"
-          ></textarea>
+          >
+          </textarea>
         </div>
-
         <!-- Button -->
         <button
-          class="flex items-center justify-center w-9 h-9 mr-2 bg-neutral-300 hover:bg-gray-200 inset-shadow-xs inset-shadow-white shadow-xs shadow-black hover:text-gray-900 rounded-lg transition-all ease-in-out"
+          class="flex h-[36px] m-2 items-center justify-center aspect-square bg-[#D3D5D3] shadow-input-button hover:bg-gray-200 hover:text-gray-900 rounded-lg transition-all ease-in-out"
           :disabled="!messageInput.trim() || chat.status === 'streaming'"
           @click="submitMessage"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            class="size-3"
             fill="none"
             viewBox="0 0 24 24"
+            class="size-3"
             stroke="currentColor"
             stroke-width="2"
           >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
           </svg>
         </button>
       </div>
