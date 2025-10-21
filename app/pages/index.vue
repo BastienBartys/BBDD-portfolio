@@ -37,9 +37,9 @@ watch(
 );
 </script>
 <template>
-  <div ref="el" class="overflow-hidden relative flex w-screen h-full bg-transparent p-4 gap-4">
+  <div ref="el" class="overflow-hidden relative flex flex-1 h-full bg-transparent p-4 gap-4">
   <HeaderMobile class="md:hidden"></HeaderMobile>
-    <Sidebar class="hidden md:block"></Sidebar>
+  <Sidebar class="hidden md:flex"></Sidebar>
   <div class="flex h-full w-full">
       <!-- Conditionally show content based on view -->
       <Transition name="slide" mode="out-in">

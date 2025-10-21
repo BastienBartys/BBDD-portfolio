@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <!-- Header -->
+  <!-- Mobile Header -->
   <div class="absolute flex w-full gap-3 items-center justify-center z-50 p-4">
     <!-- Title -->
     <img src="/icons/logo.svg" class="size-[32px]" />
