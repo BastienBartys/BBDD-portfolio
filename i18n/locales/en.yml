@@ -32,4 +32,8 @@ chat:
     chess move."
   bastien_opportunities: "I'm currently open to new opportunities in anything design related."
   placeholder: "Ask about projects, hobbies..."
-  thanks_friend: "Thanks to my friend Matéo who helped me build this."
+  thanks_friend_pre: "Thanks to my friend "
+  thanks_friend_post: " who helped me build this."
+  links:
+    mateo_name: "&#64;Matéo"
+    mateo_url: "https://mateo-siam.com/"

@@ -90,10 +90,10 @@ const { chat, messageInput, messageTextarea, submitMessage } = useChat();
 
       <!-- Thank You Matéo Box -->
       <div class="flex w-fit rounded-b-lg p-2 text-[10px] leading-[12px] text-white/50 bg-black/80 mateo-shadow">
-        {{ $t("chat.thanks_friend") }}
-        <a href="https://mateo-siam.com/" target="_blank" class="text-white/75 hover:text-white underline"
-          >&nbsp;@Matéo&nbsp;</a
-        >
+        {{ $t('chat.thanks_friend_pre') }}
+        <a :href="$t('chat.links.mateo_url')" target="_blank" class="text-white/80 hover:text-white/90" v-html="$t('chat.links.mateo_name')">
+        </a>
+        {{ $t('chat.thanks_friend_post') }}
       </div>
     </div>
   </div>
