@@ -36,5 +36,5 @@ chat:
   thanks_friend_pre: "Merci à mon ami "
   thanks_friend_post: " qui m'a aidé à construire ça."
   links:
-    mateo_name: "@Matéo"
+    mateo_name: "&#64;Matéo"
     mateo_url: "https://mateo-siam.com/"
