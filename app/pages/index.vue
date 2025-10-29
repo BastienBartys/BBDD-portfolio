@@ -90,58 +90,57 @@ watch(
       </Transition>
     </div>
 
-    <div class="md:hidden absolute inset-x-0 bottom-0">
-      <div class="relative flex w-full h-full z-50">
-        <div class="absolute -z-20 inset-0 mask-b-from-10 backdrop-blur-md"></div>
+    <div class="absolute overflow-hidden flex inset-x-2 bottom-2 p-4 rounded-b-lg z-50 md:hidden">
+        <!-- Input Box -->
+        <div class="overflow-hidden flex w-full h-fit bg-bg rounded-2xl shadow-input font-sans">
+          <!-- Input -->
+          <div ref="target" class="flex w-full h-fit">
+            <textarea
+              ref="messageTextarea"
+              v-model="messageInput"
+              type="text"
+              :placeholder="$t('chat.placeholder')"
+              class="flex w-full h-[40px] p-4 align-middle leading-5 text-gray-900 resize-none placeholder-gray-400 focus:outline-none"
+              rows="1"
+              @keydown.enter.exact.prevent="submitMessage"
+              @keydown.enter.shift.exact="() => {}"
+            ></textarea>
+          </div>
+          <!-- Button -->
+          <button
+            class="flex h-[36px] m-2 items-center justify-center aspect-square bg-[#D3D5D3] shadow-input-button hover:bg-gray-200 hover:text-gray-900 rounded-lg transition-all ease-in-out"
+            :disabled="!messageInput.trim() || chat.status === 'streaming'"
+            @click="submitMessage"
+          > 
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="size-3"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            </svg>
+          </button>
+        </div>
+        <!-- Blur Mask -->
+        <div class="absolute -z-20 inset-0 mask-t-from-10 backdrop-blur-md"></div>
         <!-- Gradient Background -->
         <div class="absolute -z-10 inset-0 bg-linear-to-t from-[#f5f5f5] to-transparent"></div>
-        <div class="z-10 flex flex-col w-full p-4 pt-0 items-center">
-          <!-- Input Box -->
-          <div class="overflow-hidden flex w-full h-fit bg-bg rounded-2xl shadow-input font-sans">
-            <!-- Input -->
-            <div ref="target" class="flex w-full h-fit">
-              <textarea
-                ref="messageTextarea"
-                v-model="messageInput"
-                type="text"
-                :placeholder="$t('chat.placeholder')"
-                class="flex w-full h-[40px] p-4 align-middle leading-5 text-gray-900 resize-none placeholder-gray-400 focus:outline-none"
-                rows="1"
-                @keydown.enter.exact.prevent="submitMessage"
-                @keydown.enter.shift.exact="() => {}"
-              ></textarea>
-            </div>
-            <!-- Button -->
-            <button
-              class="flex h-[36px] m-2 items-center justify-center aspect-square bg-[#D3D5D3] shadow-input-button hover:bg-gray-200 hover:text-gray-900 rounded-lg transition-all ease-in-out"
-              :disabled="!messageInput.trim() || chat.status === 'streaming'"
-              @click="submitMessage"
-            > 
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="size-3"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-              </svg>
-            </button>
-          </div>
-        </div>
       </div>
-    </div>
-    <!-- Local Gradient Background - behind everything -->
-    <div class="absolute -z-10 inset-0 bg-local-gradient"></div>
-    <!-- Language Switcher
-    <div class="absolute top-4 right-4 z-20">
-      <h1>{{ $t("homepage.title") }}</h1>
+      
+      <!-- Local Gradient Background - behind everything -->
+      <div class="absolute -z-10 inset-0 bg-local-gradient"></div>
+      
+      <!-- Language Switcher
+      <div class="absolute top-4 right-4 z-20">
+        <h1>{{ $t("homepage.title") }}</h1>
       <button @click="setLocale('fr')">FR</button>
       <button @click="setLocale('en')">EN</button>
     </div>-->
   </div>
-</template>
+  </template>
 
 <style scoped>
 /* Blur transitions for view switching */
