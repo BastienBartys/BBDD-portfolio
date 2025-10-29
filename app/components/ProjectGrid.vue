@@ -2,7 +2,7 @@
 
 <template>
   <!-- Master -->
-  <div class="overflow-hidden relative flex flex-col md:flex-row w-full h-full rounded-lg md:rounded-tr-xl shadow-project-grid">
+  <div class="overflow-hidden relative flex flex-col md:flex-row w-full h-full rounded-2xl md:rounded-lg md:rounded-tr-xl shadow-project-grid">
     <!-- Numbers -->
     <div
       class="hidden md:grid grid-cols-1 grid-rows-6 text-center items-center px-3 text-black/60 md:border-r border-neutral-500/20"

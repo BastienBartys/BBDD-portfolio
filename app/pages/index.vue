@@ -90,7 +90,7 @@ watch(
       </Transition>
     </div>
 
-    <div class="absolute overflow-hidden flex inset-x-2 bottom-2 p-4 rounded-b-lg z-50 md:hidden">
+    <div class="absolute overflow-hidden flex inset-x-2 bottom-2 p-4 rounded-b-2xl z-50 md:hidden">
         <!-- Input Box -->
         <div class="overflow-hidden flex w-full h-fit bg-bg rounded-2xl shadow-input font-sans">
           <!-- Input -->
