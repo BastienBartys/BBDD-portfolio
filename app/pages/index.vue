@@ -38,12 +38,11 @@ watch(
 </script>
 <template>
   <div ref="el" class="overflow-hidden relative flex flex-col md:flex-row flex-1 h-full bg-transparent p-2 md:p-4 gap-4">
-  <HeaderMobile class="md:hidden"></HeaderMobile>
-  <Sidebar class="hidden md:flex"></Sidebar>
-  <div class="flex h-full w-full">
+    <Sidebar class="hidden md:flex"></Sidebar>
+    <div class="flex h-full w-full">
       <!-- Conditionally show content based on view -->
       <Transition name="slide" mode="out-in">
-        <ProjectGrid v-if="currentView === 'projects'" key="projects" class="overflow-hidden relative flex w-full h-full rounded-lg md:rounded-tr-xl shadow-project-grid"></ProjectGrid>
+        <ProjectGrid v-if="currentView === 'projects'" key="projects"></ProjectGrid>
       </Transition>
       <!-- Chat view for mobile -->
       <Transition name="slide" mode="out-in">
@@ -91,7 +90,7 @@ watch(
       </Transition>
     </div>
 
-    <div class="md:hidden absolute right-0 bottom-0 w-full">
+    <div class="md:hidden absolute inset-x-0 bottom-0">
       <div class="relative flex w-full h-full z-50">
         <div class="absolute -z-20 inset-0 mask-b-from-10 backdrop-blur-md"></div>
         <!-- Gradient Background -->

@@ -2,10 +2,10 @@
 
 <template>
   <!-- Master -->
-  <div class="">
+  <div class="overflow-hidden relative flex flex-col md:flex-row w-full h-full rounded-lg md:rounded-tr-xl shadow-project-grid">
     <!-- Numbers -->
     <div
-      class="hidden md:grid grid-cols-1 grid-rows-6 text-center items-center px-3 text-black/60 border-r border-neutral-500/20"
+      class="hidden md:grid grid-cols-1 grid-rows-6 text-center items-center px-3 text-black/60 md:border-r border-neutral-500/20"
     >
       <span>1</span>
       <span>2</span>
@@ -19,6 +19,8 @@
       <!-- Grid -->
       <div class="h-fit md:h-full grid md:grid-cols-4 row-auto gap-2 p-8 md:p-2 md:border-b border-neutral-500/20">
         <!-- Grid Content -->
+    <HeaderMobile class="md:hidden"></HeaderMobile>
+
         <div class="aspect-square md:aspect-auto relative overflow-hidden flex bg-card p-4 rounded-lg shadow-card">
           <p class="text-sm text-neutral-500 font-sans">{{ $t("projects.luteria") }}</p>
           <div
