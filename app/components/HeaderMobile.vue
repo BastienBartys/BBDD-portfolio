@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div class="absolute overflow-hidden flex inset-x-0 top-0 m-2 rounded-t-lg">
+  <div class="absolute overflow-hidden flex inset-x-0 top-0 m-[9px] rounded-t-lg">
     <!-- Mobile Header -->
     <div class="overflow-hidden flex w-full p-4 gap-3 items-center justify-center z-50">
       <!-- Title -->

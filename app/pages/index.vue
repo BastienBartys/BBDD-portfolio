@@ -43,7 +43,7 @@ watch(
   <div class="flex h-full w-full">
       <!-- Conditionally show content based on view -->
       <Transition name="slide" mode="out-in">
-        <ProjectGrid v-if="currentView === 'projects'" key="projects" class="overflow-hidden relative flex w-full h-full rounded-lg rounded-tr-xl shadow-project-grid"></ProjectGrid>
+        <ProjectGrid v-if="currentView === 'projects'" key="projects" class="overflow-hidden relative flex w-full h-full rounded-lg md:rounded-tr-xl shadow-project-grid"></ProjectGrid>
       </Transition>
       <!-- Chat view for mobile -->
       <Transition name="slide" mode="out-in">
