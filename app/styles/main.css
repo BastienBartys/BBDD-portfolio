@@ -24,7 +24,7 @@
 }
 
 .shadow-sidebar {
-  box-shadow: 8px 0px 16px -8px rgba(0, 0, 0, 0.1);
+  box-shadow: 8px 0px 16px -8px rgba(0, 0, 0, 0.1), 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
 }
 
 .shadow-main {
@@ -68,7 +68,7 @@ body {
 
 /* CSS Variables for scrollbar styles*/
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 0px;
 }
 
 ::-webkit-scrollbar-track {
