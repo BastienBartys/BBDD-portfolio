@@ -46,11 +46,23 @@ watch(
       </Transition>
       <!-- Chat view for mobile -->
       <Transition name="slide" mode="out-in">
-        <div v-if="currentView === 'chat'" key="chat" class="md:hidden flex flex-col h-full w-full bg-bg">
+        <div v-if="currentView === 'chat'" key="chat" class="overflow-hidden relative flex flex-col h-full w-full bg-transparent rounded-2xl shadow-project-grid md:hidden">
           <!-- Messages -->
-          <div class="flex-1 min-h-0 overflow-y-auto font-sans leading-5">
+          <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
+            <HeaderMobile class="m-0"></HeaderMobile>
+            <!-- Links -->
+            <div class="flex justify-start gap-2 px-8">
+              <Button
+                to="https://drive.google.com/file/d/1xWrxrr6IjyuHDrdQHii3zbb6HwbqAUtV/view?usp=drive_link"
+                :text="$t('sidebar.buttons.cv')"
+                icon-name="cv"
+              />
+              <Button to="mailto:bastien.bartys@protonmail.com" :text="$t('sidebar.buttons.email')" icon-name="email" />
+              <Button to="https://linkedin.com/in/bb-dd/" :text="$t('sidebar.buttons.linkedin')" icon-name="linkedin" />
+              <Button to="https://x.com/bastienbartys" :text="$t('sidebar.buttons.twitter')" icon-name="twitter" />
+            </div>
             <!-- Initial message from Bastien -->
-            <div class="px-8 py-4">
+            <div class="py-4 px-8 font-sans leading-5">
               <div class="flex flex-col gap-2">
                 <p class="font-bold">{{ $t("chat.bastien_name") }} <span class="text-green-500">*</span></p>
                 <div class="flex flex-col gap-5">
@@ -62,7 +74,7 @@ watch(
                 </div>
               </div>
             </div>
-            <div class="space-y-6 px-8 pb-20">
+            <div class="space-y-6 px-8 pb-20 font-sans leading-5">
               <div v-for="message in chat.messages ?? []" :key="message.id" class="flex justify-center">
                 <div
                   v-if="message.role === 'user'"
@@ -86,7 +98,9 @@ watch(
               </div>
             </div>
           </div>
-        </div>
+      <!-- Background Mix - behind everything -->
+      <div class="absolute -z-1 inset-0 bg-[#ebebeb] mix-blend-luminosity"></div>
+          </div>
       </Transition>
     </div>
 
