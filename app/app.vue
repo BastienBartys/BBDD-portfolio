@@ -1,4 +1,11 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+useSeoMeta({
+  ogImage: 'https://bastienbartys.com/images/og-image.jpg',
+  ogTitle:'Bastien Bartys · BBDD',
+  ogDescription: 'Portfolio of a thinker who designs and build solutions.',
+  ogUrl: 'https://bastienbartys.com',
+})
+</script>
 
 <template>
   <UApp>
