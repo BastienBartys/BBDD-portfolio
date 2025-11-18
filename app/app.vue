@@ -1,9 +1,35 @@
 <script setup lang="ts">
+
+const title = 'Bastien Bartys'
+const description = 'Portfolio of a thinker who designs & builds solutions that matter.'
+const url = 'https://bastienbartys.com'
+const image = `${url}/images/og-image.jpg`
+const color = `#363430`
+
 useSeoMeta({
-  ogImage: 'https://bastienbartys.com/images/og-image.jpg',
-  ogTitle:'Bastien Bartys · BBDD',
-  ogDescription: 'Portfolio of a thinker who designs and build solutions.',
-  ogUrl: 'https://bastienbartys.com',
+  //Basic infos
+  author: 'Bastien Bartys',
+  title: title,
+  titleTemplate: 'BBDD · Designing & building solutions that matter.',
+  
+  //Open graph
+  ogLocale: 'en_GB',
+  ogType: 'website',
+  ogSiteName: 'Bastien Bartys',
+  ogUrl: url,
+  ogTitle: title,
+  ogDescription: description,
+  ogImage: image,
+
+  //Twitter
+  twitterCard: 'summary_large_image',
+  twitterImage: image,
+  twitterTitle: title,
+  twitterDescription: description,
+
+  //Theme colors
+  themeColor: color,
+  msapplicationTileColor: color,
 })
 </script>
 
@@ -12,6 +38,7 @@ useSeoMeta({
     <NuxtPage />
   </UApp>
 </template>
+
 <style>
 body,
 html,
