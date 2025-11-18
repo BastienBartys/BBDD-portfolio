@@ -17,14 +17,10 @@
 
         <!-- Links -->
         <div class="flex justify-start gap-2">
-          <Button
-            to="https://drive.google.com/file/d/1xWrxrr6IjyuHDrdQHii3zbb6HwbqAUtV/view?usp=drive_link"
-            :text="$t('sidebar.buttons.cv')"
-            icon-name="cv"
-          />
-          <Button to="mailto:bastien.bartys@protonmail.com" :text="$t('sidebar.buttons.email')" icon-name="email" />
-          <Button to="https://linkedin.com/in/bb-dd/" :text="$t('sidebar.buttons.linkedin')" icon-name="linkedin" />
-          <Button to="https://x.com/bastienbartys" :text="$t('sidebar.buttons.twitter')" icon-name="twitter" />
+          <Button target=_blank to="https://drive.google.com/file/d/1xWrxrr6IjyuHDrdQHii3zbb6HwbqAUtV/view?usp=drive_link" :text="$t('sidebar.buttons.cv')" icon-name="cv" />
+          <Button target=_blank to="mailto:bastien.bartys@protonmail.com" :text="$t('sidebar.buttons.email')" icon-name="email" />
+          <Button target=_blank to="https://linkedin.com/in/bb-dd/" :text="$t('sidebar.buttons.linkedin')" icon-name="linkedin" />
+          <Button target=_blank to="https://x.com/BastienBartys" :text="$t('sidebar.buttons.twitter')" icon-name="twitter" />
         </div>
       </div>
 

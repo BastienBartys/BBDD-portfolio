@@ -7,7 +7,7 @@ const image = `${url}/images/og-image.jpg`
 const color = `#363430`
 
 useSeoMeta({
-  //Basic infos
+  //Basic SEO
   author: 'Bastien Bartys',
   title: title,
   titleTemplate: 'BBDD · Designing & building solutions that matter.',
