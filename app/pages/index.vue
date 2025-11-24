@@ -37,7 +37,7 @@ watch(
 );
 </script>
 <template>
-  <div ref="el" class="overflow-hidden relative flex flex-col md:flex-row flex-1 h-full bg-transparent p-2 md:p-4 gap-4">
+  <div ref="el" class="overflow-hidden relative flex flex-col md:flex-row flex-1 h-full bg-transparent p-2 gap-2">
     <Sidebar class="hidden md:flex"></Sidebar>
     <div class="flex h-full w-full">
       <!-- Conditionally show content based on view -->

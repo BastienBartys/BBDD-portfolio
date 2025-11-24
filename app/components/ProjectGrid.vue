@@ -4,7 +4,7 @@
   <!-- Master -->
   <div class="overflow-hidden relative flex flex-col md:flex-row w-full h-full rounded-2xl md:rounded-lg md:rounded-tr-xl shadow-project-grid">
     <!-- Numbers -->
-    <div
+    <!-- <div
       class="hidden md:grid grid-cols-1 grid-rows-6 text-center items-center px-3 text-black/60 md:border-r border-neutral-500/20"
     >
       <span>1</span>
@@ -13,7 +13,7 @@
       <span>4</span>
       <span>5</span>
       <span>6</span>
-    </div>
+    </div> -->
     <!-- Grid Flex -->
     <div class="flex flex-col w-full h-full overflow-auto">
       <!-- Grid -->
@@ -86,7 +86,7 @@
       </div>
 
       <!-- Letters -->
-      <div class="hidden md:grid grid-cols-8 grid-rows-1 text-center items-center px-3 text-black/60">
+      <!-- <div class="hidden md:grid grid-cols-8 grid-rows-1 text-center items-center px-3 text-black/60">
         <span>A</span>
         <span>B</span>
         <span>C</span>
@@ -95,7 +95,7 @@
         <span>F</span>
         <span>G</span>
         <span>H</span>
-      </div>
+      </div> -->
     </div>
     <!-- Background Mix - behind everything -->
     <div class="absolute -z-1 inset-0 bg-[#ebebeb] mix-blend-luminosity"></div>

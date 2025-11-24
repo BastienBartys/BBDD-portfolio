@@ -90,7 +90,7 @@ body {
 
 /* CSS Variables for local gradient backgrounds */
 .bg-local-gradient {
-  background: linear-gradient(180deg, #a4bcd6 0%, #a4bbe4 20%, #fbd3a0 50%, #fcb77c 70%, #f99d5b 90%, #f37645 100%);
+  background: radial-gradient(ellipse 600vw 100vh at 50% 100%, #454DEF 0%, #A4BBE4 35%, #FBD051 60%, #F6AA5E 80%, #E5664D 100%);
 }
 
 .bg-local-gradient-night {
