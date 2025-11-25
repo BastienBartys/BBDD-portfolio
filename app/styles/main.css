@@ -90,7 +90,7 @@ body {
 
 /* CSS Variables for local gradient backgrounds */
 .bg-local-gradient {
-  background: radial-gradient(ellipse 600vw 100vh at 50% 100%, #454DEF 0%, #A4BBE4 35%, #FBD051 60%, #F6AA5E 80%, #E5664D 100%);
+  background: radial-gradient(ellipse 600vw 100vh at 50% 100%, #E5664D 0%, #F6AA5E 20%, #FBD051 40%, #A4BBE4 65%, #454DEF 100%);
 }
 
 .bg-local-gradient-night {
@@ -102,5 +102,5 @@ body {
 }
 
 .bg-card {
-  background: #f5f5f580;
+  background: #ffffffbf;
 }
