@@ -17,7 +17,7 @@
     <!-- Grid Flex -->
     <div class="flex flex-col w-full h-full overflow-auto">
       <!-- Grid -->
-      <div class="h-fit md:h-full grid md:grid-cols-4 row-auto gap-2 p-8 md:p-2 md:border-b border-neutral-500/20">
+      <div class="h-fit md:h-full grid md:grid-cols-4 row-auto gap-2">
         <!-- Grid Content -->
     <HeaderMobile class="md:hidden"></HeaderMobile>
 
@@ -98,6 +98,6 @@
       </div> -->
     </div>
     <!-- Background Mix - behind everything -->
-    <div class="absolute -z-1 inset-0 bg-[#ebebeb] mix-blend-luminosity"></div>
+    <!-- <div class="absolute -z-1 inset-0 bg-[#ebebeb] mix-blend-luminosity"></div> -->
   </div>
 </template>
