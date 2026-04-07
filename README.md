@@ -30,7 +30,7 @@ Nuxt handles the routing, SSR, and API integration seamlessly.
 The app renders pages on the server for better performance and SEO, while client-side hydration adds
 interactivity.
 
-## 🛠️ Getting Started
+## Getting Started
 
 ### Prerequisites
 

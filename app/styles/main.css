@@ -5,7 +5,7 @@
   --font-sans: "Instrument Sans", "sans-serif";
 }
 
-/* CSS Variables for drop and inner shadows */
+/* Variables for drop and inner shadows */
 
 .shadow-button {
   box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
@@ -47,10 +47,14 @@
   box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
 }
 
-/* CSS Variables for dark mode */
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Variables for borders */
+.border-section {
+  border-color: #CCCCCC;
+}
+
+/* Variables for divs */
+.box-md {
+  @apply flex gap-2 p-4;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -60,13 +64,14 @@
   }
 }
 
-/* Global body styles */
-body {
-  color: var(--foreground);
-  background: var(--background);
+/* Variables for texts */
+.body-sm {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 13px;
+  line-height: 16px;
 }
 
-/* CSS Variables for scrollbar styles*/
+/* Variables for scrollbar*/
 ::-webkit-scrollbar {
   width: 0px;
 }
@@ -88,7 +93,7 @@ body {
   position: absolute;
 }
 
-/* CSS Variables for local gradient backgrounds */
+/* Variables for backgrounds */
 .bg-local-gradient {
   background: radial-gradient(ellipse 600vw 100vh at 50% 100%, #E5664D 0%, #F6AA5E 20%, #FBD051 40%, #A4BBE4 65%, #454DEF 100%);
 }
@@ -98,9 +103,9 @@ body {
 }
 
 .bg-bg {
-  background: #f5f5f5;
+  background: #F0F0F0;
 }
 
-.bg-card {
-  background: #ffffffbf;
+.bg-body {
+  background: radial-gradient(ellipse 100vw 100vh at 50% 15%, #f5f5f5 0%, #EBEBEB 100%);
 }
