@@ -5,6 +5,27 @@
   --font-sans: "Instrument Sans", "sans-serif";
 }
 
+/* Variables for colors */
+.bg-local-gradient {
+  background: radial-gradient(ellipse 250% 100% at 50% 100%, #E5664D 0%, #F6AA5E 20%, #FBD051 40%, #A4BBE4 65%, #454DEF 100%);
+}
+
+.bg-local-gradient-night {
+  background: linear-gradient(180deg, #191970 0%, #002 100%);
+}
+
+.bg-main {
+  background: #F0F0F0;
+}
+
+.bg-body {
+  background: radial-gradient(ellipse 100vw 100vh at 50% 15%, #f5f5f5 0%, #EBEBEB 100%);
+}
+
+.text-primary {
+    color: #378137;
+}
+
 /* Variables for drop and inner shadows */
 
 .shadow-button {
@@ -27,10 +48,6 @@
   box-shadow: 8px 0px 16px -8px rgba(0, 0, 0, 0.1), 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
 }
 
-.shadow-main {
-  box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.2);
-}
-
 .shadow-card {
   box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
 }
@@ -47,14 +64,43 @@
   box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
 }
 
-/* Variables for borders */
-.border-section {
-  border-color: #CCCCCC;
+.shadow-child {
+  box-shadow: inset 0 0 0 0.5px #E0E0E0, 0 0 0 0.5px #E0E0E0;
 }
 
 /* Variables for divs */
-.box-md {
-  @apply flex gap-2 p-4;
+.box-parent {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  width: 100%;
+  background: #F0F0F0;
+}
+
+.box-parent::after {
+  content: "";
+  box-shadow: inset 0 0 0 0.5px #CCCCCC, 0 0 0 0.5px #CCCCCC;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.box-parent--project {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: 32px 72px repeat(6, minmax(0, 1fr)) 32px;
+}
+
+.box-child {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+}
+
+.box-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -65,10 +111,47 @@
 }
 
 /* Variables for texts */
-.body-sm {
+h1 {
+  font-family: "Instrument Serif", serif;
+  font-size: 37px;
+  line-height: 48px;
+  color: #000;
+  font-weight: 400;
+}
+
+h2 {
+  font-family: "Instrument Serif", serif;
+  font-size: 31px;
+  line-height: 40px;
+  color: #000;
+  font-weight: 400;
+}
+
+h3 {
+  font-family: "Instrument Serif", serif;
+  font-size: 25px;
+  line-height: 32px;
+  color: #000000BF;
+  font-weight: 400;
+}
+
+body-md {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+body-sm {
   font-family: "Instrument Sans", sans-serif;
   font-size: 13px;
   line-height: 16px;
+}
+
+label-sm {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: -1.5%;
 }
 
 /* Variables for scrollbar*/
@@ -93,19 +176,3 @@
   position: absolute;
 }
 
-/* Variables for backgrounds */
-.bg-local-gradient {
-  background: radial-gradient(ellipse 600vw 100vh at 50% 100%, #E5664D 0%, #F6AA5E 20%, #FBD051 40%, #A4BBE4 65%, #454DEF 100%);
-}
-
-.bg-local-gradient-night {
-  background: linear-gradient(180deg, #191970 0%, #002 100%);
-}
-
-.bg-bg {
-  background: #F0F0F0;
-}
-
-.bg-body {
-  background: radial-gradient(ellipse 100vw 100vh at 50% 15%, #f5f5f5 0%, #EBEBEB 100%);
-}

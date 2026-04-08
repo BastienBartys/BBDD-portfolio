@@ -3,9 +3,10 @@ const { setLocale } = useI18n();
 </script>
 
 <template>
-  <div class="flex flex-col h-screen w-screen p-4 bg-body">
-    <Header></Header>
-    <Hero></Hero>
+  <div class="overflow-y-auto flex flex-col w-screen p-4 shadow-main bg-body">
+    <SectionHeader></SectionHeader>
+    <SectionHero></SectionHero>
+    <SectionProject></SectionProject>
 
       <!-- Local Gradient Background - behind everything -->
       <!-- <div class="absolute -z-10 inset-0 bg-local-gradient"></div> -->
