@@ -7,6 +7,7 @@ const { setLocale } = useI18n();
     <SectionHeader></SectionHeader>
     <SectionHero></SectionHero>
     <SectionProject></SectionProject>
+    <SectionTestimonials></SectionTestimonials>
 
       <!-- Local Gradient Background - behind everything -->
       <!-- <div class="absolute -z-10 inset-0 bg-local-gradient"></div> -->

@@ -3,7 +3,7 @@
 <template>
     <div class="box-parent h-[72px]">
         <!-- Logo div -->
-        <div class="box-child col-span-2 justify-start items-center">
+        <div class="box-child-md col-span-2 justify-start items-center">
           <p class="text-[18px] leading-[24px] text-black/75">Bastien B.</p>
           <body-sm class="text-black/25">|</body-sm>
           <body-sm class="text-black/75">Product designer</body-sm>

@@ -3,7 +3,7 @@
 <template>
     <div class="box-parent h-[60vh] min-h-[440px]">
         <!-- Text div -->
-        <div class="box-child bg-bg flex-col shadow-child col-span-2">
+        <div class="box-child-md bg-bg flex-col shadow-child col-span-2">
             <h1>I design products that drive <span class="text-primary">measurable business outcomes</span>.</h1>
             <body-sm class="text-black/75">Product designer with a background in art direction and business.</body-sm>
             <div class="flex flex-col gap-1 mt-auto">
@@ -34,7 +34,7 @@
             </div>
         </div>
         <!-- Watchface div -->
-        <div class="box-child flex-col col-span-2 items-center justify-center shadow-child">
+        <div class="box-child-md flex-col col-span-2 items-center justify-center shadow-child">
             <div class="flex w-[50%] aspect-square rounded-full p-4 border border-[#E0E0E0] bg-bg"></div>
             <label-sm class="text-black/50">Local time</label-sm>
         </div>

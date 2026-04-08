@@ -15,7 +15,7 @@ const featuredProjects = projects.slice(0, 3);
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
         <!-- Title div -->
-        <div class="box-child justify-center items-center shadow-child col-span-8">
+        <div class="box-child-md justify-center items-center shadow-child col-span-8">
             <h2>Selected Projects</h2>
         </div>
         <ItemGrid></ItemGrid>

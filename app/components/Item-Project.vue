@@ -18,12 +18,10 @@ defineProps<{
                     <label-sm class="text-white/75">{{ project.originAndDate }}</label-sm>
                 </div>
             </div>
-            <!-- separator -->
-            <div class="flex flex-grow min-h-[32px]"></div>
             <!-- text wrapper -->
-            <div class="flex flex-col gap-2">
+            <div class="flex flex-col gap-2 mt-auto">
                 <body-md class="text-black/75">{{ project.description }}</body-md>
-                <link-sm class="cursor-pointer">{{ project.ctaLabel }}</link-sm>
+                <link-sm class="cursor-pointer w-fit">{{ project.ctaLabel }}</link-sm>
             </div>
         </div>
     </div>

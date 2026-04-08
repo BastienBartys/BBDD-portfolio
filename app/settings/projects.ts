@@ -14,7 +14,7 @@ export const projects: ProjectEntry[] = [
     title: "Redefining the Meaning of Remote Work",
     originAndDate: "Holoffice — 2024",
     description: "Growing adoption of remote work increased burnouts. I designed features to increase natural interactions between colleagues.",
-    ctaLabel: "Enter password →",
+    ctaLabel: "enter password →",
     imageSrc: "/images/3dshader1.png",
     imageAlt: "Project thumbnail",
   },
