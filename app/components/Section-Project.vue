@@ -24,12 +24,12 @@ const featuredProjects = projects.slice(0, 3);
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
-        <ItemProject v-if="featuredProjects[1]" :project="featuredProjects[1]"></ItemProject>
+        <ItemProject v-if="featuredProjects[1]" :project="featuredProjects[1]" class="opacity-25"></ItemProject>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
-        <ItemProject v-if="featuredProjects[2]" :project="featuredProjects[2]"></ItemProject>
+        <ItemProject v-if="featuredProjects[2]" :project="featuredProjects[2]" class="opacity-25"></ItemProject>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
