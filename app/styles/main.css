@@ -158,6 +158,12 @@ label-sm {
   letter-spacing: -1.5%;
 }
 
+label-lg {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 31px;
+  line-height: 32px;
+}
+
 link-sm {
   font-family: "Instrument Sans", sans-serif;
   font-size: 13px;

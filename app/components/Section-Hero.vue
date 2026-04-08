@@ -17,7 +17,21 @@
             </div>
         </div>
         <!-- Gradient div -->
-        <div class="box-child flex-col col-span-4 bg-local-gradient shadow-child">
+        <div class="flex col-span-4 bg-local-gradient shadow-child">
+            <div class="flex w-full mt-auto">
+                <div class="flex flex-col w-full items-center gap-1 p-4">
+                    <label-lg class="text-[#F0F0F0] font-bold">x5</label-lg>
+                    <label-sm class="text-[#F0F0F0]">Start-up collab</label-sm>
+                </div>
+                <div class="flex flex-col w-full items-center gap-1 p-4">
+                    <label-lg class="text-[#F0F0F0] font-bold">2+</label-lg>
+                    <label-sm class="text-[#F0F0F0]">Years of Exp.</label-sm>
+                </div>
+                <div class="flex flex-col w-full items-center gap-1 p-4">
+                    <label-lg class="text-[#F0F0F0] font-bold">1</label-lg>
+                    <label-sm class="text-[#F0F0F0]">Product launch</label-sm>
+                </div>
+            </div>
         </div>
         <!-- Watchface div -->
         <div class="box-child flex-col col-span-2 items-center justify-center shadow-child">
