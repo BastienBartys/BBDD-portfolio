@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { testimonial } from "../settings/testimonials";
+import { testimonials } from "../settings/testimonials";
 
-const testimonial = testimonial.slice(0, 3);
+const EntryTestimonials = testimonials.slice(0, 3);
 </script>
 
 <template>
@@ -10,8 +10,8 @@ const testimonial = testimonial.slice(0, 3);
             <h2 class="">Words from colleagues and freelance clients</h2>
             <link-sm class="w-fit">view reviews on linkedin</link-sm>
         </div>
-        <ItemTestimonials v-if="testimonial[0]" :project="testimonial[0]" class="col-span-2"></ItemTestimonials>
-        <ItemTestimonials v-if="testimonial[1]" :project="testimonial[1]" class="col-span-2"></ItemTestimonials>
-        <ItemTestimonials v-if="testimonial[2]" :project="testimonial[2]" class="col-span-2"></ItemTestimonials>
+        <ItemTestimonials v-if="EntryTestimonials[0]" :project="EntryTestimonials[0]" class="col-span-2"></ItemTestimonials>
+        <ItemTestimonials v-if="EntryTestimonials[1]" :project="EntryTestimonials[1]" class="col-span-2"></ItemTestimonials>
+        <ItemTestimonials v-if="EntryTestimonials[2]" :project="EntryTestimonials[2]" class="col-span-2"></ItemTestimonials>
     </div>
 </template>

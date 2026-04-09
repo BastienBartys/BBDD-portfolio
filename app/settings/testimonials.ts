@@ -1,11 +1,11 @@
-export interface TestimonialEntry {
+export interface EntryTestimonial {
     name: string;
     companyAndRole: string;
     quote: string;
     origin: string;
   }
   
-  export const testimonials: TestimonialEntry[] = [
+  export const testimonials: EntryTestimonial[] = [
     {
       name: "Julia S.",
       companyAndRole: "Sève — Co-founder",

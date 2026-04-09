@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { ProjectEntry } from "../settings/projects";
+import type { EntryProject } from "../settings/projects";
 
 defineProps<{
-  project: ProjectEntry;
+  project: EntryProject;
 }>();
 </script>
 

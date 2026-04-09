@@ -1,4 +1,4 @@
-export interface ProjectEntry {
+export interface EntryProject {
   slug: string;
   title: string;
   originAndDate: string;
@@ -8,7 +8,7 @@ export interface ProjectEntry {
   imageAlt: string;
 }
 
-export const projects: ProjectEntry[] = [
+export const projects: EntryProject[] = [
   {
     slug: "holoffice",
     title: "Redefining the Meaning of Remote Work",
