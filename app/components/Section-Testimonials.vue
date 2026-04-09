@@ -7,7 +7,7 @@ const EntryTestimonials = testimonials.slice(0, 3);
 <template>
     <div class="box-parent h-[320px]">
         <div class="box-child-md flex-col col-span-2 shadow-child">
-            <h2 class="">Words from colleagues and freelance clients</h2>
+            <h2 class="">Words from colleagues and freelance clients</h2>
             <link-sm class="w-fit">view reviews on linkedin</link-sm>
         </div>
         <ItemTestimonials v-if="EntryTestimonials[0]" :project="EntryTestimonials[0]" class="col-span-2"></ItemTestimonials>

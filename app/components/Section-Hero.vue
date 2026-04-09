@@ -17,7 +17,7 @@
             </div>
         </div>
         <!-- Gradient div -->
-        <div class="flex col-span-4 bg-local-gradient shadow-child">
+        <div class="flex col-span-4 shadow-child" style="background-image: url('images/hero-gradient.png'); background-size: cover; background-position: center;">
             <div class="flex w-full mt-auto">
                 <div class="flex flex-col w-full items-center gap-1 p-4">
                     <label-lg class="text-[#F0F0F0] font-bold">x5</label-lg>
