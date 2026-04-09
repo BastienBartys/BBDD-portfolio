@@ -99,6 +99,11 @@
   grid-template-rows: 32px 72px repeat(6, minmax(0, 1fr)) 32px;
 }
 
+.box-parent--about {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: 440px 1fr;
+}
+
 .box-child-md {
   display: flex;
   gap: 8px;
