@@ -26,6 +26,10 @@
   background: linear-gradient(180deg, #1F1F1F 0%, #292929 100%);
 }
 
+.bg-star-glow {
+  background: radial-gradient(circle, #F7E1B6 8%, #F7E1B600 100%);
+}
+
 .text-primary {
     color: #378137;
 }
