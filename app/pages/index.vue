@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import SectionFooter from '~/components/Section-Footer.vue';
+
 const { setLocale } = useI18n();
 </script>
 
@@ -9,6 +11,7 @@ const { setLocale } = useI18n();
     <SectionProject></SectionProject>
     <SectionAbout></SectionAbout>  
     <SectionTestimonials></SectionTestimonials>
+    <SectionFooter></SectionFooter>
 
       <!-- Local Gradient Background - behind everything -->
       <!-- <div class="absolute -z-10 inset-0 bg-local-gradient"></div> -->
