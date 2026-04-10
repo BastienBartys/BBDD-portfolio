@@ -2,8 +2,8 @@
 <template>
     <div class="box-parent box-parent--about">
         <div class="col-span-1 flex flex-col inset shadow-child">
-            <img src="" alt="" class="h-full object-cover shadow-child"/>
-            <img src="" alt="" class="h-full object-cover shadow-child"/>
+            <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
+            <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
         </div>
         <div class="col-span-6 flex flex-col w-full p-8 gap-8 items-center justify-center shadow-child">
             <div class="flex flex-col w-full items-center gap-1">
@@ -40,8 +40,8 @@
             </div>
         </div>
         <div class="col-span-1 flex flex-col inset-0 shadow-child">
-            <img src="" alt="" class="h-full object-cover shadow-child"/>
-            <img src="" alt="" class="h-full object-cover shadow-child"/>
+            <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
+            <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
         </div>
         <div class="col-span-8 flex w-full h-fit p-8 justify-center shadow-child">
             <body-md class="text-black/75">If you’re working on a product where business and design need to align,</body-md>

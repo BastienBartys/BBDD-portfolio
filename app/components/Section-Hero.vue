@@ -1,4 +1,7 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import ItemStar from './Item-Star.vue';
+
+</script>
 
 <template>
     <div class="box-parent h-[60vh] min-h-[440px]">
@@ -8,10 +11,11 @@
             <body-sm class="text-black/75">Product designer with a background in art direction and business.</body-sm>
             <div class="flex flex-col gap-1 mt-auto">
                 <div class="flex gap-2">
-                    <body class="">
+                    <item-star></item-star>
+                    <title-md>
                         Currently in 
                         <span class="italic">Piacenza, Italy</span>
-                    </body>
+                    </title-md>
                 </div>
                 <label-sm class="text-black/50">Website  2026 — by Bastien & Matéo</label-sm>
             </div>

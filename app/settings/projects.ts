@@ -15,7 +15,7 @@ export const projects: EntryProject[] = [
     originAndDate: "Holoffice — 2024",
     description: "Growing adoption of remote work increased burnouts. I designed features to increase natural interactions between colleagues.",
     ctaLabel: "enter password →",
-    imageSrc: "/images/3dshader1.png",
+    imageSrc: "/images/projects/holoffice/holoffice-thumbnail.png",
     imageAlt: "Project thumbnail",
   },
   {
@@ -24,7 +24,7 @@ export const projects: EntryProject[] = [
     originAndDate: "Debby Drago — 2025",
     description: "Transforming an artist’s activity into a structured online business. I defined the branding, create product listings and manage customers’ orders.",
     ctaLabel: "coming soon",
-    imageSrc: "/images/3dshader1.png",
+    imageSrc: "/images/projects/debby/debby-thumbnail.png",
     imageAlt: "Project thumbnail",
   },
   {
@@ -33,7 +33,7 @@ export const projects: EntryProject[] = [
     originAndDate: "Sève — 2022",
     description: "Collaborated with an innovative platform to support stylists and PR teams. I designed features to streamline collaboration, information access, and runway organisation.",
     ctaLabel: "coming soon",
-    imageSrc: "/images/3dshader1.png",
+    imageSrc: "/images/projects/seve/seve-thumbnail.png",
     imageAlt: "Project thumbnail",
   },
 ];

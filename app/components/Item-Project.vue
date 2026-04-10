@@ -8,7 +8,11 @@ defineProps<{
 
 <template>
     <div class="col-span-6 row-span-2 grid grid-cols-6 shadow-child">
-        <img :src="project.imageSrc" :alt="project.imageAlt" class="col-span-2 w-full h-full object-cover shadow-child"/>
+        <img
+            :src="project.imageSrc"
+            :alt="project.imageAlt"
+            class="col-span-2 h-full w-full min-h-0 object-cover shadow-child"
+        />
         <!-- content wrapper -->
         <div class="col-span-4 flex flex-col p-8 shadow-child">
             <!-- head wrapper -->
