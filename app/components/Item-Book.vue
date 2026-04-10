@@ -1,5 +1,5 @@
 <template>
-  <div class="absolute flex inset-x-0 justify-center top-[68px] bottom-[32px] rounded-xs">
+  <div class="flex h-[150px] justify-center rounded-xs">
     <div
     class="relative overflow-hidden rounded-xs flex inset aspect-18/25 bg-cover shadow-book"
     :style="bookStyle"

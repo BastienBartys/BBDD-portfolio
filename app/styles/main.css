@@ -140,6 +140,13 @@ h3 {
   font-weight: 400;
 }
 
+.title-lg {
+  font-family: "Instrument Serif", serif;
+  font-size: 25px;
+  line-height: 32px;
+  color: #000000BF;
+  font-weight: 400;
+}
 
 .title-md {
   font-family: "Instrument Serif", serif;
