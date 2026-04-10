@@ -31,7 +31,7 @@ export const projects: EntryProject[] = [
     slug: "seve",
     title: "Spearheading Runways’ Digital Era",
     originAndDate: "Sève — 2022",
-    description: "Collaborated with an innovative platform to support stylists and PR teams. I designed features to streamline collaboration, information access, and runway organisation.",
+    description: "Collaborated with an innovative platform to support stylists and PR teams. I designed features to streamline collaboration, information access, and runway organisation.",
     ctaLabel: "coming soon",
     imageSrc: "/images/projects/seve/seve-thumbnail.png",
     imageAlt: "Project thumbnail",

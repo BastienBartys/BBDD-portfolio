@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-    <div class="col-span-6 row-span-2 grid grid-cols-6 shadow-child">
+    <div class="col-span-8 md:col-span-6 xl:col-span-4 row-span-2 grid grid-cols-6 shadow-child">
         <img
             :src="project.imageSrc"
             :alt="project.imageAlt"

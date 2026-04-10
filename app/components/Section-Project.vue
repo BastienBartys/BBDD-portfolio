@@ -5,7 +5,7 @@ const featuredProjects = projects.slice(0, 3);
 </script>
 
 <template>
-    <div class="box-parent box-parent--project min-h-[920px] h-[100vh]">
+    <div class="box-parent grid-rows-[32px_auto_repeat(6,minmax(0,1fr))_32px] h-[920px]">
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
@@ -19,19 +19,31 @@ const featuredProjects = projects.slice(0, 3);
             <h2>Selected Projects</h2>
         </div>
         <ItemGrid></ItemGrid>
+        <ItemGrid class="hidden xl:block"></ItemGrid>
         <ItemProject v-if="featuredProjects[0]" :project="featuredProjects[0]"></ItemProject>
+        <ItemGrid class="hidden xl:block"></ItemGrid>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
+        <ItemGrid class="hidden xl:block"></ItemGrid>
+        <ItemGrid class="hidden xl:block"></ItemGrid>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
+        <ItemGrid class="hidden xl:block"></ItemGrid>
         <ItemProject v-if="featuredProjects[1]" :project="featuredProjects[1]" class="opacity-25"></ItemProject>
+        <ItemGrid class="hidden xl:block"></ItemGrid>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
+        <ItemGrid class="hidden xl:block"></ItemGrid>
+        <ItemGrid class="hidden xl:block"></ItemGrid>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
+        <ItemGrid class="hidden xl:block"></ItemGrid>
         <ItemProject v-if="featuredProjects[2]" :project="featuredProjects[2]" class="opacity-25"></ItemProject>
+        <ItemGrid class="hidden xl:block"></ItemGrid>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
+        <ItemGrid class="hidden xl:block"></ItemGrid>
+        <ItemGrid class="hidden xl:block"></ItemGrid>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
         <ItemGrid></ItemGrid>
