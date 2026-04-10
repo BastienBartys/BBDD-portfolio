@@ -11,12 +11,12 @@ defineProps<{
         <div class="flex flex-col gap-2">
             <h3>{{ project.name }}</h3>
             <div class="flex w-fit px-4 py-2 rounded-full bg-pill">
-              <label-sm class="text-white/75">{{ project.companyAndRole }}</label-sm>
+              <p class="label-sm text-white/75">{{ project.companyAndRole }}</p>
             </div>
         </div>
         <div class="flex flex-col gap-2 mt-auto">
-            <body-md class="italic text-black/75">{{ project.quote }}</body-md>
-            <label-sm class="text-black/50">{{ project.origin }}</label-sm>
+            <p class="body-md italic text-black/75">{{ project.quote }}</p>
+            <p class="label-sm text-black/50">{{ project.origin }}</p>
         </div>
     </div>
 </template>

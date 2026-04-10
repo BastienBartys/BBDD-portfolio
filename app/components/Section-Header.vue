@@ -6,11 +6,18 @@
         <div class="box-child-md col-span-2 justify-start items-center">
           <img src="/icons/logo.svg" class="size-[24px] opacity-75 hover:opacity-100"/>
           <p class="text-[18px] leading-[24px] text-black/75">Bastien B.</p>
-          <body-sm class="text-black/25">|</body-sm>
-          <body-sm class="text-black/75">Product designer</body-sm>
+          <p class="body-sm text-black/25">|</p>
+          <p class="body-sm text-black/75">Product designer</p>
         </div>
         <!-- Contact div -->
-        <div class="flex col-span-2 col-start-7 gap-4 bg-black">
+        <div class="flex col-span-2 col-start-7 items-center align-end justify-end p-4 gap-2">
+          <div class="flex p-2">
+            <img src="/icons/linkedin.svg" class="size-[20px] opacity-75"/>
+          </div>
+          <div class="flex p-2">
+            <img src="/icons/email.svg" class="size-[20px] opacity-75"/>
+          </div>
+          <item-button></item-button>
         </div>
     </div>
 </template>

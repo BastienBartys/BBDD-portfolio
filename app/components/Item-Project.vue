@@ -19,13 +19,13 @@ defineProps<{
             <div class="flex flex-col gap-2">
                 <h3>{{ project.title }}</h3>
                 <div class="flex w-fit px-4 py-2 rounded-full bg-black">
-                    <label-sm class="text-white/75">{{ project.originAndDate }}</label-sm>
+                    <p class="label-sm text-white/75">{{ project.originAndDate }}</p>
                 </div>
             </div>
             <!-- text wrapper -->
             <div class="flex flex-col gap-2 mt-auto">
-                <body-md class="text-black/75">{{ project.description }}</body-md>
-                <link-sm class="cursor-pointer w-fit">{{ project.ctaLabel }}</link-sm>
+                <p class="body-md text-black/75">{{ project.description }}</p>
+                <p class="link-sm cursor-pointer w-fit">{{ project.ctaLabel }}</p>
             </div>
         </div>
     </div>
