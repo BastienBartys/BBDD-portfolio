@@ -4,6 +4,7 @@ export interface EntryProject {
   originAndDate: string;
   description: string;
   ctaLabel: string;
+  ctaLink?: string;
   imageSrc: string;
   imageAlt: string;
 }
@@ -15,6 +16,7 @@ export const projects: EntryProject[] = [
     originAndDate: "Holoffice — 2024",
     description: "Growing adoption of remote work increased burnouts. I designed features to increase natural interactions between colleagues.",
     ctaLabel: "enter password →",
+    ctaLink: "/holoffice",
     imageSrc: "/images/projects/holoffice/holoffice-thumbnail.png",
     imageAlt: "Project thumbnail",
   },

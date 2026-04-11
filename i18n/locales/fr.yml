@@ -38,3 +38,10 @@ chat:
   links:
     mateo_name: "&#64;Matéo"
     mateo_url: "https://mateo-siam.com/"
+
+holoffice:
+  modal_title: "Accéder à Holoffice"
+  placeholder: "Entrez le mot de passe"
+  error: "Mot de passe incorrect. Veuillez réessayer."
+  submit: "Entrer"
+  placeholder_content: "Cette page est en construction."
