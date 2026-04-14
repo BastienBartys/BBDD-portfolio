@@ -3,7 +3,7 @@
 <template>
     <div class="box-parent grid grid-cols-8 h-[72px]">
         <!-- logo div -->
-        <div class="box-child-md col-span-2 justify-start items-center">
+        <div class="box-child-md flex col-span-2 justify-start items-center">
           <img src="/icons/logo.svg" class="size-[24px] opacity-75 hover:opacity-100"/>
           <p class="text-[18px] leading-[24px] text-black/75">Bastien B.</p>
           <p class="body-sm text-black/25">|</p>

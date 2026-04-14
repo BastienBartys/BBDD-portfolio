@@ -79,13 +79,11 @@
 }
 
 .box-child-md {
-  display: flex;
   gap: 8px;
   padding: 16px;
 }
 
 .box-child-lg {
-  display: flex;
   gap: 8px;
   padding: 32px;
 }
