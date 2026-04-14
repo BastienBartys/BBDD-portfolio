@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-    <div class="box-child-lg flex-col shadow-child">
+    <div class="box-child-lg flex flex-col shadow-child">
         <div class="flex flex-col gap-2">
             <h3>{{ project.name }}</h3>
             <div class="flex w-fit px-4 py-2 rounded-full bg-pill">

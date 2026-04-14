@@ -18,7 +18,7 @@ defineProps<{
             <!-- head wrapper -->
             <div class="flex flex-col gap-2">
                 <h3>{{ project.title }}</h3>
-                <div class="flex w-fit px-4 py-2 rounded-full bg-black">
+                <div class="flex w-fit px-4 py-2 rounded-full bg-pill">
                     <p class="label-sm text-white/75">{{ project.originAndDate }}</p>
                 </div>
             </div>
