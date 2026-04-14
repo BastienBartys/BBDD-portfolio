@@ -4,7 +4,7 @@ import ItemStar from './Item-Star.vue';
 </script>
 
 <template>
-    <div class="box-parent h-[60vh] min-h-[440px]">
+    <div class="box-parent flex flex-col h-[60vh] min-h-[440px] md:grid md:grid-cols-8">
         <!-- Text div -->
         <div class="box-child-md flex-col shadow-child col-span-2">
             <h1>I design products that drive <span class="text-primary">measurable business outcomes</span>.</h1>

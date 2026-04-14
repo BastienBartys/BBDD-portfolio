@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-    <div class="box-parent grid-rows-[auto_1fr]">
+    <div class="box-parent grid grid-cols-8 grid-rows-[auto_1fr]">
         <div class="col-span-8 flex flex-col p-4 items-center justify-center">
             <h3 class="">Because you scrolled all the way</h3>
         </div>

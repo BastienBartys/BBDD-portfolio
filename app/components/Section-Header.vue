@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-    <div class="box-parent h-[72px]">
+    <div class="box-parent grid grid-cols-8 h-[72px]">
         <!-- Logo div -->
         <div class="box-child-md col-span-4 justify-start items-center">
           <img src="/icons/logo.svg" class="size-[24px] opacity-75 hover:opacity-100"/>

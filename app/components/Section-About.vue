@@ -1,6 +1,6 @@
 <script setup lang="ts"></script>
 <template>
-    <div class="box-parent grid-rows-[1fr_auto] min-h-[440px] h-[65vh]">
+    <div class="box-parent grid grid-cols-8 grid-rows-[1fr_auto] min-h-[440px] h-[65vh]">
         <div class="col-span-1 flex flex-col shadow-child">
             <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
             <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>

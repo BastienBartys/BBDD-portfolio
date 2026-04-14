@@ -65,8 +65,6 @@
 /* Variables for divs */
 .box-parent {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
   width: 100%;
   background: #F0F0F0;
 }
@@ -78,16 +76,6 @@
   inset: 0;
   pointer-events: none;
   z-index: 10;
-}
-
-.box-parent--project {
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  grid-template-rows: 32px 72px repeat(6, minmax(0, 1fr)) 32px;
-}
-
-.box-parent--about {
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  grid-template-rows: 1fr auto;
 }
 
 .box-child-md {

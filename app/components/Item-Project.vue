@@ -23,7 +23,7 @@ defineProps<{
                 </div>
             </div>
             <!-- text wrapper -->
-            <div class="flex flex-col gap-2 mt-auto">
+            <div class="flex flex-col gap-2 pt-6 mt-auto">
                 <p class="body-md text-black/75">{{ project.description }}</p>
                 <NuxtLink v-if="project.ctaLink" :to="project.ctaLink" class="link-sm w-fit">{{ project.ctaLabel }}</NuxtLink>
                 <p v-else class="link-sm cursor-pointer w-fit">{{ project.ctaLabel }}</p>

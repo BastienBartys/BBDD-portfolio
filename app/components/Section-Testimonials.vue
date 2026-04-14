@@ -5,7 +5,7 @@ const EntryTestimonials = testimonials.slice(0, 3);
 </script>
 
 <template>
-    <div class="box-parent h-[320px]">
+    <div class="box-parent grid grid-cols-8 h-[320px]">
         <div class="box-child-md flex-col col-span-2 shadow-child">
             <h2>Words from colleagues and freelance clients</h2>
             <p class="link-sm w-fit">view reviews on linkedin</p>
