@@ -7,14 +7,14 @@ defineProps<{
 </script>
 
 <template>
-    <div class="col-span-8 md:col-span-6 xl:col-span-4 row-span-2 grid grid-cols-6 shadow-child">
+    <div class="col-span-8 md:col-span-6 xl:col-span-4 row-span-2 grid grid-cols-8 grid-rows-[auto_auto] md:grid-rows-1 md:grid-cols-6 shadow-child">
         <img
             :src="project.imageSrc"
             :alt="project.imageAlt"
-            class="col-span-2 h-full w-full min-h-0 object-cover shadow-child"
+            class="col-start-2 col-span-6 md:col-start-1 md:col-span-2 h-[160px] md:h-full w-full object-cover shadow-child"
         />
         <!-- content wrapper -->
-        <div class="col-span-4 flex flex-col p-8 shadow-child">
+        <div class="col-span-8 md:col-span-4 flex flex-col p-8 shadow-child">
             <!-- head wrapper -->
             <div class="flex flex-col gap-2">
                 <h3>{{ project.title }}</h3>
