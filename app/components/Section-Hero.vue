@@ -4,9 +4,9 @@ import ItemStar from './Item-Star.vue';
 </script>
 
 <template>
-    <div class="box-parent flex flex-col h-[70vh] md:grid md:grid-cols-8">
+    <div class="box-parent flex flex-col h-[70vh] md:grid md:grid-cols-8 md:aspect-3/1 md:h-auto">
         <!-- Text div -->
-        <div class="col-span-3 box-child-md flex flex-col h-1/2 shadow-child lg:col-span-2">
+        <div class="col-span-3 box-child-md flex flex-col h-1/2 shadow-child md:h-full lg:col-span-2">
             <h1>I design products that drive <span class="text-primary">measurable business outcomes</span>.</h1>
             <p class="body-sm text-black/75">Product designer with a background in art direction and business.</p>
             <div class="flex flex-col gap-1 mt-auto">
@@ -21,7 +21,7 @@ import ItemStar from './Item-Star.vue';
             </div>
         </div>
         <!-- Gradient div -->
-        <div class="col-span-5 flex h-1/2 w-full shadow-child lg:col-span-4" style="background-image: url('images/hero-gradient.png'); background-size: cover; background-position: center;">
+        <div class="col-span-5 flex h-1/2 w-full shadow-child md:h-full lg:col-span-4" style="background-image: url('images/hero-gradient.png'); background-size: cover; background-position: center;">
             <div class="flex w-full mt-auto">
                 <div class="flex flex-col w-full items-center gap-1 p-4">
                     <p class="label-lg text-[#F0F0F0] font-bold">x5</p>

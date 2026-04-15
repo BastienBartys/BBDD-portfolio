@@ -2,7 +2,7 @@
 @import "@nuxt/ui";
 
 @theme {
-  --font-sans: "Instrument Sans", "sans-serif";
+  --font-sans: "Instrument Sans", sans-serif;
 }
 
 /* Variables for colors */
@@ -157,7 +157,7 @@ h3 {
   font-family: "Instrument Sans", sans-serif;
   font-size: 13px;
   line-height: 16px;
-  letter-spacing: -1.5%;
+  letter-spacing: -0.015em;
 }
 
 .label-lg {
@@ -170,7 +170,7 @@ h3 {
   font-family: "Instrument Sans", sans-serif;
   font-size: 13px;
   line-height: 16px;
-  letter-spacing: -1.5%;
+  letter-spacing: -0.015em;
   text-decoration: underline;
   color: #378137BF;
 }
@@ -196,8 +196,3 @@ h3 {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 0, 0, 0.15);
 }
-
-.overlay-scroll::-webkit-scrollbar {
-  position: absolute;
-}
-
