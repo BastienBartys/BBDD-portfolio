@@ -17,11 +17,9 @@ export function useViewportScale(minWidth = 432) {
     onMounted(() => {
       setViewport()
       window.addEventListener('resize', setViewport)
-      window.visualViewport?.addEventListener('resize', setViewport)
     })
   
     onUnmounted(() => {
       window.removeEventListener('resize', setViewport)
-      window.visualViewport?.removeEventListener('resize', setViewport)
     })
   }
