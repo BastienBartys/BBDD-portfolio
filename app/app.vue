@@ -6,7 +6,7 @@ const url = 'https://bastienbartys.com'
 const image = `${url}/images/og-image.jpg`
 const color = `#363430`
 
-useViewportScale(432)
+useViewportScale()
 
 useSeoMeta({
   //Basic SEO
