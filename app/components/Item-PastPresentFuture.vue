@@ -38,10 +38,10 @@ onUnmounted(() => clearInterval(interval))
 
 <template>
 <div class="box-watchface flex w-[50%]">
-    <div class="relative aspect-square w-full rounded-full bg-[#0A0A0A] border-2 border-color-[#050505]">
-        <img src="/watchfaces/pastpresentfuture/Hours.svg" class="absolute w-[93.6%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" :style="{ transform: `rotate(-${hourRotation}deg)` }"/>
-        <img src="/watchfaces/pastpresentfuture/Minutes.svg" class="absolute w-[69%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" :style="{ transform: `rotate(-${minuteRotation}deg)` }"/>
-        <img src="/watchfaces/pastpresentfuture/Frontground.svg" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"/>
+    <div class="relative select-none aspect-square w-full rounded-full bg-[#0A0A0A] border-2 border-color-[#050505]">
+        <img draggable="false" src="/watchfaces/pastpresentfuture/Hours.svg" class="absolute w-[93.6%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" :style="{ transform: `rotate(-${hourRotation}deg)` }"/>
+        <img draggable="false" src="/watchfaces/pastpresentfuture/Minutes.svg" class="absolute w-[69%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" :style="{ transform: `rotate(-${minuteRotation}deg)` }"/>
+        <img draggable="false" src="/watchfaces/pastpresentfuture/Frontground.svg" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"/>
     </div>
 </div>
 </template>
