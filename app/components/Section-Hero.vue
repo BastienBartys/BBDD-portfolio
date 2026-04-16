@@ -9,7 +9,7 @@ import ItemStar from './Item-Star.vue';
         <div class="col-span-3 box-child-md flex flex-col h-1/2 shadow-child md:h-full lg:col-span-2">
             <h1>I design products that drive <span class="text-primary">measurable business outcomes</span>.</h1>
             <p class="body-sm text-black/75">Product designer with a background in art direction and business.</p>
-            <div class="flex flex-col gap-1 mt-auto">
+            <div class="relative flex flex-col gap-1 mt-auto">
                 <div class="flex gap-2">
                     <item-star></item-star>
                     <p class="title-md">
@@ -18,6 +18,10 @@ import ItemStar from './Item-Star.vue';
                     </p>
                 </div>
                 <p class="label-sm text-black/50">Website  2026 — by Bastien & Matéo</p>
+                <!-- Watchface wrapper -->
+                <div class="absolute bottom-0 right-0 aspect-square w-[19%] min-w-[80px] p-2 md:hidden">
+                    <ItemPastPresentFuture></ItemPastPresentFuture>
+                </div>
             </div>
         </div>
         <!-- Gradient div -->
@@ -37,9 +41,11 @@ import ItemStar from './Item-Star.vue';
                 </div>
             </div>
         </div>
-        <!-- Watchface wrapper -->
         <div class="hidden box-child-md flex-col col-span-2 items-center justify-center shadow-child lg:flex">
-            <ItemPastPresentFuture></ItemPastPresentFuture>
+            <!-- Watchface wrapper -->
+            <div class="flex aspect-1/2 rounded-[999px] w-[50%] min-w-[150px] p-4">
+                <ItemPastPresentFuture></ItemPastPresentFuture>
+            </div>
             <p class="label-sm text-black/50">Local time</p>
         </div>
     </div>

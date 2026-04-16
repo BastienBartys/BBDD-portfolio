@@ -42,8 +42,8 @@ onUnmounted(() => clearInterval(interval))
 </script>
 
 <template>
-<div class="box-watchface flex w-[50%]">
-    <div class="relative select-none aspect-square w-full rounded-full bg-[#0A0A0A] border-2 border-color-[#050505]">
+<div class="box-watchface rounded-[999px] flex w-full h-full">
+    <div class="relative select-none w-full h-full rounded-[999px] bg-[#0A0A0A] border-2 border-color-[#050505]">
         <img draggable="false" src="/watchfaces/pastpresentfuture/Hours.svg"
           class="absolute w-[93.6%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
           :style="{ transform: `rotate(-${hourRotation}deg)`, transition: animated ? 'transform 2.5s cubic-bezier(0.1, 0, 0.1, 1)' : 'none' }"/>
