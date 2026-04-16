@@ -37,9 +37,12 @@ import ItemStar from './Item-Star.vue';
                 </div>
             </div>
         </div>
-        <!-- Watchface div -->
-        <div class="hidden box-child-md lg:flex flex-col col-span-2 items-center justify-center shadow-child">
-            <div class="flex w-[50%] aspect-square rounded-full p-4 border border-[#E0E0E0]"></div>
+        <!-- Watchface wrapper -->
+        <div class="hidden box-child-md flex-col col-span-2 items-center justify-center shadow-child lg:flex">
+            <!-- Watchface div -->
+            <div class="box-watchface flex w-[50%]">
+                <div class="flex inset-0 bg-black"></div>
+            </div>
             <p class="label-sm text-black/50">Local time</p>
         </div>
     </div>

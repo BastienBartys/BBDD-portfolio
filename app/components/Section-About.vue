@@ -43,7 +43,7 @@
             <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
             <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
         </div>
-        <div class="col-span-8 box-child-lg items-center justify-center shadow-child">
+        <div class="col-span-8 box-child-lg flex items-center justify-center shadow-child">
             <p class="body-md text-black/75">If you’re working on a product where business and design need to align,</p>
         </div>
     </div> 
