@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 
 const minuteRotation = ref(0)
 const hourRotation = ref(0)
+const animated = ref(false)
 
 function updateClock() {
   const now = new Date()
@@ -28,9 +29,13 @@ function updateClock() {
 
 let interval: ReturnType<typeof setInterval>
 
-onMounted(() => {
-  updateClock()
-  interval = setInterval(updateClock, 1000)
+onMounted(async () => {
+  await nextTick()
+  setTimeout(() => {
+    animated.value = true
+    updateClock()
+    interval = setInterval(updateClock, 2500)
+  }, 50)
 })
 
 onUnmounted(() => clearInterval(interval))
@@ -39,8 +44,12 @@ onUnmounted(() => clearInterval(interval))
 <template>
 <div class="box-watchface flex w-[50%]">
     <div class="relative select-none aspect-square w-full rounded-full bg-[#0A0A0A] border-2 border-color-[#050505]">
-        <img draggable="false" src="/watchfaces/pastpresentfuture/Hours.svg" class="absolute w-[93.6%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" :style="{ transform: `rotate(-${hourRotation}deg)` }"/>
-        <img draggable="false" src="/watchfaces/pastpresentfuture/Minutes.svg" class="absolute w-[69%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" :style="{ transform: `rotate(-${minuteRotation}deg)` }"/>
+        <img draggable="false" src="/watchfaces/pastpresentfuture/Hours.svg"
+          class="absolute w-[93.6%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          :style="{ transform: `rotate(-${hourRotation}deg)`, transition: animated ? 'transform 2.5s cubic-bezier(0.1, 0, 0.1, 1)' : 'none' }"/>
+        <img draggable="false" src="/watchfaces/pastpresentfuture/Minutes.svg"
+          class="absolute w-[69%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          :style="{ transform: `rotate(-${minuteRotation}deg)`, transition: animated ? 'transform 2.5s cubic-bezier(0, 1, 0, 1)' : 'none' }"/>
         <img draggable="false" src="/watchfaces/pastpresentfuture/Frontground.svg" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"/>
     </div>
 </div>
