@@ -105,6 +105,8 @@
   border-radius: 100%;
   padding: 16px;
   border: 1px solid #E0E0E0;
+  box-shadow: inset -4px 4px 4px 0 #00000026;
+  pointer-events: none;
 }
 
 /* Watchface shine overlay */
@@ -112,11 +114,9 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(-45deg, #73737326 10%, #FFFFFF26 22%, #FFFFFF26 28%, #73737326 41%, #FFFFFF26 59%, #FFFFFF26 64%, #73737326 74%);
-  background-blend-mode: color-dodge;
-  box-shadow: inset -4px 4px 4px 0 #00000026;
-  pointer-events: none;
-  border-radius: 100%;
+  background: linear-gradient(-55deg, #737373 10%, #FFFFFFBF 30%, #FFFFFFE6 35%, #737373 45%, #FFFFFFBF 60%, #FFFFFF 65%, #737373 100%);
+  mix-blend-mode: color-dodge;
+  opacity: 15%;
   z-index: 10;
 }
 
