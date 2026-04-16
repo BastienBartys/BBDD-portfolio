@@ -1,0 +1,47 @@
+<script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue'
+
+const minuteRotation = ref(0)
+const hourRotation = ref(0)
+
+function updateClock() {
+  const now = new Date()
+
+  const parts = new Intl.DateTimeFormat('en', {
+    timeZone: 'Europe/Paris',
+    hour: 'numeric',
+    minute: 'numeric',
+    second: 'numeric',
+    hour12: false
+  }).formatToParts(now)
+
+  const h = +parts.find(p => p.type === 'hour').value
+  const m = +parts.find(p => p.type === 'minute').value
+  const s = +parts.find(p => p.type === 'second').value
+
+  const minutes = m + s / 60
+  const hours = (h % 12) + m / 60
+
+  minuteRotation.value = minutes * 6
+  hourRotation.value = hours * 30
+}
+
+let interval: ReturnType<typeof setInterval>
+
+onMounted(() => {
+  updateClock()
+  interval = setInterval(updateClock, 1000)
+})
+
+onUnmounted(() => clearInterval(interval))
+</script>
+
+<template>
+<div class="box-watchface flex w-[50%]">
+    <div class="relative aspect-square w-full rounded-full bg-[#0A0A0A] border-2 border-color-[#050505]">
+        <img src="/watchfaces/pastpresentfuture/Hours.svg" class="absolute w-[93.6%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" :style="{ transform: `rotate(-${hourRotation}deg)` }"/>
+        <img src="/watchfaces/pastpresentfuture/Minutes.svg" class="absolute w-[69%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" :style="{ transform: `rotate(-${minuteRotation}deg)` }"/>
+        <img src="/watchfaces/pastpresentfuture/Frontground.svg" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"/>
+    </div>
+</div>
+</template>
