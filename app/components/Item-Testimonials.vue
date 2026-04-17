@@ -15,7 +15,7 @@ defineProps<{
             </div>
         </div>
         <div class="flex flex-col gap-2 mt-auto">
-            <p class="body-md italic text-black/75">{{ project.quote }}</p>
+            <p class="body-md italic text-black/75" v-html="project.quote"></p>
             <p class="label-sm text-black/50">{{ project.origin }}</p>
         </div>
     </div>

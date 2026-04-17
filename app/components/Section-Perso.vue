@@ -1,4 +1,6 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+    import ItemBook from './Item-Book.vue' 
+</script>
 
 <template>
     <div class="box-parent grid grid-cols-8 grid-rows-[auto_1fr]">
@@ -10,12 +12,16 @@
                 <p class="title-lg text-black/75">My favorite reads</p>
                 <p class="body-sm text-black/75">As of Q2 2026.</p>
             </div>
-            <div class="box-child-md gap-1">
-                <ItemBook></ItemBook>
-                <ItemBook></ItemBook>
-                <ItemBook></ItemBook>
-                <ItemBook></ItemBook>
-                <ItemBook></ItemBook>
+            <div class="flex flex-wrap box-child-md items-center">
+                <ItemBook class="aspect-[0.65] w-[75px]" book-image="images/books/thedesignofeverydaythings.jpg"></ItemBook>
+                <ItemBook class="aspect-[0.65] w-[105px]" book-image="images/books/TheVisionOfTheAnointed.jpg"></ItemBook>
+                <ItemBook class="aspect-[0.65] w-[85px]" book-image="images/books/ZeroToOne.jpg"></ItemBook>
+                <ItemBook class="aspect-[0.70] w-[70px]" book-image="images/books/FengShuiModern.jpg"></ItemBook>
+                <ItemBook class="aspect-[0.70] w-[70px]" book-image="images/books/TheDictionnaryOfObscureSorrows.jpg"></ItemBook>
+                <ItemBook class="aspect-[0.65] w-[90px]" book-image="images/books/HowToThinkLikeARomanEmperor.jpg"></ItemBook>
+                <ItemBook class="aspect-[0.65] w-[100px]" book-image="images/books/BasicEconomics.jpg"></ItemBook>
+                <ItemBook class="aspect-[0.65] w-[80px]" book-image="images/books/TalkingToStrangers.jpg"></ItemBook>
+                <ItemBook class="aspect-[0.65] w-[80px]" book-image="images/books/AtomicHabits.jpg"></ItemBook>
             </div>
         </div> 
         <div class="col-span-4 box-child-md flex-col shadow-child">

@@ -43,7 +43,7 @@ import ItemStar from './Item-Star.vue';
         </div>
         <div class="hidden box-child-md flex-col col-span-2 items-center justify-center shadow-child lg:flex">
             <!-- Watchface wrapper -->
-            <div class="flex aspect-square rounded-[999px] w-[50%] min-w-[150px] p-4">
+            <div class="flex aspect-square rounded-[999px] w-[50%] min-w-[150px]">
                 <ItemPastPresentFuture></ItemPastPresentFuture>
             </div>
             <p class="label-sm text-black/50">Local time</p>
