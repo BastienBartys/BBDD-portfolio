@@ -7,7 +7,7 @@ export function useViewportScale(minWidth = 432) {
     viewports.forEach(viewport => {
       if (width < minWidth) {
         const scale = width / minWidth
-        viewport.setAttribute('content', `width=${minWidth}, initial-scale=${scale}, maximum-scale=${scale}`)
+        viewport.setAttribute('content', `width=${minWidth}, initial-scale=${scale}`)
       } else {
         viewport.setAttribute('content', `width=${minWidth}, initial-scale=1`)
       }
