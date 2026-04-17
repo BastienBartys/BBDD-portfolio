@@ -14,7 +14,7 @@
           <div class="flex p-2 aspect-square resize-none">
             <img src="/icons/linkedin.svg" class="size-[20px] resize-none opacity-75"/>
           </div>
-          <div class="hidden md:block flex p-2">
+          <div class="hidden md:flex p-2">
             <img src="/icons/email.svg" class="size-[20px] opacity-75"/>
           </div>
           <item-button></item-button>

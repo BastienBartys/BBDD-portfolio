@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 <template>
     <div class="box-parent flex flex-col md:grid md:grid-cols-8 md:grid-rows-[1fr_auto] md:min-h-[440px] md:h-[65vh]">
-        <div class="flex h-[160px] shadow-child md:col-span-1 md:flex-col">
+        <div class="flex h-[160px] shadow-child md:col-span-1 md:flex-col md:h-auto">
             <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
             <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
         </div>
@@ -12,7 +12,7 @@
             </div>
             <p class="body-md text-black/75 text-center">This is the principle I apply to my work by structuring my thinking process.<br>I always start with the problem and what actually matters for the business.<br>Then I translate strategy into product decisions — features, flows and priorities.</p>
             <p class="body-md font-medium text-[#378137] text-center">My goal is to ship work that is valuable for both users and business.</p>
-            <div class="flex flex-col gap-8 w-full md:flex-row md:items-center">
+            <div class="flex flex-col gap-8 p-none w-full md:flex-row md:items-center md:justify-center">
                 <div class="flex flex-col gap-1">
                     <p class="label-sm text-black/50">Studied</p>
                     <div class="flex gap-1 items-center">
@@ -39,11 +39,11 @@
                 </div>
             </div>
         </div>
-        <div class="flex h-[160px] shadow-child md:col-span-1 md:flex-col">
+        <div class="flex h-[160px] shadow-child md:col-span-1 md:flex-col md:h-auto">
             <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
             <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
         </div>
-        <div class="hidden col-span-8 box-child-lg flex items-center justify-center shadow-child md:block">
+        <div class="hidden col-span-8 box-child-lg items-center justify-center shadow-child md:flex">
             <p class="body-md text-black/75">If you’re working on a product where business and design need to align,</p>
         </div>
     </div> 
