@@ -1,4 +1,23 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+
+import { onMounted, onUnmounted } from 'vue'
+
+const handleKeydown = (e: KeyboardEvent) => {
+  const btn = document.getElementById('contact-me-header')
+  if (e.key === 'Enter' && btn) {
+    const rect = btn.getBoundingClientRect()
+    const isVisible = rect.top >= 0 && rect.bottom <= window.innerHeight
+    if (isVisible) {
+      e.preventDefault()
+      ;(btn as HTMLAnchorElement).click()
+    }
+  }
+}
+
+onMounted(() => window.addEventListener('keydown', handleKeydown))
+onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
+
+</script>
 
 <template>
     <div class="box-parent flex h-[72px]">
@@ -17,7 +36,7 @@
           <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer" class="hidden opacity-75 md:flex p-2 hover:opacity-100">
             <img src="/icons/email.svg" class="size-[20px]"/>
           </a>
-          <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer">
+          <a id="contact-me-header" href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer">
             <item-button></item-button>
           </a>
         </div>

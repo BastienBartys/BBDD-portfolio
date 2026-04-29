@@ -1,4 +1,24 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+
+import { onMounted, onUnmounted } from 'vue'
+
+const handleKeydown = (e: KeyboardEvent) => {
+  const btn = document.getElementById('contact-me-about')
+  if (e.key === 'Enter' && btn) {
+    const rect = btn.getBoundingClientRect()
+    const isVisible = rect.top >= 0 && rect.bottom <= window.innerHeight
+    if (isVisible) {
+      e.preventDefault()
+      ;(btn as HTMLAnchorElement).click()
+    }
+  }
+}
+
+onMounted(() => window.addEventListener('keydown', handleKeydown))
+onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
+
+</script>
+
 <template>
     <div class="box-parent flex flex-col md:grid md:grid-cols-8 md:grid-rows-[1fr_auto] md:min-h-[440px] md:h-[65vh]">
         <div class="flex h-[160px] shadow-child md:col-span-1 md:flex-col md:h-auto">
@@ -45,7 +65,7 @@
         </div>
         <div class="hidden col-span-8 box-child-lg items-center justify-center shadow-child md:flex">
             <p class="body-md text-black/75">If you’re working on a product where business and design need to align,</p>
-            <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer">
+            <a id="contact-me-about" href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer">
               <item-button></item-button>
             </a>
         </div>

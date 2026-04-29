@@ -1,4 +1,5 @@
 <script setup lang="ts">
+
 import { onMounted, onUnmounted } from 'vue'
 
 const handleKeydown = (e: KeyboardEvent) => {
@@ -15,6 +16,7 @@ const handleKeydown = (e: KeyboardEvent) => {
 
 onMounted(() => window.addEventListener('keydown', handleKeydown))
 onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
+
 </script>
 
 <template>
