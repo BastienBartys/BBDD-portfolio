@@ -45,7 +45,9 @@
         </div>
         <div class="hidden col-span-8 box-child-lg items-center justify-center shadow-child md:flex">
             <p class="body-md text-black/75">If you’re working on a product where business and design need to align,</p>
-            <item-button></item-button>
+            <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer">
+              <item-button></item-button>
+            </a>
         </div>
     </div> 
 </template>

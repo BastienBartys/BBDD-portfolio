@@ -11,13 +11,15 @@
         </div>
         <!-- Contact div -->
         <div class="flex flex-none items-center align-end justify-end p-4 gap-2">
-          <div class="flex p-2 aspect-square resize-none">
-            <img src="/icons/linkedin.svg" class="size-[20px] resize-none opacity-75"/>
-          </div>
-          <div class="hidden md:flex p-2">
-            <img src="/icons/email.svg" class="size-[20px] opacity-75"/>
-          </div>
-          <item-button></item-button>
+          <a href="https://linkedin.com/in/bb-dd" target="_blank" rel="noopener noreferrer" class="flex p-2 aspect-square resize-none opacity-75 hover:opacity-100">
+            <img src="/icons/linkedin.svg" class="size-[20px] resize-none"/>
+          </a>
+          <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer" class="hidden opacity-75 md:flex p-2 hover:opacity-100">
+            <img src="/icons/email.svg" class="size-[20px]"/>
+          </a>
+          <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer">
+            <item-button></item-button>
+          </a>
         </div>
     </div>
 </template>

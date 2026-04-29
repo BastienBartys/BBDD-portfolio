@@ -35,7 +35,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
         </div>
         <!-- contact div -->
         <div class="col-span-8 row-start-1 flex items-center align-end justify-center p-4 gap-2 md:col-span-3 md:row-start-auto md:justify-end">
-            <a href="mailto:bastienbartys@gmail.com" class="link-sm">e-mail</a>
+            <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer" class="link-sm">e-mail</a>
             <p class="label-sm select-none text-black/25">|</p>
             <a href="https://linkedin.com/in/bb-dd" target="_blank" rel="noopener noreferrer" class="link-sm">linkedin</a>
             <p class="label-sm select-none text-black/25">|</p>
