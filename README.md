@@ -1,107 +1,104 @@
-# My portfolio
+# AI portfolio
 
-This is the repository for **my portfolio**.
+Personal portfolio site for **Bastien BARTYS** — freelance 360° visual and product designer. Built with **Nuxt 4**, **Vue 3**, and an AI assistant that answers in character using context about work and process.
 
-## Directive
+## Principles
 
-- **Personal**: Use components I've designed and represent me.
-- **Interactive**: Custom animated components to make it alive.
-- **Human**: AI integration fed with context about me and my work.
+- **Personal**: Custom components and voice that reflect the designer behind the site.
+- **Interactive**: Motion and UI that keep the experience lively, not static.
+- **Human**: Chat is powered by an LLM (OpenRouter) with curated context so replies stay on-brand and useful.
 
-## Project Architecture
+## Stack
 
-This project is built on **Nuxt 4**, a progressive Vue.js framework that simplifies full-stack development.  
-Here's how it works:
+| Area | Choice |
+|------|--------|
+| Framework | [Nuxt 4](https://nuxt.com/) (SSR, file-based routing, Nitro server) |
+| UI | [Nuxt UI](https://ui.nuxt.com/), [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`) |
+| Content in pages | [Nuxt MDC](https://content.nuxt.com/docs/usage/mdc) for Markdown components where needed |
+| i18n | [@nuxtjs/i18n](https://i18n.nuxtjs.org/) — English (default) and French; `prefix_except_default` |
+| AI | [Vercel AI SDK](https://sdk.vercel.ai/) + [@openrouter/ai-sdk-provider](https://openrouter.ai/) |
+| Utilities | [VueUse](https://vueuse.org/), [Zod](https://zod.dev/) |
 
-### Frontend (Client-Side)
+Server-side config expects `NUXT_OPENROUTER_API_KEY` (see `.env.example`).
 
-- **Pages**: Located in `app/pages/`, these are file-based routes that Nuxt auto-generates
-- **Components**: Reusable Vue components in `app/components/` (Header, Hero, etc)
-- **Assets**: Styles, icons, and static files in `app/assets/`
-- **Composables**: Custom Vue composables for shared logic in `app/composables/`
+## Architecture
 
-### Backend (Server-Side)
+### Frontend (`app/`)
 
-- **API Routes**: Server API endpoints in `server/api/` using Nuxt's Nitro server
-- **Documents**: Markdown files in `server/documents/` for content management
-- **Runtime Config**: Environment variables handled securely via `runtimeConfig`
+- **`pages/`** — Routes: main landing (`index.vue`), Holoffice case page (`holoffice.vue`), reusable case study layout (`case-study-template.vue`).
+- **`components/`** — Sections (header, hero, projects, about, testimonials, etc.).
+- **`composables/`** — Shared Vue logic.
+- **`assets/`** — Static assets; global styles live in **`styles/main.css`** (wired in `nuxt.config.ts`).
 
-Nuxt handles the routing, SSR, and API integration seamlessly.  
-The app renders pages on the server for better performance and SEO, while client-side hydration adds
-interactivity.
+### Backend (`server/`)
 
-## Getting Started
+- **`api/v1/chat/`** — Streaming chat endpoint for the portfolio assistant.
+- **`api/holoffice/`** — Auth and session checks for the Holoffice demo flow.
+- **`documents/`** — Markdown sources used by the app where applicable.
+
+`runtimeConfig` in `nuxt.config.ts` keeps secrets on the server (OpenRouter key).
+
+## Getting started
 
 ### Prerequisites
 
-- Node.js (v18 or higher)
-- pnpm (recommended) or npm
+- Node.js 18+
+- [pnpm](https://pnpm.io/) (version pinned in `package.json` via `packageManager`)
 
-### Installation
-
-Install dependencies using your preferred package manager:
+### Install
 
 ```bash
-# pnpm (recommended)
 pnpm install
-
-# npm
-npm install
 ```
 
-### Environment Setup
-
-Copy the example environment file and configure your variables:
+### Environment
 
 ```bash
 cp .env.example .env
 ```
 
-Add your API keys and configuration as needed (e.g., OpenRouter API key for AI features).
+Set `NUXT_OPENROUTER_API_KEY` for the chat feature. Without it, local chat may fail until the key is present.
 
-### Development
-
-Start the development server on `http://localhost:3000`:
+### Develop
 
 ```bash
-# pnpm
 pnpm dev
-
-# npm
-npm run dev
 ```
 
-The app will hot-reload as you make changes. Nuxt's dev server provides fast feedback and automatic routing.
+Open [http://localhost:3000](http://localhost:3000). The dev server hot-reloads on file changes.
 
-### Building for Production
+### Production build
 
-Pushing to github will automatically put the latest version in prod thanks to vercel auto-build.
+```bash
+pnpm build
+pnpm preview   # optional local preview of the production build
+```
 
-## Project Structure
+Deploy as you prefer; this repo is set up to deploy on push (e.g. Vercel) for production builds.
+
+## Project structure
 
 ```
 ai-portfolio/
-├── app/                    # Frontend application
-│   ├── assets/            # Static assets (CSS, icons)
-│   ├── components/        # Vue components
-│   ├── composables/       # Vue composables
-│   ├── pages/             # File-based routes
-│   └── app.vue            # Root component
-├── server/                # Backend API
-│   ├── api/               # API routes
-│   └── documents/         # Markdown content
-├── public/                # Public static files
-├── nuxt.config.ts         # Nuxt configuration
-└── package.json           # Dependencies and scripts
+├── app/
+│   ├── assets/
+│   ├── components/
+│   ├── composables/
+│   ├── pages/           # index, holoffice, case-study-template, …
+│   ├── styles/          # main.css
+│   └── app.vue
+├── i18n/
+│   └── locales/         # en.yml, fr.yml
+├── server/
+│   ├── api/             # chat, holoffice
+│   └── documents/       # markdown content
+├── public/
+├── nuxt.config.ts
+└── package.json
 ```
 
-## Deployment
+## Learn more
 
-For deployment options, check out the [Nuxt deployment documentation](https://nuxt.com/docs/getting-started/deployment).
-Popular choices include Vercel, Netlify, or any Node.js hosting platform.
-
-## Learn More
-
-- [Nuxt Documentation](https://nuxt.com/docs/getting-started/introduction)
-- [Vue 3 Guide](https://vuejs.org/guide/introduction.html)
+- [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction)
+- [Vue 3 guide](https://vuejs.org/guide/introduction.html)
 - [Tailwind CSS](https://tailwindcss.com/docs)
