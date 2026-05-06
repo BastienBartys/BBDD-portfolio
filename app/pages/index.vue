@@ -5,7 +5,7 @@ const { setLocale } = useI18n();
 </script>
 
 <template>
-  <div class="relative overflow-y-auto flex flex-col w-screen p-0 md:p-4 shadow-main bg-body">
+  <div class="relative flex flex-col w-full p-0 md:p-4 shadow-main">
     <SectionHeader />
     <SectionHero />
     <SectionProject />

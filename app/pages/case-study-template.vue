@@ -19,15 +19,15 @@ useSeoMeta({
 
 <template>
   <!-- Full page -->
-  <div id="top" class="relative overflow-y-auto flex flex-col min-h-screen w-screen p-0 md:p-4 shadow-main bg-body">
+  <div id="top" class="relative flex flex-col w-full p-0 md:p-4 shadow-main">
 
     <SectionHeader />
 
     <!-- Content -->
     <div class="box-parent grid grid-cols-8 w-full">
       <!-- Side panel -->
-        <aside class="col-span-2 flex w-full">
-          <nav class="sticky top-24 flex flex-col h-fit gap-1 p-4">
+        <aside class="col-span-2 flex w-full h-auto">
+          <nav class="sticky top-4 flex flex-col w-full h-fit gap-1 p-4">
             <!-- Go back link -->
             <NuxtLink to="/" class="link-sm w-fit">← Back to home</NuxtLink>
             <!-- Anchor links -->
@@ -54,7 +54,7 @@ useSeoMeta({
           </header>
 
           <!-- Summary -->
-          <div id="details" class="box-parent shadow-child scroll-mt-28">
+          <div id="details" class="shadow-child scroll-mt-28">
             <div class="box-child-md flex flex-col sm:flex-row sm:flex-wrap gap-6 sm:gap-x-10 sm:gap-y-4">
               <div class="flex flex-col gap-1 min-w-[140px]">
                 <p class="label-sm text-black/50">Role</p>
