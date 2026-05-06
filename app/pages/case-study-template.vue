@@ -18,14 +18,16 @@ useSeoMeta({
 </script>
 
 <template>
+  <!-- Full page -->
   <div id="top" class="relative overflow-y-auto flex flex-col min-h-screen w-screen p-0 md:p-4 shadow-main bg-body">
+
     <SectionHeader />
 
-    <div class="grid grid-cols-8 w-full h-auto">
+    <!-- Content -->
+    <div class="box-parent grid grid-cols-8 w-full">
       <!-- Side panel -->
-      <div class="span-col-1 flex w-full max-w-[1100px] gap-10 lg:gap-14">
-        <aside class="hidden lg:block w-[200px] shrink-0">
-          <nav class="box-parent shadow-child sticky top-28 flex flex-col gap-1 p-4">
+        <aside class="col-span-2 flex w-full">
+          <nav class="sticky top-24 flex flex-col h-fit gap-1 p-4">
             <!-- Go back link -->
             <NuxtLink to="/" class="link-sm w-fit">← Back to home</NuxtLink>
             <!-- Anchor links -->
@@ -40,7 +42,7 @@ useSeoMeta({
           </nav>
         </aside>
 
-        <main class="span-col-7 flex flex-col flex-1 min-w-0 max-w-[800px] gap-12">
+        <main class="col-span-4 box-parent flex flex-col gap-12 p-4">
           
           <!-- Hero -->
           <header id="overview" class="flex flex-col gap-4 scroll-mt-28">
@@ -128,7 +130,6 @@ useSeoMeta({
             </div>
           </div>
         </main>
-      </div>
     </div>
 
     <SectionFooter />
