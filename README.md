@@ -38,6 +38,19 @@ Server-side config expects `NUXT_OPENROUTER_API_KEY` (see `.env.example`).
 
 `runtimeConfig` in `nuxt.config.ts` keeps secrets on the server (OpenRouter key).
 
+## Holoffice demo access
+
+The `holoffice` page is protected by a lightweight server-side password gate:
+
+- `POST /api/holoffice/auth` validates the submitted password and sets a `holoffice_auth` cookie.
+- `GET /api/holoffice/check` is used by the page on load to decide whether to show the password modal or content.
+
+Cookie behavior:
+
+- Name: `holoffice_auth`
+- Flags: `httpOnly`, `sameSite=lax`, `path=/`
+- Lifetime: 24 hours (`maxAge`)
+
 ## Getting started
 
 ### Prerequisites

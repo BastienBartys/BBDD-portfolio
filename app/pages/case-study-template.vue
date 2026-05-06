@@ -21,14 +21,14 @@ useSeoMeta({
   <div id="top" class="relative overflow-y-auto flex flex-col min-h-screen w-screen p-0 md:p-4 shadow-main bg-body">
     <SectionHeader />
 
-    <div class="flex flex-1 w-full justify-center px-4 py-10 md:px-8 md:py-14">
-      <div class="flex w-full max-w-[1100px] gap-10 lg:gap-14">
+    <div class="grid grid-cols-8 w-full h-auto">
+      <!-- Side panel -->
+      <div class="span-col-1 flex w-full max-w-[1100px] gap-10 lg:gap-14">
         <aside class="hidden lg:block w-[200px] shrink-0">
-          <nav
-            aria-label="On this page"
-            class="box-parent shadow-child sticky top-28 flex flex-col gap-1 p-4"
-          >
-            <p class="label-sm text-black/50 mb-2">On this page</p>
+          <nav class="box-parent shadow-child sticky top-28 flex flex-col gap-1 p-4">
+            <!-- Go back link -->
+            <NuxtLink to="/" class="link-sm w-fit">← Back to home</NuxtLink>
+            <!-- Anchor links -->
             <a
               v-for="item in toc"
               :key="item.id"
@@ -40,9 +40,9 @@ useSeoMeta({
           </nav>
         </aside>
 
-        <main class="flex flex-col flex-1 min-w-0 max-w-[800px] gap-12">
-          <NuxtLink to="/" class="link-sm w-fit">← Back to home</NuxtLink>
-
+        <main class="span-col-7 flex flex-col flex-1 min-w-0 max-w-[800px] gap-12">
+          
+          <!-- Hero -->
           <header id="overview" class="flex flex-col gap-4 scroll-mt-28">
             <p class="label-sm text-black/50">Case study</p>
             <h1>Project title</h1>
@@ -51,6 +51,7 @@ useSeoMeta({
             </p>
           </header>
 
+          <!-- Summary -->
           <div id="details" class="box-parent shadow-child scroll-mt-28">
             <div class="box-child-md flex flex-col sm:flex-row sm:flex-wrap gap-6 sm:gap-x-10 sm:gap-y-4">
               <div class="flex flex-col gap-1 min-w-[140px]">

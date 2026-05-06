@@ -6,13 +6,13 @@ const { setLocale } = useI18n();
 
 <template>
   <div class="relative overflow-y-auto flex flex-col w-screen p-0 md:p-4 shadow-main bg-body">
-    <SectionHeader></SectionHeader>
-    <SectionHero></SectionHero>
-    <SectionProject></SectionProject>
-    <SectionAbout></SectionAbout>  
-    <SectionTestimonials></SectionTestimonials>
-    <SectionFooter></SectionFooter>
-    <SectionPerso></SectionPerso>
+    <SectionHeader />
+    <SectionHero />
+    <SectionProject />
+    <SectionAbout />  
+    <SectionTestimonials />
+    <SectionFooter />
+    <SectionPerso />
 
       <!-- Local Gradient Background - behind everything -->
       <!-- <div class="absolute -z-10 inset-0 bg-local-gradient"></div> -->
