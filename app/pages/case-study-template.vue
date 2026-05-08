@@ -24,9 +24,9 @@ useSeoMeta({
     <SectionHeader />
 
     <!-- Content -->
-    <div class="box-parent grid grid-cols-8 w-full">
+    <div class="box-parent flex flex-col lg:grid grid-cols-8 w-full">
       <!-- Side panel -->
-        <aside class="col-span-2 flex w-full h-auto">
+        <aside class="hidden col-span-1 box-parent lg:flex w-full h-auto">
           <nav class="sticky top-4 flex flex-col w-full h-fit gap-1 p-4">
             <!-- Go back link -->
             <NuxtLink to="/" class="link-sm w-fit">← Back to home</NuxtLink>
@@ -42,19 +42,19 @@ useSeoMeta({
           </nav>
         </aside>
 
-        <main class="col-span-4 box-parent flex flex-col gap-12 p-4">
+        <main class="col-span-6 flex flex-col items-center">
+
+          <div class="flex flex-col max-w-[1040px] w-full">
           
           <!-- Hero -->
-          <header id="overview" class="flex flex-col gap-4 scroll-mt-28">
-            <p class="label-sm text-black/50">Case study</p>
-            <h1>Project title</h1>
-            <p class="body-md text-black/75">
-              One or two sentences that state what you shipped and why it mattered.
-            </p>
-          </header>
+          <div id="overview" class="flex flex-col gap-4 mt-[72px]">
+            <p class="label-sm text-black/50">case study name</p>
+            <h1 class="text-[clamp(2rem,3.5vw,4rem)]">Project title</h1>
+            <img src="/images/alt.jpg" alt="" class="aspect-video w-full min-h-0 object-cover shadow-child"/>
+          </div>
 
           <!-- Summary -->
-          <div id="details" class="shadow-child scroll-mt-28">
+          <div id="details" class="box-child-sm shadow-child">
             <div class="box-child-md flex flex-col sm:flex-row sm:flex-wrap gap-6 sm:gap-x-10 sm:gap-y-4">
               <div class="flex flex-col gap-1 min-w-[140px]">
                 <p class="label-sm text-black/50">Role</p>
@@ -75,7 +75,7 @@ useSeoMeta({
             </div>
           </div>
 
-          <section id="context" class="flex flex-col gap-4 scroll-mt-28">
+          <section id="context" class="flex flex-col gap-4 mt-8">
             <h2>Context</h2>
             <p class="body-md text-black/75">
               Situate the reader: company, product, audience, and what was happening before you got involved.
@@ -128,6 +128,7 @@ useSeoMeta({
               <p class="label-sm text-black/50">Optional CTA</p>
               <NuxtLink to="/" class="link-sm w-fit">More work on the homepage</NuxtLink>
             </div>
+          </div>
           </div>
         </main>
     </div>
