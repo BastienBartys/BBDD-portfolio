@@ -43,34 +43,27 @@ useSeoMeta({
         </aside>
 
         <main class="col-span-6 flex flex-col items-center">
-
           <div class="flex flex-col max-w-[1040px] w-full">
-          
-          <!-- Hero -->
-          <div id="overview" class="flex flex-col gap-4 mt-[72px]">
-            <p class="label-sm text-black/50">case study name</p>
-            <h1 class="text-[clamp(2rem,3.5vw,4rem)]">Project title</h1>
-            <img src="/images/alt.jpg" alt="" class="aspect-video w-full min-h-0 object-cover shadow-child"/>
+            <!-- Hero -->
+            <div id="overview" class="box-parent flex flex-col gap-2 p-4">
+            <NuxtLink to="/" class="link-sm w-fit mb-4">← back to home</NuxtLink>
+            <p class="label-sm text-black/50">Holoffice · 2022–2025</p>
+            <h1 class="text-[clamp(2rem,3.5vw,4rem)]">Redefining the meaning of remote work</h1>
           </div>
-
-          <!-- Summary -->
-          <div id="details" class="box-child-sm shadow-child">
-            <div class="box-child-md flex flex-col sm:flex-row sm:flex-wrap gap-6 sm:gap-x-10 sm:gap-y-4">
-              <div class="flex flex-col gap-1 min-w-[140px]">
+            <!-- <img src="/images/alt.jpg" alt="" class="aspect-video w-full min-h-0 object-cover shadow-child"/> -->
+          <div class="box-parent bg-body p-4">  
+            <video class="aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
+              <source src="/videos/holoffice.mp4" type="video/mp4" />
+            </video>
+            <!-- Summary -->
+            <div id="details" class="grid grid-cols-2 auto-rows-min bg-bg p-4 gap-4 shadow-child">
+              <div class="flex flex-col gap-1 h-fit">
                 <p class="label-sm text-black/50">Role</p>
-                <p class="body-sm text-black/75">e.g. Product design lead</p>
+                <p class="body-md text-black/75">Product Designer</p>
               </div>
-              <div class="flex flex-col gap-1 min-w-[140px]">
-                <p class="label-sm text-black/50">Timeline</p>
-                <p class="body-sm text-black/75">e.g. Q1–Q2 2025</p>
-              </div>
-              <div class="flex flex-col gap-1 min-w-[140px]">
-                <p class="label-sm text-black/50">Team / client</p>
-                <p class="body-sm text-black/75">e.g. In-house squad of 5</p>
-              </div>
-              <div class="flex flex-col gap-1 min-w-[140px]">
-                <p class="label-sm text-black/50">Scope</p>
-                <p class="body-sm text-black/75">e.g. Mobile app, design system</p>
+              <div class="flex flex-col gap-1 h-fit">
+                <p class="label-sm text-black/50">Team</p>
+                <p class="body-md text-black/75">Solo designer</p>
               </div>
             </div>
           </div>
