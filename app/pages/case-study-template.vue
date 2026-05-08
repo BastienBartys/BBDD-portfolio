@@ -62,13 +62,24 @@ useSeoMeta({
                 <p class="body-md text-black/75">Product Designer</p>
               </div>
               <div class="flex flex-col gap-1 h-fit">
+                <p class="label-sm text-black/50">Scope</p>
+                <p class="body-md text-black/75">UX/UI design</p>
+              </div>
+              <div class="col-span-2 flex flex-col gap-1 h-fit w-full">
                 <p class="label-sm text-black/50">Team</p>
-                <p class="body-md text-black/75">Solo designer</p>
+                <div class="flex gap-2 items-center">
+                  <p class="body-md text-black/75">1 CEO</p>
+                  <p class="body-sm text-black/25">|</p>
+                  <p class="body-md text-black/75">3 Engineers</p>
+                  <p class="body-sm text-black/25">|</p>
+                  <p class="body-md text-black/75">1 Designer (me)</p>
+                </div>
               </div>
             </div>
           </div>
 
           <section id="context" class="flex flex-col gap-4 mt-8">
+            <p class="label-sm text-black/50">Overview</p>
             <h2>Context</h2>
             <p class="body-md text-black/75">
               Situate the reader: company, product, audience, and what was happening before you got involved.

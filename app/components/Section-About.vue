@@ -35,7 +35,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
             <div class="flex flex-col gap-8 p-none w-full md:flex-row md:items-center md:justify-center">
                 <div class="flex flex-col gap-1">
                     <p class="label-sm text-black/50">Studied</p>
-                    <div class="flex gap-1 items-center">
+                    <div class="flex gap-2 items-center">
                         <p class="body-md text-black/75">e-artsup</p>
                         <p class="body-sm text-black/25">|</p>
                         <p class="body-md text-black/75">HEC</p>
@@ -43,7 +43,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
                 </div>
                 <div class="flex flex-col gap-1">
                     <p class="label-sm text-black/50">Worked</p>
-                    <div class="flex gap-1 items-center">
+                    <div class="flex gap-2 items-center">
                         <p class="body-md text-black/75">Holoffice</p>
                         <p class="body-sm text-black/25">|</p>
                         <p class="body-md text-black/75">Station F</p>
