@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeMount, onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 const RANKS = [8, 7, 6, 5, 4, 3, 2, 1] as const
 const FILES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as const
@@ -42,7 +42,6 @@ function finishIntro() {
   exiting.value = true
   removeTimer = setTimeout(() => {
     active.value = false
-    document.documentElement.classList.remove('chess-flash-lock')
     document.documentElement.style.overflow = ''
     emit('done')
   }, EXIT_MS)
@@ -57,12 +56,8 @@ function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') skip()
 }
 
-onBeforeMount(() => {
-  document.documentElement.classList.add('chess-flash-lock')
-  document.documentElement.style.overflow = 'hidden'
-})
-
 onMounted(() => {
+  document.documentElement.style.overflow = 'hidden'
   window.addEventListener('keydown', onKeydown)
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -86,7 +81,6 @@ onUnmounted(() => {
   clearTimeout(exitTimer)
   clearTimeout(removeTimer)
   clearTimeout(failSafeTimer)
-  document.documentElement.classList.remove('chess-flash-lock')
   document.documentElement.style.overflow = ''
 })
 </script>
