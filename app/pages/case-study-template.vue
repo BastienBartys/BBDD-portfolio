@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import SectionFooter from '~/components/Section-Footer.vue';
+
 const toc = [
   { id: 'overview', label: 'Overview' },
   { id: 'details', label: 'Details' },
@@ -12,8 +14,8 @@ const toc = [
 ] as const
 
 useSeoMeta({
-  title: 'Case study · Project title',
-  description: 'Short summary for search and social previews.',
+  title: 'Holoffice Case Study · 2022–2025',
+  description: 'Redefining the meaning of remote work',
 })
 </script>
 
@@ -48,7 +50,7 @@ useSeoMeta({
             <div id="overview" class="box-parent flex flex-col gap-2 p-4">
             <NuxtLink to="/" class="link-sm w-fit mb-4">← back to home</NuxtLink>
             <p class="label-sm text-black/50">Holoffice · 2022–2025</p>
-            <h1 class="text-[clamp(2rem,3.5vw,4rem)]">Redefining the meaning of remote work</h1>
+            <h1>Redefining the meaning of remote work</h1>
           </div>
             <!-- <img src="/images/alt.jpg" alt="" class="aspect-video w-full min-h-0 object-cover shadow-child"/> -->
           <div class="box-parent bg-body p-4">  
@@ -82,28 +84,28 @@ useSeoMeta({
             <p class="label-sm text-black/50">Overview</p>
             <h2>Context</h2>
             <p class="body-md text-black/75">
-              Situate the reader: company, product, audience, and what was happening before you got involved.
+              Holoffice started as a VR coworking concept and later evolved into a desktop platform built for remote teams. The ambition was to recreate the feeling of a real office online: spontaneous dialogue, shared presence, and day-to-day collaboration without relying on constant calls. I joined a small, technical team as the only designer and worked closely with the founder and engineers through weekly sprint cycles.
             </p>
           </section>
 
           <section id="problem" class="flex flex-col gap-4 scroll-mt-28">
             <h2>Problem</h2>
             <p class="body-md text-black/75">
-              The tension you were asked to resolve — user pain, business risk, or constraint. Be specific.
+              The original VR direction was exciting but impractical for the target audience. Heavy headsets and frequent context switching between VR and desktop workflows created friction, limiting adoption. We needed to preserve the immersive vision while making the experience accessible enough for real daily use by distributed teams.
             </p>
           </section>
 
           <section id="approach" class="flex flex-col gap-4 scroll-mt-28">
             <h2>Approach</h2>
             <p class="body-md text-black/75">
-              How you framed the work: research, workshops, principles, or experiments. What did you prioritize and why?
+              We reframed the product around one principle: keep the "being together" feeling, remove the hardware burden. My workflow combined product design, UX/UI delivery, and visual communication, with decisions validated directly with the founder and translated quickly into the engineering backlog. The team also dogfooded Holoffice itself for coordination, using tickets and weekly sprints instead of traditional video-call-heavy rituals.
             </p>
           </section>
 
           <section id="solution" class="flex flex-col gap-4 scroll-mt-28">
             <h2>Solution</h2>
             <p class="body-md text-black/75">
-              What you designed or shipped. Walk through the core flows, decisions, and trade-offs — not only the final UI.
+              We pivoted from a VR-first product to a desktop experience that kept the core mission intact. I designed the main interaction patterns, interface system, and user-facing flows that supported everyday remote collaboration, while also owning adjacent assets like branding, pitch decks, and communication visuals. This created a consistent product language from in-app experience to external storytelling, helping the team align around a clearer and more scalable direction.
             </p>
           </section>
 
@@ -116,14 +118,14 @@ useSeoMeta({
           <section id="outcome" class="flex flex-col gap-4 scroll-mt-28">
             <h2>Outcome</h2>
             <p class="body-md text-black/75">
-              Qualitative and quantitative results if you can share them. If numbers are confidential, describe impact in plain language.
+              The pivot made Holoffice significantly more usable and realistic for remote teams than the original concept. Internally, we moved from an ambitious but constrained idea to a product direction that could actually fit daily workflows and support iterative delivery. Beyond product output, the experience strengthened my ability to defend design choices in a technical environment and operate with high ownership across multiple design surfaces.
             </p>
           </section>
 
           <section id="reflection" class="flex flex-col gap-4 scroll-mt-28">
             <h2>Reflection</h2>
             <p class="body-md text-black/75">
-              What you would do differently, what you learned, or how the work evolved after launch.
+              This project taught me that strong product vision must be matched by aligned long-term strategy and execution channels. With more time and resources, I would focus less on adding features and more on subtle presence cues that make remote interaction feel naturally human. I also learned a hard business lesson: innovation alone is not enough without a mature go-to-market and sales structure.
             </p>
           </section>
 

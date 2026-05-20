@@ -1,22 +1,48 @@
 <script setup lang="ts">
-
 import { onMounted, onUnmounted } from 'vue'
 
-const handleKeydown = (e: KeyboardEvent) => {
-  const btn = document.getElementById('back-to-top')
-  if (e.code === 'Space' && btn) {
-    const rect = btn.getBoundingClientRect()
-    const isVisible = rect.top >= 0 && rect.bottom <= window.innerHeight
-    if (isVisible) {
-      e.preventDefault()
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
-  }
+function shouldIgnoreSpaceShortcut(event: KeyboardEvent) {
+  const target = event.target as HTMLElement | null
+  if (!target) return false
+
+  const tag = target.tagName
+  return (
+    tag === 'INPUT'
+    || tag === 'TEXTAREA'
+    || tag === 'SELECT'
+    || target.isContentEditable
+  )
 }
 
-onMounted(() => window.addEventListener('keydown', handleKeydown))
-onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
+function handleGlobalSpace(event: KeyboardEvent) {
+  if (event.code !== 'Space' || event.altKey || event.ctrlKey || event.metaKey) return
+  if (shouldIgnoreSpaceShortcut(event)) return
 
+  const control = document.getElementById('back-to-top')
+  if (!control) return
+
+  const rect = control.getBoundingClientRect()
+  const isVisible = rect.top < window.innerHeight && rect.bottom > 0
+  if (!isVisible) return
+
+  event.preventDefault()
+  control.click()
+}
+
+function scrollToTop(event: Event) {
+  const target = event.currentTarget as HTMLElement | null
+  const scrollContainer = target?.closest('[data-scroll-container="true"]') as HTMLElement | null
+
+  if (scrollContainer) {
+    scrollContainer.scrollTo({ top: 0, behavior: 'smooth' })
+    return
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+onMounted(() => window.addEventListener('keydown', handleGlobalSpace))
+onUnmounted(() => window.removeEventListener('keydown', handleGlobalSpace))
 </script>
 
 <template>
@@ -30,10 +56,15 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
         </div>
         <!-- to top div -->
         <div class="col-span-2 flex items-center justify-center md:col-span-2">
-            <a id="back-to-top" href="#top" class="flex rounded-sm gap-1 p-2 bg-button shadow-button">
+            <button
+              id="back-to-top"
+              type="button"
+              class="flex rounded-sm gap-1 p-2 bg-button shadow-button"
+              @click="scrollToTop"
+            >
                 <p class="label-sm text-black/75">back to top</p>
                 <p class="label-sm text-black/75">␣</p>
-            </a>
+            </button>
         </div>
         <!-- contact div -->
         <div class="col-span-8 row-start-1 flex items-center align-end justify-center p-4 gap-2 md:col-span-3 md:row-start-auto md:justify-end">
