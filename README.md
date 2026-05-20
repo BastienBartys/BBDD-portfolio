@@ -92,7 +92,7 @@ Deploy as you prefer; this repo is set up to deploy on push (e.g. Vercel) for pr
 ## Project structure
 
 ```
-ai-portfolio/
+BBDD-portfolio/
 ├── app/
 │   ├── assets/
 │   ├── components/
