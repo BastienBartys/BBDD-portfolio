@@ -91,7 +91,7 @@ useSeoMeta({
             </section>
 
             <section id="problem" class="flex flex-col scroll-mt-[72px]">
-              <p class="label-sm text-black/50">problem</p>
+              <p class="label-sm text-black/50">Problem</p>
               <h2>Problem</h2>
               <p class="body-md text-black/75">
                 The original VR direction was exciting but impractical for the target audience. Heavy headsets and frequent context switching between VR and desktop workflows created friction, limiting adoption. We needed to preserve the immersive vision while making the experience accessible enough for real daily use by distributed teams.
@@ -105,26 +105,33 @@ useSeoMeta({
               </p>
             </section>
 
-            <section id="solution" class="flex flex-col scroll-mt-[72px]">
+            <section id="solution" class="flex flex-col gap-2 scroll-mt-[72px]">
+              <p class="label-sm text-black/50">Solution</p>
               <h2>Solution</h2>
               <p class="body-md text-black/75">
-                We pivoted from a VR-first product to a desktop experience that kept the core mission intact. I designed the main interaction patterns, interface system, and user-facing flows that supported everyday remote collaboration, while also owning adjacent assets like branding, pitch decks, and communication visuals. This created a consistent product language from in-app experience to external storytelling, helping the team align around a clearer and more scalable direction.
+                The introduction of a new passive feature 
               </p>
             </section>
 
             <div id="showcase" class="box-parent overflow-hidden shadow-child scroll-mt-[72px]">
-              <div class="aspect-video bg-bg flex items-center justify-center">
+              <div class="aspect-video bg-[url('images/alt.jpg')] flex items-center justify-center">
                 <p class="label-sm text-black/40">Hero image or embed (replace this block)</p>
               </div>
             </div>
 
-            <section id="outcome" class="flex flex-col scroll-mt-[72px]">
+            <section id="outcome" class="flex flex-col gap-2 scroll-mt-[72px]">
               <p class="label-sm text-black/50">Outcome</p>
-              <h2>Outcome</h2>
+              <h2>Social behavior first</h2>
               <p class="body-md text-black/75">
-                The pivot made Holoffice significantly more usable and realistic for remote teams than the original concept. Internally, we moved from an ambitious but constrained idea to a product direction that could actually fit daily workflows and support iterative delivery. Beyond product output, the experience strengthened my ability to defend design choices in a technical environment and operate with high ownership across multiple design surfaces.
+                The silos merged into a single environment where colleagues from different teams could now feel that they are part of the same company and collaborate with ease.
               </p>
             </section>
+
+            <div class="box-parent overflow-hidden shadow-child">
+              <div class="aspect-video bg-[url('images/alt.jpg')] flex items-center justify-center">
+                <p class="label-sm text-black/40">Hero image or embed (replace this block)</p>
+              </div>
+            </div>
 
             <section id="reflection" class="flex flex-col gap-2 scroll-mt-[72px]">
               <p class="label-sm text-black/50">Reflection</p>

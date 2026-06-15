@@ -36,7 +36,7 @@ import ItemStar from './Item-Star.vue';
                     <p class="label-sm text-[#F0F0F0]">Years of Exp.</p>
                 </div>
                 <div class="flex flex-col w-full items-center gap-1 p-4">
-                    <p class="label-lg text-[#F0F0F0] font-bold">1</p>
+                    <p class="label-lg text-[#F0F0F0] font-bold">3</p>
                     <p class="label-sm text-[#F0F0F0]">Product launch</p>
                 </div>
             </div>
