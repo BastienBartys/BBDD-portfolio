@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-    <div class="relative flex flex-col w-screen h-screen p-0 md:p-4 box-parent">
+    <div class="relative flex flex-col w-screen h-[svh] p-0 md:p-4 box-parent">
         <SectionHeader />
             <!-- Go back link -->
             <NuxtLink to="/" class="flex p-4 link-sm w-fit">← Back to home</NuxtLink>

@@ -98,11 +98,14 @@ useSeoMeta({
               </p>
             </section>
 
-            <section id="approach" class="flex flex-col scroll-mt-[72px]">
+            <section id="approach" class="flex flex-col gap-2 scroll-mt-[72px]">
               <h2>Approach</h2>
               <p class="body-md text-black/75">
-                We reframed the product around one principle: keep the "being together" feeling, remove the hardware burden. My workflow combined product design, UX/UI delivery, and visual communication, with decisions validated directly with the founder and translated quickly into the engineering backlog. The team also dogfooded Holoffice itself for coordination, using tickets and weekly sprints instead of traditional video-call-heavy rituals.
-              </p>
+                We reframed the product around one principle: keep the "being together" feeling, remove the hardware burden.  
+            </p>
+            <p class="body-md text-black/75">
+              My workflow combined product design, UX/UI delivery, and visual communication, with decisions validated directly with the founder and translated quickly into the engineering backlog. The team also dogfooded Holoffice itself for coordination, using tickets and weekly sprints instead of traditional video-call-heavy rituals.
+</p>              
             </section>
 
             <section id="solution" class="flex flex-col gap-2 scroll-mt-[72px]">
