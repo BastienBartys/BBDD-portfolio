@@ -1,0 +1,110 @@
+<script setup lang="ts">
+import SectionFooter from '~/components/Section-Footer.vue';
+
+useSeoMeta({
+  title: 'Holoffice Case Study · 2022–2025',
+  description: 'Redefining the meaning of remote work',
+})
+</script>
+
+<template>
+  <!-- Full page -->
+  <div class="relative flex flex-col w-full p-0 md:p-4 shadow-main">
+
+    <SectionHeader/>
+
+    <main class="grid grid-cols-8 w-full">
+        <!-- Info panel -->
+        <div class="box-parent col-span-2 h-full bg-sky-200">
+            <!-- Hero -->
+            <div class="flex flex-col w-full p-4 border-b border-[#e0e0e0]">
+                <h1 class="mb-2">Holoffice</h1>
+                <p class="mb-4 body-sm text-black/75">Holoffice was originally designed to recreate the feeling of working together remotely through shared digital spaces. While collaboration inside teams worked well, interaction across teams remained limited.</p>
+                <NuxtLink to="case-study-template" class="link-sm w-fit mb-4">read the full case study →</NuxtLink>
+            </div>
+            <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                <p class="col-span-1 w-fit label-sm text-black/50">Client</p>
+                <p class="col-span-3 w-fit body-sm text-black/75">Holoffice</p>
+            </div>
+            <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                <p class="col-span-1 w-fit label-sm text-black/50">Team</p>
+                <p class="col-span-3 w-fit body-sm text-black/75">
+                    1 CEO<br>
+                    3 Engineers<br>
+                    1 Designer (me)
+                </p>
+            </div>
+            <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                <p class="col-span-1 w-fit label-sm text-black/50">Role</p>
+                <p class="col-span-3 w-fit body-sm text-black/75">
+                    3D designer<br>
+                    UX/UI designer<br>
+                    Brand designer
+                </p>
+            </div>
+            <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                <p class="col-span-1 w-fit label-sm text-black/50">Scope</p>
+                <p class="col-span-3 w-fit body-sm text-black/75">Holoffice</p>
+            </div>
+            <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                <p class="col-span-1 w-fit label-sm text-black/50">Stack</p>
+                <p class="col-span-3 w-fit body-sm text-black/75">
+                    Holoffice<br>
+                    Figma<br>
+                    Wordpress<br>
+                    After Effect<br>
+                    Blender
+                </p>
+            </div>
+            <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                <p class="col-span-1 w-fit label-sm text-black/50">Year</p>
+                <p class="col-span-3 w-fit body-sm text-black/75">2021–2024</p>
+            </div>
+            
+            <div class="flex flex-col w-full p-4">
+                <NuxtLink to="/" class="link-sm w-fit mb-4">← back to home</NuxtLink>
+            </div>
+        </div>
+        <!-- Content -->
+        <div class="col-span-4 box-parent w-full bg-black/50">
+
+        <div class="box-parent bg-body p-4">  
+            <video class="aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
+              <source src="/videos/holoffice.mp4" type="video/mp4" />
+            </video>
+            <!-- Summary -->
+            <div id="details" class="grid grid-cols-2 auto-rows-min bg-bg p-4 gap-4 shadow-child">
+              <div class="flex flex-col gap-1 h-fit">
+                <p class="label-sm text-black/50">Role</p>
+                <p class="body-md text-black/75">Product Designer</p>
+              </div>
+              <div class="flex flex-col gap-1 h-fit">
+                <p class="label-sm text-black/50">Scope</p>
+                <p class="body-md text-black/75">UX/UI design</p>
+              </div>
+              <div class="col-span-2 flex flex-col gap-1 h-fit w-full">
+                <p class="label-sm text-black/50">Team</p>
+                <div class="flex gap-2 items-center">
+                  <p class="body-md text-black/75">1 CEO</p>
+                  <p class="body-sm text-black/25">|</p>
+                  <p class="body-md text-black/75">3 Engineers</p>
+                  <p class="body-sm text-black/25">|</p>
+                  <p class="body-md text-black/75">1 Designer (me)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <video class="aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
+              <source src="/videos/holoffice.mp4" type="video/mp4" />
+            </video>
+        </div>
+
+        <!-- AI -->
+        <div class="col-span-2 box-parent h-full bg-green-200"></div>
+    </main>
+
+    <SectionFooter/>
+
+  </div>
+</template>
