@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import SectionFooter from '~/components/Section-Footer.vue';
 
+const { tm, rt } = useI18n();
+const holofficeSuggestions = computed(() => {
+  const items = tm('case_study_chat.holoffice_suggestions');
+  return Array.isArray(items) ? items.map((item) => rt(item)) : [];
+});
+
 useSeoMeta({
   title: 'Holoffice Case Study · 2022–2025',
   description: 'Redefining the meaning of remote work',
@@ -15,7 +21,7 @@ useSeoMeta({
 
     <main class="grid grid-cols-8 w-full">
         <!-- Info panel -->
-        <div class="box-parent col-span-2 h-full bg-sky-200">
+        <div class="box-parent col-span-2 h-full">
             <!-- Hero -->
             <div class="flex flex-col w-full p-4 border-b border-[#e0e0e0]">
                 <h1 class="mb-2">Holoffice</h1>
@@ -66,7 +72,7 @@ useSeoMeta({
             </div>
         </div>
         <!-- Content -->
-        <div class="col-span-4 box-parent w-full bg-black/50">
+        <div class="col-span-4 box-parent w-full">
 
         <div class="box-parent bg-body p-4">  
             <video class="aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
@@ -101,7 +107,9 @@ useSeoMeta({
         </div>
 
         <!-- AI -->
-        <div class="col-span-2 box-parent h-full bg-green-200"></div>
+        <div class="col-span-2 box-parent h-full min-h-0">
+          <CaseStudyChat project="Holoffice" :suggestions="holofficeSuggestions" />
+        </div>
     </main>
 
     <SectionFooter/>

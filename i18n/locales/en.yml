@@ -38,6 +38,17 @@ chat:
     mateo_name: "&#64;Matéo"
     mateo_url: "https://mateo-siam.com/"
 
+case_study_chat:
+  title: "Talk with my clone"
+  ask_more: "Ask more about {project}."
+  you: "You"
+  clone: "Clone"
+  send: "Send message"
+  holoffice_suggestions:
+    - "What does Holoffice do?"
+    - "What problem existed?"
+    - "How was this a meaningful challenge?"
+
 holoffice:
   modal_title: "Access Holoffice"
   placeholder: "Enter password"
