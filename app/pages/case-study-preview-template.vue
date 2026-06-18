@@ -22,11 +22,11 @@ useSeoMeta({
     <main class="grid grid-cols-8 w-full">
         <!-- Info panel -->
         <div class="box-parent col-span-2 h-full">
-            <!-- Hero -->
+            <div class="sticky top-0">
             <div class="flex flex-col w-full p-4 border-b border-[#e0e0e0]">
                 <h1 class="mb-2">Holoffice</h1>
                 <p class="mb-4 body-sm text-black/75">Holoffice was originally designed to recreate the feeling of working together remotely through shared digital spaces. While collaboration inside teams worked well, interaction across teams remained limited.</p>
-                <NuxtLink to="case-study-template" class="link-sm w-fit mb-4">read the full case study →</NuxtLink>
+                <NuxtLink to="case-study-template" class="link-sm w-fit">read the full case study →</NuxtLink>
             </div>
             <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                 <p class="col-span-1 w-fit label-sm text-black/50">Client</p>
@@ -70,6 +70,7 @@ useSeoMeta({
             
             <div class="flex flex-col w-full p-4">
                 <NuxtLink to="/" class="link-sm w-fit mb-4">← back to home</NuxtLink>
+            </div>
             </div>
         </div>
         <!-- Content -->
