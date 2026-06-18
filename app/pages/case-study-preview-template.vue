@@ -23,54 +23,54 @@ useSeoMeta({
         <!-- Info panel -->
         <div class="box-parent col-span-2 h-full">
             <div class="sticky top-0">
-            <div class="flex flex-col w-full p-4 border-b border-[#e0e0e0]">
-                <h1 class="mb-2">Holoffice</h1>
-                <p class="mb-4 body-sm text-black/75">Holoffice was originally designed to recreate the feeling of working together remotely through shared digital spaces. While collaboration inside teams worked well, interaction across teams remained limited.</p>
-                <NuxtLink to="case-study-template" class="link-sm w-fit">read the full case study →</NuxtLink>
-            </div>
-            <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                <p class="col-span-1 w-fit label-sm text-black/50">Client</p>
-                <p class="col-span-3 w-fit body-sm text-black/75">Holoffice</p>
-            </div>
-            <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                <p class="col-span-1 w-fit label-sm text-black/50">Team</p>
-                <p class="col-span-3 w-fit body-sm text-black/75">
-                    1 CEO<br>
-                    3 Engineers<br>
-                    1 Designer (me)
-                </p>
-            </div>
-            <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                <p class="col-span-1 w-fit label-sm text-black/50">Role</p>
-                <p class="col-span-3 w-fit body-sm text-black/75">
-                    Product designer<br>
-                    3D designer<br>
-                    UX/UI designer<br>
-                    Brand designer
-                </p>
-            </div>
-            <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                <p class="col-span-1 w-fit label-sm text-black/50">Scope</p>
-                <p class="col-span-3 w-fit body-sm text-black/75">Holoffice</p>
-            </div>
-            <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                <p class="col-span-1 w-fit label-sm text-black/50">Stack</p>
-                <p class="col-span-3 w-fit body-sm text-black/75">
-                    Holoffice<br>
-                    Figma<br>
-                    Wordpress<br>
-                    After Effect<br>
-                    Blender
-                </p>
-            </div>
-            <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                <p class="col-span-1 w-fit label-sm text-black/50">Year</p>
-                <p class="col-span-3 w-fit body-sm text-black/75">2021–2024</p>
-            </div>
-            
-            <div class="flex flex-col w-full p-4">
-                <NuxtLink to="/" class="link-sm w-fit mb-4">← back to home</NuxtLink>
-            </div>
+                <div class="flex flex-col w-full p-4 border-b border-[#e0e0e0]">
+                    <h1 class="mb-2">Holoffice</h1>
+                    <p class="mb-4 body-sm text-black/75">Holoffice was originally designed to recreate the feeling of working together remotely through shared digital spaces. While collaboration inside teams worked well, interaction across teams remained limited.</p>
+                    <NuxtLink to="case-study-template" class="link-sm w-fit">read the full case study →</NuxtLink>
+                </div>
+                <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                    <p class="col-span-1 w-fit label-sm text-black/50">Client</p>
+                    <p class="col-span-3 w-fit body-sm text-black/75">Holoffice</p>
+                </div>
+                <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                    <p class="col-span-1 w-fit label-sm text-black/50">Team</p>
+                    <p class="col-span-3 w-fit body-sm text-black/75">
+                        1 CEO<br>
+                        3 Engineers<br>
+                        1 Designer (me)
+                    </p>
+                </div>
+                <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                    <p class="col-span-1 w-fit label-sm text-black/50">Role</p>
+                    <p class="col-span-3 w-fit body-sm text-black/75">
+                        Product designer<br>
+                        3D designer<br>
+                        UX/UI designer<br>
+                        Brand designer
+                    </p>
+                </div>
+                <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                    <p class="col-span-1 w-fit label-sm text-black/50">Scope</p>
+                    <p class="col-span-3 w-fit body-sm text-black/75">Holoffice</p>
+                </div>
+                <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                    <p class="col-span-1 w-fit label-sm text-black/50">Stack</p>
+                    <p class="col-span-3 w-fit body-sm text-black/75">
+                        Holoffice<br>
+                        Figma<br>
+                        Wordpress<br>
+                        After Effect<br>
+                        Blender
+                    </p>
+                </div>
+                <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                    <p class="col-span-1 w-fit label-sm text-black/50">Year</p>
+                    <p class="col-span-3 w-fit body-sm text-black/75">2021–2024</p>
+                </div>
+                
+                <div class="flex flex-col w-full p-4">
+                    <NuxtLink to="/" class="link-sm w-fit mb-4">← back to home</NuxtLink>
+                </div>
             </div>
         </div>
         <!-- Content -->

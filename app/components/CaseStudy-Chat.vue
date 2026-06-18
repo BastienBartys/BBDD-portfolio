@@ -30,11 +30,11 @@ const sendMessage = (e?: Event) => {
 
 <template>
   <div class="flex flex-col h-screen sticky top-0 min-h-0 bg-bg">
-    <div class="shrink-0 p-4 border-b border-[#e0e0e0] text-center">
-      <h2>
+    <div class="shrink-0 p-4 py-2 border-b border-[#e0e0e0] text-center">
+      <p class="title-md">
         {{ $t("case_study_chat.title") }}
         <span class="text-primary">*</span>
-      </h2>
+      </p>
     </div>
 
     <div class="flex-1 min-h-0 overflow-y-auto p-4">
