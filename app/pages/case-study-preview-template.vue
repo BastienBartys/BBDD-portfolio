@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import gsap from 'gsap'
 import SectionFooter from '~/components/Section-Footer.vue';
 
 const { tm, rt } = useI18n();
@@ -6,6 +7,23 @@ const holofficeSuggestions = computed(() => {
   const items = tm('case_study_chat.holoffice_suggestions');
   return Array.isArray(items) ? items.map((item) => rt(item)) : [];
 });
+
+const infoPanel = ref<HTMLElement | null>(null)
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const items = infoPanel.value?.querySelectorAll('.info-reveal')
+  if (!items?.length) return
+
+  gsap.to(items, {
+    opacity: 1,
+    y: 0,
+    duration: 0.75,
+    stagger: 0.04,
+    ease: 'power2.out',
+  })
+})
 
 useSeoMeta({
   title: 'Holoffice Case Study · 2022–2025',
@@ -21,18 +39,20 @@ useSeoMeta({
 
     <main class="grid grid-cols-8 w-full">
         <!-- Info panel -->
-        <div class="box-parent col-span-2 h-full">
+        <div ref="infoPanel" class="info-panel box-parent col-span-2 h-full">
             <div class="sticky top-0">
-                <div class="flex flex-col w-full p-4 border-b border-[#e0e0e0]">
-                    <h1 class="mb-2">Holoffice</h1>
-                    <p class="mb-4 body-sm text-black/75">Holoffice was originally designed to recreate the feeling of working together remotely through shared digital spaces. While collaboration inside teams worked well, interaction across teams remained limited.</p>
-                    <NuxtLink to="case-study-template" class="link-sm w-fit">read the full case study →</NuxtLink>
+                <div class="flex flex-col w-full p-4">
+                    <h1 class="info-reveal mb-2">Holoffice</h1>
+                    <p class="info-reveal mb-4 body-sm text-black/75">Holoffice was originally designed to recreate the feeling of working together remotely through shared digital spaces. While collaboration inside teams worked well, interaction across teams remained limited.</p>
+                    <span class="info-reveal block w-fit">
+                      <NuxtLink to="/case-study-template" class="link-sm w-fit">read the full case study →</NuxtLink>
+                    </span>
                 </div>
-                <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-t border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Client</p>
                     <p class="col-span-3 w-fit body-sm text-black/75">Holoffice</p>
                 </div>
-                <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Team</p>
                     <p class="col-span-3 w-fit body-sm text-black/75">
                         1 CEO<br>
@@ -40,7 +60,7 @@ useSeoMeta({
                         1 Designer (me)
                     </p>
                 </div>
-                <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Role</p>
                     <p class="col-span-3 w-fit body-sm text-black/75">
                         Product designer<br>
@@ -49,11 +69,11 @@ useSeoMeta({
                         Brand designer
                     </p>
                 </div>
-                <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Scope</p>
                     <p class="col-span-3 w-fit body-sm text-black/75">Holoffice</p>
                 </div>
-                <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Stack</p>
                     <p class="col-span-3 w-fit body-sm text-black/75">
                         Holoffice<br>
@@ -63,13 +83,15 @@ useSeoMeta({
                         Blender
                     </p>
                 </div>
-                <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
+                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Year</p>
                     <p class="col-span-3 w-fit body-sm text-black/75">2021–2024</p>
                 </div>
-                
+
                 <div class="flex flex-col w-full p-4">
-                    <NuxtLink to="/" class="link-sm w-fit mb-4">← back to home</NuxtLink>
+                    <span class="info-reveal block w-fit mb-4">
+                      <NuxtLink to="/" class="link-sm w-fit">← back to home</NuxtLink>
+                    </span>
                 </div>
             </div>
         </div>
@@ -118,3 +140,17 @@ useSeoMeta({
 
   </div>
 </template>
+
+<style scoped>
+.info-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
