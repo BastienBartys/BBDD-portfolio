@@ -68,11 +68,9 @@ export default defineLazyEventHandler(async () => {
   return defineEventHandler(async (event: any) => {
     const { messages }: { messages: UIMessage[] } = await readBody(event);
 
-    console.log(JSON.stringify(messages));
-
     const result = streamText({
       model: openrouter("google/gemini-2.5-flash"),
-      messages: convertToModelMessages(messages),
+      messages: await convertToModelMessages(messages),
       system: prompt,
     });
 

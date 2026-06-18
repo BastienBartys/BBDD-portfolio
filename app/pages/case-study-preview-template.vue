@@ -43,6 +43,7 @@ useSeoMeta({
             <div class="grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                 <p class="col-span-1 w-fit label-sm text-black/50">Role</p>
                 <p class="col-span-3 w-fit body-sm text-black/75">
+                    Product designer<br>
                     3D designer<br>
                     UX/UI designer<br>
                     Brand designer
