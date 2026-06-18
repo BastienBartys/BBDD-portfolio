@@ -84,7 +84,7 @@ const sendMessage = (e?: Event) => {
         <span>{{ suggestion }}</span>
       </button>
 
-      <form class="flex items-end gap-2 p-4 border-t border-[#e0e0e0]" @submit.prevent="sendMessage">
+      <form class="flex items-end gap-2 p-4 border-t border-[#e0e0e0] bg-[#F5F5F5]" @submit.prevent="sendMessage">
         <textarea
           ref="messageTextarea"
           v-model="messageInput"
