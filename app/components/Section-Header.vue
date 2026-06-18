@@ -20,7 +20,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 </script>
 
 <template>
-    <div class="box-parent flex h-[72px]">
+    <div class="box-parent flex">
         <!-- Logo div -->
         <div class="box-child-md flex w-full justify-start items-center">
           <img src="/icons/logo.svg" class="size-[24px] opacity-75 hover:opacity-100"/>

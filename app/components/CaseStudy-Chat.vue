@@ -67,7 +67,7 @@ const sendMessage = (e?: Event) => {
     </div>
 
     <div class="sticky bottom-0 shrink-0 flex flex-col border-t border-[#e0e0e0]">
-      <div class="p-4 border-b border-[#e0e0e0]">
+      <div class="flex p-4 py-2 border-b border-[#e0e0e0]">
         <h3>{{ $t("case_study_chat.ask_more", { project: props.project }) }}</h3>
       </div>
 
@@ -75,7 +75,7 @@ const sendMessage = (e?: Event) => {
         v-for="(suggestion, index) in suggestionList"
         :key="suggestion"
         type="button"
-        class="flex w-full items-start gap-2 p-4 text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
+        class="flex w-full items-start gap-2 p-4 py-2 text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
         :class="index < suggestionList.length - 1 ? 'border-b border-[#e0e0e0]' : ''"
         :disabled="isBusy"
         @click="sendSuggestion(suggestion)"

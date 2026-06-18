@@ -46,13 +46,13 @@ onUnmounted(() => window.removeEventListener('keydown', handleGlobalSpace))
 </script>
 
 <template>
-    <div class="box-parent grid grid-cols-8 h-auto md:h-[72px]">
+    <div class="box-parent grid grid-cols-8 h-auto">
         <!-- logo div -->
         <div class="box-child-md flex col-span-6 justify-start items-center md:col-span-3">
           <img src="/icons/logo.svg" class="size-[24px] opacity-75 hover:opacity-100"/>
           <p class="text-[18px] leading-[24px] text-black/75">Bastien B.</p>
-          <p class="body-sm select-none text-black/25">|</p>
-          <p class="body-sm text-black/75">Product designer</p>
+          <p class="hidden md:block body-sm select-none text-black/25">|</p>
+          <p class="hidden md:block body-sm text-black/75">Product designer</p>
         </div>
         <!-- to top div -->
         <div class="col-span-2 flex items-center justify-center md:col-span-2">
@@ -63,7 +63,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleGlobalSpace))
               @click="scrollToTop"
             >
                 <p class="label-sm text-black/75">back to top</p>
-                <p class="label-sm text-black/75">␣</p>
+                <p class="hidden md:block label-sm text-black/75">␣</p>
             </button>
         </div>
         <!-- contact div -->
