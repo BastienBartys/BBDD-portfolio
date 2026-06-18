@@ -66,7 +66,7 @@ const sendMessage = (e?: Event) => {
       </div>
     </div>
 
-    <div class="shrink-0 flex flex-col border-t border-[#e0e0e0]">
+    <div class="sticky bottom-0 shrink-0 flex flex-col border-t border-[#e0e0e0]">
       <div class="p-4 border-b border-[#e0e0e0]">
         <h3>{{ $t("case_study_chat.ask_more", { project: props.project }) }}</h3>
       </div>
