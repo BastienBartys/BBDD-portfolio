@@ -7,7 +7,6 @@
 
 /* Variables for quality of life */
 html {
-  scroll-behavior: smooth;
   background: radial-gradient(ellipse 100vw 100vh at 50% 15%, #f5f5f5 0%, #EBEBEB 100%);
 }
 
