@@ -45,7 +45,7 @@ useSeoMeta({
                     <h1 class="info-reveal mb-2">Holoffice</h1>
                     <p class="info-reveal mb-4 body-sm text-black/75">Holoffice was originally designed to recreate the feeling of working together remotely through shared digital spaces. While collaboration inside teams worked well, interaction across teams remained limited.</p>
                     <span class="info-reveal block w-fit">
-                      <NuxtLink to="/case-study-template" class="link-sm w-fit">read the full case study →</NuxtLink>
+                      <NuxtLink to="/case-study-template" class="link-sm w-fit">Read the full case study →</NuxtLink>
                     </span>
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-t border-[#e0e0e0]">
@@ -90,7 +90,7 @@ useSeoMeta({
 
                 <div class="flex flex-col w-full p-4">
                     <span class="info-reveal block w-fit mb-4">
-                      <NuxtLink to="/" class="link-sm w-fit">← back to home</NuxtLink>
+                      <NuxtLink to="/" class="link-sm w-fit">← Back to home</NuxtLink>
                     </span>
                 </div>
             </div>
