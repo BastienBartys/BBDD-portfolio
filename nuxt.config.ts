@@ -23,7 +23,7 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
-      include: ['gsap'],
+      include: ['gsap', 'gsap/ScrollTrigger'],
     },
   },
   runtimeConfig: {

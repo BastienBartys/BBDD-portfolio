@@ -75,7 +75,7 @@ const sendMessage = (e?: Event) => {
         v-for="(suggestion, index) in suggestionList"
         :key="suggestion"
         type="button"
-        class="flex w-full items-start gap-2 p-4 py-2 text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
+        class="suggestion-reveal flex w-full items-start gap-2 p-4 py-2 text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
         :class="index < suggestionList.length - 1 ? 'border-b border-[#e0e0e0]' : ''"
         :disabled="isBusy"
         @click="sendSuggestion(suggestion)"
@@ -109,6 +109,18 @@ const sendMessage = (e?: Event) => {
 </template>
 
 <style scoped>
+.suggestion-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suggestion-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 textarea {
   -ms-overflow-style: none;
   scrollbar-width: none;

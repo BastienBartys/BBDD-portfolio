@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionFooter from '~/components/Section-Footer.vue';
+
+gsap.registerPlugin(ScrollTrigger)
 
 const { tm, rt } = useI18n();
 const holofficeSuggestions = computed(() => {
@@ -9,20 +12,62 @@ const holofficeSuggestions = computed(() => {
 });
 
 const infoPanel = ref<HTMLElement | null>(null)
+const contentSection = ref<HTMLElement | null>(null)
+const chatPanel = ref<HTMLElement | null>(null)
+let ctx: gsap.Context | null = null
 
-onMounted(() => {
+onMounted(async () => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-  const items = infoPanel.value?.querySelectorAll('.info-reveal')
-  if (!items?.length) return
+  await nextTick()
 
-  gsap.to(items, {
-    opacity: 1,
-    y: 0,
-    duration: 0.75,
-    stagger: 0.04,
-    ease: 'power2.out',
+  ctx = gsap.context(() => {
+    const infoItems = infoPanel.value?.querySelectorAll('.info-reveal')
+    if (infoItems?.length) {
+      gsap.to(infoItems, {
+        opacity: 1,
+        y: 0,
+        duration: 0.75,
+        stagger: 0.04,
+        ease: 'power2.out',
+      })
+    }
+
+    if (contentSection.value) {
+      gsap.to(contentSection.value, {
+        opacity: 1,
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: contentSection.value,
+          start: 'top 85%',
+          once: true,
+        },
+      })
+    }
+
+    const suggestions = chatPanel.value?.querySelectorAll('.suggestion-reveal')
+    if (suggestions?.length && chatPanel.value) {
+      gsap.to(suggestions, {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: chatPanel.value,
+          start: 'top 85%',
+          once: true,
+        },
+      })
+    }
   })
+
+  ScrollTrigger.refresh()
+})
+
+onUnmounted(() => {
+  ctx?.revert()
 })
 
 useSeoMeta({
@@ -89,14 +134,14 @@ useSeoMeta({
                 </div>
 
                 <div class="flex flex-col w-full p-4">
-                    <span class="info-reveal block w-fit mb-4">
+                    <span class="info-reveal block w-fit">
                       <NuxtLink to="/" class="link-sm w-fit">← Back to home</NuxtLink>
                     </span>
                 </div>
             </div>
         </div>
         <!-- Content -->
-        <div class="col-span-4 box-parent w-full">
+        <div ref="contentSection" class="content-reveal col-span-4 box-parent w-full">
 
         <div class="box-parent bg-body p-4">  
             <video class="aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
@@ -131,7 +176,7 @@ useSeoMeta({
         </div>
 
         <!-- AI -->
-        <div class="col-span-2 box-parent h-full min-h-0">
+        <div ref="chatPanel" class="col-span-2 box-parent h-full min-h-0">
           <CaseStudyChat project="Holoffice" :suggestions="holofficeSuggestions" />
         </div>
     </main>
@@ -147,8 +192,13 @@ useSeoMeta({
   transform: translateY(20px);
 }
 
+.content-reveal {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .info-reveal {
+  .info-reveal,
+  .content-reveal {
     opacity: 1;
     transform: none;
   }
