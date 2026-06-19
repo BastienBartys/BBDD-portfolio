@@ -230,8 +230,54 @@ h3 {
   z-index: 10;
 }
 
+@keyframes books-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.books-marquee-viewport {
+  overflow: hidden;
+  padding: 0 16px 24px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+.books-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: flex-end;
+  animation: books-marquee 70s linear infinite;
+  will-change: transform;
+}
+
+.books-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  gap: 16px;
+  padding-right: 16px;
+}
 
 /* Variables for scrollbar*/
+
+@media (prefers-reduced-motion: reduce) {
+  .books-marquee-track {
+    animation: none;
+  }
+}
 
 /* Firefox */
 html {
