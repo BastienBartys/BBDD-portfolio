@@ -37,7 +37,7 @@ useSeoMeta({
 
     <SectionHeader/>
 
-    <main class="grid grid-cols-8 w-full">
+    <main class="flex flex-col md:grid md:grid-cols-8 w-full">
         <!-- Info panel -->
         <div ref="infoPanel" class="info-panel box-parent col-span-2 h-full">
             <div class="sticky top-0">
