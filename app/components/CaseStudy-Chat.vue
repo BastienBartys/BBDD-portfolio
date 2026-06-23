@@ -1,11 +1,22 @@
 <script setup lang="ts">
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { getTextFromMessage } from "@nuxt/ui/utils/ai";
 import { useChat } from "~/composables/useChat";
 
-const props = defineProps<{
+gsap.registerPlugin(ScrollTrigger)
+
+const props = withDefaults(defineProps<{
   project: string;
   suggestions: string[];
-}>();
+  entryAnimate?: boolean;
+  entryDelay?: number;
+  scrollTrigger?: boolean;
+}>(), {
+  entryAnimate: false,
+  entryDelay: 0,
+  scrollTrigger: false,
+});
 
 const suggestionList = computed(() =>
   Array.isArray(props.suggestions) ? props.suggestions : [],
@@ -14,6 +25,9 @@ const suggestionList = computed(() =>
 const { chat, messageInput, messageTextarea } = useChat();
 
 const isBusy = computed(() => chat.status === "streaming" || chat.status === "submitted");
+
+const root = ref<HTMLElement | null>(null)
+let ctx: gsap.Context | null = null
 
 const sendSuggestion = (text: string) => {
   if (isBusy.value) return;
@@ -26,11 +40,40 @@ const sendMessage = (e?: Event) => {
   chat.sendMessage({ text: messageInput.value.trim() });
   messageInput.value = "";
 };
+
+onMounted(async () => {
+  if (!props.entryAnimate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  await nextTick()
+
+  const items = root.value?.querySelectorAll('.chat-reveal')
+  if (!items?.length || !root.value) return
+
+  ctx = gsap.context(() => {
+    gsap.to(items, {
+      opacity: 1,
+      x: 0,
+      duration: 0.6,
+      delay: props.entryDelay,
+      stagger: 0.08,
+      ease: 'power2.out',
+      scrollTrigger: props.scrollTrigger ? {
+        trigger: root.value,
+        start: 'top 85%',
+        once: true,
+      } : undefined,
+    })
+  }, root.value)
+})
+
+onUnmounted(() => {
+  ctx?.revert()
+})
 </script>
 
 <template>
-  <div class="flex flex-col h-screen sticky top-0 min-h-0 bg-bg">
-    <div class="shrink-0 p-4 py-2 border-b border-[#e0e0e0] text-center">
+  <div ref="root" :data-entry-animate="entryAnimate || undefined" class="flex flex-col h-screen sticky top-0 min-h-0 bg-bg">
+    <div class="chat-reveal shrink-0 p-4 py-2 border-b border-[#e0e0e0] text-center">
       <p class="title-md">
         {{ $t("case_study_chat.title") }}
         <span class="text-primary">*</span>
@@ -67,7 +110,7 @@ const sendMessage = (e?: Event) => {
     </div>
 
     <div class="sticky bottom-0 shrink-0 flex flex-col border-t border-[#e0e0e0]">
-      <div class="flex p-4 py-2 border-b border-[#e0e0e0]">
+      <div class="chat-reveal flex p-4 py-2 border-b border-[#e0e0e0]">
         <h3>{{ $t("case_study_chat.ask_more", { project: props.project }) }}</h3>
       </div>
 
@@ -75,7 +118,7 @@ const sendMessage = (e?: Event) => {
         v-for="(suggestion, index) in suggestionList"
         :key="suggestion"
         type="button"
-        class="suggestion-reveal flex w-full items-start gap-2 p-4 py-2 text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
+        class="chat-reveal flex w-full items-start gap-2 p-4 py-2 text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
         :class="index < suggestionList.length - 1 ? 'border-b border-[#e0e0e0]' : ''"
         :disabled="isBusy"
         @click="sendSuggestion(suggestion)"
@@ -84,7 +127,7 @@ const sendMessage = (e?: Event) => {
         <span>{{ suggestion }}</span>
       </button>
 
-      <form class="flex items-end gap-2 p-4 border-t border-[#e0e0e0] bg-[#F5F5F5]" @submit.prevent="sendMessage">
+      <form class="chat-reveal flex items-end gap-2 p-4 border-t border-[#e0e0e0] bg-[#F5F5F5]" @submit.prevent="sendMessage">
         <textarea
           ref="messageTextarea"
           v-model="messageInput"
@@ -109,13 +152,13 @@ const sendMessage = (e?: Event) => {
 </template>
 
 <style scoped>
-.suggestion-reveal {
+[data-entry-animate] .chat-reveal {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateX(-20px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .suggestion-reveal {
+  [data-entry-animate] .chat-reveal {
     opacity: 1;
     transform: none;
   }

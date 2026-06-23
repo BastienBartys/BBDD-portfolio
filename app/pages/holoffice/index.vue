@@ -13,7 +13,6 @@ const holofficeSuggestions = computed(() => {
 
 const infoPanel = ref<HTMLElement | null>(null)
 const contentSection = ref<HTMLElement | null>(null)
-const chatPanel = ref<HTMLElement | null>(null)
 let ctx: gsap.Context | null = null
 
 onMounted(async () => {
@@ -33,10 +32,14 @@ onMounted(async () => {
       })
     }
 
-    if (contentSection.value) {
-      gsap.to(contentSection.value, {
+    const contentItems = contentSection.value?.querySelectorAll('.content-reveal')
+    if (contentItems?.length && contentSection.value) {
+      gsap.to(contentItems, {
         opacity: 1,
-        duration: 0.8,
+        y: 0,
+        duration: 0.75,
+        delay: 0.5,
+        stagger: 0.12,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: contentSection.value,
@@ -46,21 +49,6 @@ onMounted(async () => {
       })
     }
 
-    const suggestions = chatPanel.value?.querySelectorAll('.suggestion-reveal')
-    if (suggestions?.length && chatPanel.value) {
-      gsap.to(suggestions, {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: chatPanel.value,
-          start: 'top 85%',
-          once: true,
-        },
-      })
-    }
   })
 
   ScrollTrigger.refresh()
@@ -141,9 +129,9 @@ useSeoMeta({
             </div>
         </div>
         <!-- Content -->
-        <div ref="contentSection" class="content-reveal col-span-4 box-parent w-full">
+        <div ref="contentSection" class="col-span-4 box-parent w-full">
 
-        <div class="box-parent bg-body p-4">  
+        <div class="content-reveal box-parent bg-body p-4">
             <video class="aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
               <source src="/videos/holoffice.mp4" type="video/mp4" />
             </video>
@@ -170,14 +158,20 @@ useSeoMeta({
             </div>
           </div>
 
-          <video class="aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
+          <video class="content-reveal aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
               <source src="/videos/holoffice.mp4" type="video/mp4" />
             </video>
         </div>
 
         <!-- AI -->
-        <div ref="chatPanel" class="col-span-2 box-parent h-full min-h-0">
-          <CaseStudyChat project="Holoffice" :suggestions="holofficeSuggestions" />
+        <div class="col-span-2 box-parent h-full min-h-0">
+          <CaseStudyChat
+            project="Holoffice"
+            :suggestions="holofficeSuggestions"
+            entry-animate
+            :entry-delay="1"
+            scroll-trigger
+          />
         </div>
     </main>
 
@@ -194,6 +188,7 @@ useSeoMeta({
 
 .content-reveal {
   opacity: 0;
+  transform: translateY(20px);
 }
 
 @media (prefers-reduced-motion: reduce) {
