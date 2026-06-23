@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionFooter from '~/components/Section-Footer.vue';
+
+gsap.registerPlugin(ScrollTrigger)
 
 const { tm, rt } = useI18n();
 const holofficeSuggestions = computed(() => {
@@ -9,25 +12,55 @@ const holofficeSuggestions = computed(() => {
 });
 
 const infoPanel = ref<HTMLElement | null>(null)
+const contentSection = ref<HTMLElement | null>(null)
+let ctx: gsap.Context | null = null
 
-onMounted(() => {
+onMounted(async () => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-  const items = infoPanel.value?.querySelectorAll('.info-reveal')
-  if (!items?.length) return
+  await nextTick()
 
-  gsap.to(items, {
-    opacity: 1,
-    y: 0,
-    duration: 0.75,
-    stagger: 0.04,
-    ease: 'power2.out',
+  ctx = gsap.context(() => {
+    const infoItems = infoPanel.value?.querySelectorAll('.info-reveal')
+    if (infoItems?.length) {
+      gsap.to(infoItems, {
+        opacity: 1,
+        y: 0,
+        duration: 0.75,
+        stagger: 0.04,
+        ease: 'power2.out',
+      })
+    }
+
+    const contentItems = contentSection.value?.querySelectorAll('.content-reveal')
+    if (contentItems?.length && contentSection.value) {
+      gsap.to(contentItems, {
+        opacity: 1,
+        y: 0,
+        duration: 0.75,
+        delay: 0.5,
+        stagger: 0.12,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: contentSection.value,
+          start: 'top 85%',
+          once: true,
+        },
+      })
+    }
+
   })
+
+  ScrollTrigger.refresh()
+})
+
+onUnmounted(() => {
+  ctx?.revert()
 })
 
 useSeoMeta({
-  title: 'Holoffice Case Study · 2022–2025',
-  description: 'Redefining the meaning of remote work',
+  title: 'Case Study Preview Template · 2026',
+  description: 'The page that appears after opening a project',
 })
 </script>
 
@@ -37,7 +70,7 @@ useSeoMeta({
 
     <SectionHeader/>
 
-    <main class="grid grid-cols-8 w-full">
+    <main class="flex flex-col md:grid md:grid-cols-8 w-full">
         <!-- Info panel -->
         <div ref="infoPanel" class="info-panel box-parent col-span-2 h-full">
             <div class="sticky top-0">
@@ -45,7 +78,7 @@ useSeoMeta({
                     <h1 class="info-reveal mb-2">Holoffice</h1>
                     <p class="info-reveal mb-4 body-sm text-black/75">Holoffice was originally designed to recreate the feeling of working together remotely through shared digital spaces. While collaboration inside teams worked well, interaction across teams remained limited.</p>
                     <span class="info-reveal block w-fit">
-                      <NuxtLink to="/case-study-template" class="link-sm w-fit">Read the full case study →</NuxtLink>
+                      <NuxtLink to="/holoffice/case-study" class="link-sm w-fit">Read the full case study →</NuxtLink>
                     </span>
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-t border-[#e0e0e0]">
@@ -89,16 +122,16 @@ useSeoMeta({
                 </div>
 
                 <div class="flex flex-col w-full p-4">
-                    <span class="info-reveal block w-fit mb-4">
+                    <span class="info-reveal block w-fit">
                       <NuxtLink to="/" class="link-sm w-fit">← Back to home</NuxtLink>
                     </span>
                 </div>
             </div>
         </div>
         <!-- Content -->
-        <div class="col-span-4 box-parent w-full">
+        <div ref="contentSection" class="col-span-4 box-parent w-full">
 
-        <div class="box-parent bg-body p-4">  
+        <div class="content-reveal box-parent bg-body p-4">
             <video class="aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
               <source src="/videos/holoffice.mp4" type="video/mp4" />
             </video>
@@ -125,14 +158,20 @@ useSeoMeta({
             </div>
           </div>
 
-          <video class="aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
+          <video class="content-reveal aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
               <source src="/videos/holoffice.mp4" type="video/mp4" />
             </video>
         </div>
 
         <!-- AI -->
         <div class="col-span-2 box-parent h-full min-h-0">
-          <CaseStudyChat project="Holoffice" :suggestions="holofficeSuggestions" />
+          <CaseStudyChat
+            project="Holoffice"
+            :suggestions="holofficeSuggestions"
+            entry-animate
+            :entry-delay="1"
+            scroll-trigger
+          />
         </div>
     </main>
 
@@ -147,8 +186,14 @@ useSeoMeta({
   transform: translateY(20px);
 }
 
+.content-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .info-reveal {
+  .info-reveal,
+  .content-reveal {
     opacity: 1;
     transform: none;
   }

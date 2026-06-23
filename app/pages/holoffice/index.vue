@@ -164,7 +164,7 @@ useSeoMeta({
         </div>
 
         <!-- AI -->
-        <div class="col-span-2 box-parent h-full min-h-0">
+        <div class="hidden col-span-2 md:box-parent h-full min-h-0">
           <CaseStudyChat
             project="Holoffice"
             :suggestions="holofficeSuggestions"
