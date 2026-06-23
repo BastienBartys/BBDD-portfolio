@@ -36,8 +36,10 @@ useSeoMeta({
 </script>
 
 <template>
-  <UApp>
+  <ClientOnly>
     <CustomCursor />
+  </ClientOnly>
+  <UApp>
     <NuxtPage />
   </UApp>
 </template>

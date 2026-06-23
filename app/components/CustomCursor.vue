@@ -6,7 +6,6 @@ const LINK_SELECTOR = 'a, .link-sm'
 const cursor = ref<HTMLElement | null>(null)
 const isHovering = ref(false)
 const isVisible = ref(false)
-const isEnabled = ref(false)
 
 let xTo: gsap.QuickToFunc | null = null
 let yTo: gsap.QuickToFunc | null = null
@@ -18,15 +17,12 @@ function isOverLink(x: number, y: number) {
   return !!el?.closest(LINK_SELECTOR)
 }
 
-onMounted(async () => {
+async function initCursor() {
   const canUseCustomCursor =
     window.matchMedia('(hover: hover) and (pointer: fine)').matches
     && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   if (!canUseCustomCursor) return
-
-  isEnabled.value = true
-  document.documentElement.classList.add('custom-cursor-active')
 
   await nextTick()
   if (!cursor.value) return
@@ -46,12 +42,17 @@ onMounted(async () => {
     isVisible.value = false
   }
 
-  window.addEventListener('mousemove', onMove)
+  document.addEventListener('mousemove', onMove, { passive: true })
   document.documentElement.addEventListener('mouseleave', onLeave)
+  document.documentElement.classList.add('custom-cursor-active')
+}
+
+onMounted(() => {
+  initCursor()
 })
 
 onUnmounted(() => {
-  if (onMove) window.removeEventListener('mousemove', onMove)
+  if (onMove) document.removeEventListener('mousemove', onMove)
   if (onLeave) document.documentElement.removeEventListener('mouseleave', onLeave)
   document.documentElement.classList.remove('custom-cursor-active')
   xTo = null
@@ -60,13 +61,14 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div
-    v-if="isEnabled"
-    ref="cursor"
-    class="custom-cursor"
-    :class="{ 'custom-cursor--hover': isHovering, 'custom-cursor--hidden': !isVisible }"
-    aria-hidden="true"
-  />
+  <Teleport to="body">
+    <div
+      ref="cursor"
+      class="custom-cursor"
+      :class="{ 'custom-cursor--hover': isHovering, 'custom-cursor--hidden': !isVisible }"
+      aria-hidden="true"
+    />
+  </Teleport>
 </template>
 
 <style scoped>
@@ -74,7 +76,7 @@ onUnmounted(() => {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 99999;
+  z-index: 2147483647;
   width: 10px;
   height: 10px;
   border-radius: 50%;
