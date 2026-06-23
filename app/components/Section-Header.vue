@@ -37,7 +37,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
           <p class="body-sm text-black/75">Product designer</p>
         </div>
         <!-- Contact div -->
-        <div class="flex flex-none items-center align-end justify-end p-4 gap-2">
+        <div class="flex flex-none items-center align-end justify-end px-3 gap-2">
           <a href="https://linkedin.com/in/bb-dd" target="_blank" rel="noopener noreferrer" class="flex p-2 aspect-square resize-none opacity-75 hover:opacity-100">
             <img src="/icons/linkedin.svg" class="size-[20px] resize-none"/>
           </a>
