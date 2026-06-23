@@ -36,7 +36,7 @@ export const projects: EntryProject[] = [
     originAndDate: "Sève — 2022",
     description: "Collaborated with an innovative platform to support stylists and PR teams. I designed features to streamline collaboration, information access, and runway organisation.",
     ctaLabel: "Read case study →",
-    ctaLink: "/seve",
+    ctaLink: "/seves",
     imageSrc: "/images/projects/seve/seve-thumbnail.png",
     imageAlt: "Project thumbnail",
   },
