@@ -1,0 +1,100 @@
+<script setup lang="ts">
+import gsap from 'gsap'
+
+const LINK_SELECTOR = 'a, .link-sm'
+
+const cursor = ref<HTMLElement | null>(null)
+const isHovering = ref(false)
+const isVisible = ref(false)
+const isEnabled = ref(false)
+
+let xTo: gsap.QuickToFunc | null = null
+let yTo: gsap.QuickToFunc | null = null
+let onMove: ((e: MouseEvent) => void) | null = null
+let onLeave: (() => void) | null = null
+
+function isOverLink(x: number, y: number) {
+  const el = document.elementFromPoint(x, y)
+  return !!el?.closest(LINK_SELECTOR)
+}
+
+onMounted(async () => {
+  const canUseCustomCursor =
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (!canUseCustomCursor) return
+
+  isEnabled.value = true
+  document.documentElement.classList.add('custom-cursor-active')
+
+  await nextTick()
+  if (!cursor.value) return
+
+  gsap.set(cursor.value, { xPercent: -50, yPercent: -50 })
+  xTo = gsap.quickTo(cursor.value, 'x', { duration: 0.18, ease: 'power3.out' })
+  yTo = gsap.quickTo(cursor.value, 'y', { duration: 0.18, ease: 'power3.out' })
+
+  onMove = (e: MouseEvent) => {
+    isVisible.value = true
+    xTo?.(e.clientX)
+    yTo?.(e.clientY)
+    isHovering.value = isOverLink(e.clientX, e.clientY)
+  }
+
+  onLeave = () => {
+    isVisible.value = false
+  }
+
+  window.addEventListener('mousemove', onMove)
+  document.documentElement.addEventListener('mouseleave', onLeave)
+})
+
+onUnmounted(() => {
+  if (onMove) window.removeEventListener('mousemove', onMove)
+  if (onLeave) document.documentElement.removeEventListener('mouseleave', onLeave)
+  document.documentElement.classList.remove('custom-cursor-active')
+  xTo = null
+  yTo = null
+})
+</script>
+
+<template>
+  <div
+    v-if="isEnabled"
+    ref="cursor"
+    class="custom-cursor"
+    :class="{ 'custom-cursor--hover': isHovering, 'custom-cursor--hidden': !isVisible }"
+    aria-hidden="true"
+  />
+</template>
+
+<style scoped>
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #378137;
+  pointer-events: none;
+  opacity: 1;
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    opacity 0.25s ease;
+  will-change: transform, width, height, opacity;
+}
+
+.custom-cursor--hover {
+  width: 36px;
+  height: 36px;
+  opacity: 0.3;
+}
+
+.custom-cursor--hidden {
+  opacity: 0;
+}
+</style>
