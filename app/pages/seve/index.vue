@@ -59,7 +59,7 @@ onUnmounted(() => {
 })
 
 useSeoMeta({
-  title: 'Project Name · Case Study Preview',
+  title: 'Sève Case Study · 2022–2023',
   description: 'Short project tagline or one-line summary goes here.',
 })
 </script>
@@ -75,46 +75,49 @@ useSeoMeta({
         <div ref="infoPanel" class="info-panel box-parent col-span-2 h-full">
             <div class="sticky top-0">
                 <div class="flex flex-col w-full p-4">
-                    <h1 class="info-reveal mb-2">Project name</h1>
-                    <p class="info-reveal mb-4 body-sm text-black/75">Short project summary. Describe the context, the challenge, and the outcome in two or three sentences.</p>
+                    <h1 class="info-reveal mb-2">Sève</h1>
+                    <p class="info-reveal mb-4 body-sm text-black/75">
+                      Sève is a SaaS platform that helps fashion stylists manage the logistical complexity of their projects, from garment loans to brand contacts and returns.
+                    </p>
+                    <p class="info-reveal mb-4 body-sm text-black/75">
+                      Working alongside the founders, I translated user research into product features, designing user journeys, wireframes, and interactive prototypes to support this early startup's development.
+                    </p>
                     <span class="info-reveal block w-fit">
                       <NuxtLink to="seve/case-study" class="link-sm w-fit">Read the full case study →</NuxtLink>
                     </span>
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-t border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Client</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">Client name</p>
+                    <p class="col-span-3 w-fit body-sm text-black/75">Sève</p>
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Team</p>
                     <p class="col-span-3 w-fit body-sm text-black/75">
-                        1 Product manager<br>
-                        2 Engineers<br>
+                        2 Co-Founders<br>
                         1 Designer (me)
                     </p>
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Role</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">
-                        Product designer<br>
-                        UX/UI designer
-                    </p>
+                    <p class="col-span-3 w-fit body-sm text-black/75">Product design consultant</p>
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Scope</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">End-to-end product design</p>
+                    <p class="col-span-3 w-fit body-sm text-black/75">
+                      Review user flows<br>
+                      and build new UX paths.
+                    </p>
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Stack</p>
                     <p class="col-span-3 w-fit body-sm text-black/75">
                         Figma<br>
-                        Tool name<br>
-                        Tool name
+                        Bubble.io
                     </p>
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Year</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">20XX–20XX</p>
+                    <p class="col-span-3 w-fit body-sm text-black/75">2022–2023</p>
                 </div>
 
                 <div class="flex flex-col w-full p-4">
@@ -164,7 +167,7 @@ useSeoMeta({
         <!-- AI -->
         <div class="hidden md:block col-span-2 box-parent h-full min-h-0">
           <CaseStudyChat
-            project="Project name"
+            project="Sève"
             :suggestions="chatSuggestions"
             entry-animate
             :entry-delay="1"

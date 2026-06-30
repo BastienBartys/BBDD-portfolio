@@ -76,7 +76,12 @@ useSeoMeta({
             <div class="sticky top-0">
                 <div class="flex flex-col w-full p-4">
                     <h1 class="info-reveal mb-2">Holoffice</h1>
-                    <p class="info-reveal mb-4 body-sm text-black/75">Holoffice was originally designed to recreate the feeling of working together remotely through shared digital spaces. While collaboration inside teams worked well, interaction across teams remained limited.</p>
+                    <p class="info-reveal mb-4 body-sm text-black/75">
+                      Holoffice is a virtual workspace designed to recreate the social dynamics of a physical office for remote teams through shared digital spaces.
+                    </p>
+                    <p class="info-reveal mb-4 body-sm text-black/75">
+                      Working directly with the CEO and engineers, I translated user research into product features, user journeys, and prototypes that emphasized collective awareness and cross-team collaboration.
+                    </p>
                     <span class="info-reveal block w-fit">
                       <NuxtLink to="/holoffice/case-study" class="link-sm w-fit">Read the full case study →</NuxtLink>
                     </span>
@@ -104,7 +109,9 @@ useSeoMeta({
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Scope</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">Holoffice</p>
+                    <p class="col-span-3 w-fit body-sm text-black/75">
+                      Owned product discovery<br>
+                      and UX design for Holoffice</p>
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Stack</p>
