@@ -55,3 +55,10 @@ holoffice:
   error: "Incorrect password. Please try again."
   submit: "Enter"
   placeholder_content: "This page is under construction."
+  
+seve:
+  modal_title: "Access Sève"
+  placeholder: "Enter password"
+  error: "Incorrect password. Please try again."
+  submit: "Enter"
+  placeholder_content: "This page is under construction."

@@ -78,7 +78,7 @@ useSeoMeta({
                     <h1 class="info-reveal mb-2">Project name</h1>
                     <p class="info-reveal mb-4 body-sm text-black/75">Short project summary. Describe the context, the challenge, and the outcome in two or three sentences.</p>
                     <span class="info-reveal block w-fit">
-                      <NuxtLink to="/case-study-template" class="link-sm w-fit">Read the full case study →</NuxtLink>
+                      <NuxtLink to="seve/case-study" class="link-sm w-fit">Read the full case study →</NuxtLink>
                     </span>
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-t border-[#e0e0e0]">
@@ -119,7 +119,7 @@ useSeoMeta({
 
                 <div class="flex flex-col w-full p-4">
                     <span class="info-reveal block w-fit">
-                      <NuxtLink to="/" class="link-sm w-fit">← Back to home</NuxtLink>
+                      <NuxtLink to="/#projects" class="link-sm w-fit">← Back to home</NuxtLink>
                     </span>
                 </div>
             </div>

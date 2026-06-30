@@ -112,7 +112,7 @@ useSeoMeta({
         <aside class="hidden col-span-1 box-parent lg:flex w-full h-auto">
           <nav class="sticky top-4 flex flex-col w-full h-fit gap-1 p-4">
             <!-- Go back link -->
-            <NuxtLink to="/" class="link-sm w-fit">← Back to home</NuxtLink>
+            <NuxtLink to="/#projects" class="link-sm w-fit">← Back to home</NuxtLink>
             <!-- Anchor links -->
             <a
               v-for="item in toc"

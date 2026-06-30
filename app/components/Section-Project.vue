@@ -5,7 +5,7 @@ const featuredProjects = projects.slice(0, 3);
 </script>
 
 <template>
-    <div class="box-parent grid grid-cols-8 md:fit grid-rows-[32px_auto_repeat(6,minmax(0,auto))_32px] md:grid-rows-[32px_auto_repeat(6,minmax(0,1fr))_32px] md:h-[920px]">
+    <div id="projects" class="box-parent grid grid-cols-8 md:fit grid-rows-[32px_auto_repeat(6,minmax(0,auto))_32px] md:grid-rows-[32px_auto_repeat(6,minmax(0,1fr))_32px] md:h-[920px]">
         <ItemGrid />
         <ItemGrid />
         <ItemGrid />
