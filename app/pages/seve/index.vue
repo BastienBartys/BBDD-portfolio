@@ -165,7 +165,7 @@ useSeoMeta({
 
 
         <!-- AI -->
-        <div class="hidden md:block col-span-2 box-parent h-full min-h-0">
+        <div class="overflow-hidden hidden md:block col-span-2 box-parent h-full min-h-0">
           <CaseStudyChat
             project="Sève"
             project-slug="seve"
