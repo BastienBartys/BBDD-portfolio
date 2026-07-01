@@ -7,7 +7,11 @@ defineProps<{
 </script>
 
 <template>
-    <div class="group col-span-8 md:col-span-6 xl:col-span-4 row-span-2 grid grid-cols-8 grid-rows-[auto_auto] md:grid-rows-1 md:grid-cols-6 shadow-child">
+    <NuxtLink
+        v-if="project.ctaLink"
+        :to="project.ctaLink"
+        class="group relative col-span-8 md:col-span-6 xl:col-span-4 row-span-2 grid grid-cols-8 grid-rows-[auto_auto] md:grid-rows-1 md:grid-cols-6 shadow-child text-inherit no-underline"
+    >
         <img
             :src="project.imageSrc"
             :alt="project.imageAlt"
@@ -28,9 +32,8 @@ defineProps<{
             <!-- text wrapper -->
             <div class="flex flex-col gap-2 pt-4 mt-auto">
                 <p class="body-sm text-black/75">{{ project.description }}</p>
-                <NuxtLink v-if="project.ctaLink" :to="project.ctaLink" class="link-sm w-fit">{{ project.ctaLabel }}</NuxtLink>
-                <p v-else class="link-sm cursor-pointer w-fit">{{ project.ctaLabel }}</p>
+                <span class="link-sm w-fit">{{ project.ctaLabel }}</span>
             </div>
         </div>
-    </div>
+    </NuxtLink>
 </template>
