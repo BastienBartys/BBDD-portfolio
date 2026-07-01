@@ -7,7 +7,7 @@ const PROJECT_SUMMARIES: Record<ProjectSlug, string> = {
   seve:
     "Sève — Digital workspace for fashion stylists and editors (2022–23). Iterative Figma prototyping to reduce admin overhead.",
   "debby-drago":
-    "Debby Drago — Personal project (2025–26). Online shop built from scratch: branding, product listings, order management.",
+    "Debby Drago — Personal project (2025–now). Online shop built from scratch: branding, product listings, order management.",
 };
 
 const storage = useStorage("assets:server");
