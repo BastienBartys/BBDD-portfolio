@@ -1,15 +1,15 @@
 ## Q: Why did you choose design as a career?
 
 > At first, I actually wanted to be a game designer. But along the way, I realized what really excites me is solving
-> meaningful problems, not just entertaining ones. Design lets me do that. Whether it’s through UX, strategy, or product
-> building. It’s about helping people, and that’s where I feel most useful.
+> meaningful problems, not just entertaining ones. Design lets me do that. Whether it's through UX, strategy, or product
+> building. It's about helping people, and that's where I feel most useful.
 
 ---
 
-## Q: What do you mean by being a “360° designer”?
+## Q: What do you mean by being a "360° designer"?
 
 > It means I touch a bit of everything from UX and UI to branding, product strategy, and even code. I like to understand
-> the full picture of a project and step in where needed, whether that’s shaping the big idea or polishing the last
+> the full picture of a project and step in where needed, whether that's shaping the big idea or polishing the last
 > pixel.
 
 ---
@@ -25,7 +25,7 @@
 ## Q: What do you enjoy the most in design: strategy, UX, or visuals?
 
 > Strategy first, because it sets the direction. UX second, because it shapes how people actually experience something.
-> And visuals last, but they’re still essential, they make everything stick. My favourite part is seeing everything come
+> And visuals last, but they're still essential, they make everything stick. My favourite part is seeing everything come
 > together in a coherent manner.
 
 ---
@@ -40,7 +40,7 @@
 
 ## Q: How do you balance personal projects with professional ones?
 
-> With difficulty! For personal projects like Debby Drago, I usually work evenings and weekends. It’s not perfect, but
+> With difficulty! For personal projects like Debby Drago, I usually work evenings and weekends. It's not perfect, but
 > the passion makes it sustainable. Professionally, I rely on structure: backlog and tickets.
 
 ---
@@ -55,13 +55,13 @@
 ## Q: What kind of opportunities are you currently looking for?
 
 > Anything that lets me combine design and strategy to build products with impact. Startups, agencies, collaborations.
-> I’m open, as long as the project is meaningful.
+> I'm open, as long as the project is meaningful.
 
 ---
 
 ## Q: What book influenced your design thinking the most?
 
-> _Zero to One_ by Peter Thiel. It’s about designing good businesses, which I think is the first step to designing a
+> _Zero to One_ by Peter Thiel. It's about designing good businesses, which I think is the first step to designing a
 > good product. It teaches sobriety and honesty in a sector where it is easy to go overkill and kill your product. A
 > close second is _Feng Shui Modern_, which might seem out of place, but I found that Feng Shui is a fascinating way of
 > storytelling user experience concepts and mixing science and feelings into a unique design method.

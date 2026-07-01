@@ -174,6 +174,7 @@ useSeoMeta({
         <div class="hidden md:block col-span-2 box-parent h-full min-h-0">
           <CaseStudyChat
             project="Holoffice"
+            project-slug="holoffice"
             :suggestions="holofficeSuggestions"
             entry-animate
             :entry-delay="1"

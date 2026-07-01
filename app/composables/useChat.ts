@@ -2,19 +2,17 @@ import { nextTick, onMounted } from "vue";
 import { Chat } from "@ai-sdk/vue";
 import { DefaultChatTransport } from "ai";
 
-// Composable for chat functionality
-export const useChat = () => {
+export const useChat = (projectSlug?: string) => {
   const chat = new Chat({
     transport: new DefaultChatTransport({
-      api: "/api/v1/chat",
+      api: "/api/chat",
+      body: projectSlug ? { projectSlug } : {},
     }),
   });
 
-  // Refs
   const messageInput = ref("");
   const messageTextarea = ref();
 
-  // Event Handlers
   const submitMessage = (e: Event) => {
     e.preventDefault();
     if (messageInput.value.trim()) {
@@ -23,7 +21,6 @@ export const useChat = () => {
     }
   };
 
-  // Auto-resize textarea
   const adjustTextareaHeight = () => {
     nextTick(() => {
       if (messageTextarea.value) {

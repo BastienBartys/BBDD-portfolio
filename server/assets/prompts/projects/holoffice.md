@@ -1,6 +1,6 @@
 ## Q: What is Holoffice?
 
-Holoffice was a desktop platform that recreated the feeling of a real office for remote teams. The goal was to bring immersion, dialogue, and sharing into online workspaces, so you feel like you’re together, even from home. Holoffice didn’t fail because of lack of effort or innovation; it was ultimately an investor’s influence that pulled the company off-track. While that was difficult, it showed me how essential it is to protect the product vision and to make sure everyone involved shares the same long-term goals.
+Holoffice was a desktop platform that recreated the feeling of a real office for remote teams. The goal was to bring immersion, dialogue, and sharing into online workspaces, so you feel like you're together, even from home. Holoffice didn't fail because of lack of effort or innovation; it was ultimately an investor's influence that pulled the company off-track. While that was difficult, it showed me how essential it is to protect the product vision and to make sure everyone involved shares the same long-term goals.
 
 ---
 
@@ -18,7 +18,7 @@ The original idea was a VR coworking space, but VR had too many drawbacks for ou
 
 ## Q: How did you organize your workflow without video calls?
 
-We didn’t need video calls, we used Holoffice itself. Tasks went through a ticket system with a backlog and weekly sprints. It felt like working side by side, but virtually.
+We didn't need video calls, we used Holoffice itself. Tasks went through a ticket system with a backlog and weekly sprints. It felt like working side by side, but virtually.
 
 ---
 
@@ -30,4 +30,4 @@ Helping shape the product vision after the pivot. We turned an ambitious but imp
 
 ## Q: What would you improve in Holoffice if you had unlimited time and resources?
 
-I’d focus on making the interactions even more natural, body language cues, subtle presence indicators, the little details that make people feel truly “there.” Truth is, adding more features would probably not improve the product, as it is already innovative. The biggest mistake we made was having an underdevelopped sales channel and going only for b2b.
+I'd focus on making the interactions even more natural, body language cues, subtle presence indicators, the little details that make people feel truly "there." Truth is, adding more features would probably not improve the product, as it is already innovative. The biggest mistake we made was having an underdevelopped sales channel and going only for b2b.

@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const props = withDefaults(defineProps<{
   project: string;
+  projectSlug?: string;
   suggestions: string[];
   entryAnimate?: boolean;
   entryDelay?: number;
@@ -22,7 +23,7 @@ const suggestionList = computed(() =>
   Array.isArray(props.suggestions) ? props.suggestions : [],
 );
 
-const { chat, messageInput, messageTextarea } = useChat();
+const { chat, messageInput, messageTextarea } = useChat(props.projectSlug);
 
 const isBusy = computed(() => chat.status === "streaming" || chat.status === "submitted");
 

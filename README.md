@@ -32,9 +32,9 @@ Server-side config expects `NUXT_OPENROUTER_API_KEY` (see `.env.example`).
 
 ### Backend (`server/`)
 
-- **`api/v1/chat/`** — Streaming chat endpoint for the portfolio assistant.
+- **`api/chat/`** — Streaming chat endpoint for the portfolio assistant.
 - **`api/holoffice/`** — Auth and session checks for the Holoffice demo flow.
-- **`documents/`** — Markdown sources used by the app where applicable.
+- **`assets/prompts/`** — Markdown context for the AI assistant (`system.md`, `personal.md`, `general.md`, `projects/*.md`). Bundled as Nitro server assets; assembled by `utils/buildSystemPrompt.ts`. Case study pages pass a `projectSlug` for scoped context.
 
 `runtimeConfig` in `nuxt.config.ts` keeps secrets on the server (OpenRouter key).
 
@@ -104,7 +104,8 @@ BBDD-portfolio/
 │   └── locales/         # en.yml, fr.yml
 ├── server/
 │   ├── api/             # chat, holoffice
-│   └── documents/       # markdown content
+│   ├── assets/prompts/  # AI assistant context (system + per-project markdown)
+│   └── utils/           # buildSystemPrompt
 ├── public/
 ├── nuxt.config.ts
 └── package.json

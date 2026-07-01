@@ -14,7 +14,7 @@
 
 **Q: What was your design process for prototyping Sève?**
 
-> It always started with user feedback. We’d define pain points, wireframe solutions, prototype in Figma, review
+> It always started with user feedback. We'd define pain points, wireframe solutions, prototype in Figma, review
 > together, then Josh would implement in no-code. Iteration was key.
 
 ---
@@ -28,4 +28,4 @@
 
 **Q: What have you learned from working with entrepreneurs at Station F and HEC?**
 
-> That great founders don’t just chase ideas, they chase real problems.
+> That great founders don't just chase ideas, they chase real problems.
