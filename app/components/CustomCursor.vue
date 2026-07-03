@@ -28,8 +28,8 @@ async function initCursor() {
   if (!cursor.value) return
 
   gsap.set(cursor.value, { xPercent: -50, yPercent: -50 })
-  xTo = gsap.quickTo(cursor.value, 'x', { duration: 0.18, ease: 'power3.out' })
-  yTo = gsap.quickTo(cursor.value, 'y', { duration: 0.18, ease: 'power3.out' })
+  xTo = gsap.quickTo(cursor.value, 'x', { duration: 0.1, ease: 'power3.out' })
+  yTo = gsap.quickTo(cursor.value, 'y', { duration: 0.1, ease: 'power3.out' })
 
   onMove = (e: MouseEvent) => {
     isVisible.value = true
@@ -77,8 +77,8 @@ onUnmounted(() => {
   top: 0;
   left: 0;
   z-index: 2147483647;
-  width: 10px;
-  height: 10px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: #378137;
   pointer-events: none;
@@ -91,9 +91,9 @@ onUnmounted(() => {
 }
 
 .custom-cursor--hover {
-  width: 36px;
-  height: 36px;
-  opacity: 0.3;
+  width: 40px;
+  height: 40px;
+  opacity: 0.25;
 }
 
 .custom-cursor--hidden {
