@@ -60,7 +60,7 @@ onUnmounted(() => {
 
 useSeoMeta({
   title: 'Holoffice Case Study · 2022–2025',
-  description: 'Redefining the meaning of remote work',
+  description: 'Designing Human Remote Collaboration',
 })
 </script>
 
@@ -110,7 +110,7 @@ useSeoMeta({
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Scope</p>
                     <p class="col-span-3 w-fit body-sm text-black/75">
-                      Owned product discovery<br>
+                      Owned branding<br>
                       and UX design for Holoffice</p>
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">

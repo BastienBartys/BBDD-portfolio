@@ -12,9 +12,9 @@ export interface EntryProject {
 export const projects: EntryProject[] = [
   {
     slug: "holoffice",
-    title: "Redefining the Meaning of Remote Work",
+    title: "Designing Human Remote Collaboration",
     originAndDate: "Holoffice — 2021/24",
-    description: "Growing adoption of remote work increased burnouts. I designed features to increase natural interactions between colleagues.",
+    description: "Holoffice is a virtual workspace designed to recreate the social dynamics of a physical office for remote teams through shared digital spaces.",
     ctaLabel: "Read case study →",
     ctaLink: "/holoffice",
     imageSrc: "/images/projects/holoffice/holoffice-thumbnail.png",
