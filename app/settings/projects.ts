@@ -22,7 +22,7 @@ export const projects: EntryProject[] = [
   },
   {
     slug: "debby-drago",
-    title: "Launching an Online Shop from Scratch",
+    title: "Crafting an Artist’s E-Commerce",
     originAndDate: "Debby Drago — 2025/26",
     description: "Transforming an artist’s activity into a structured online business. I defined the branding, create product listings and manage customers’ orders.",
     ctaLabel: "Read case study →",
@@ -32,7 +32,7 @@ export const projects: EntryProject[] = [
   },
   {
     slug: "seve",
-    title: "Spearheading Runways’ Digital Era",
+    title: "Simplifying Fashion Project Management",
     originAndDate: "Sève — 2022/23",
     description: "Collaborated with an innovative platform to support stylists and PR teams. I designed features to streamline collaboration, information access, and runway organisation.",
     ctaLabel: "Read case study →",
