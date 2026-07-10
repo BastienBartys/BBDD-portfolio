@@ -10,30 +10,34 @@ defineProps<{
     <NuxtLink
         v-if="project.ctaLink"
         :to="project.ctaLink"
-        class="group relative col-span-8 md:col-span-6 xl:col-span-4 row-span-2 grid grid-cols-8 grid-rows-[auto_auto] md:grid-rows-1 md:grid-cols-6 shadow-child text-inherit no-underline"
+        class="group relative col-span-8 flex flex-col gap-4 p-8 shadow-child"
     >
+        
+        <!-- Corner hover elements -->
+        <img src="/corner_tr.svg" alt="" class="pointer-events-none absolute top-0 right-0 opacity-0 transition-opacity duration-500 ease group-hover:opacity-100" aria-hidden="true" />
+        <img src="/corner_bl.svg" alt="" class="pointer-events-none absolute bottom-0 left-0 opacity-0 transition-opacity duration-500 ease group-hover:opacity-100" aria-hidden="true" />
+
+        <!-- Head -->
+        <div class="flex flex-col gap-[2px]">
+            <div class="flex">
+                <p class="body-sm text-black/75">{{project.company}}</p>
+                <p class="label-sm ml-auto text-black/75">{{project.date}}</p>
+            </div>
+            <p class="label-sm text-black/25">{{project.scopes}}</p>
+        </div>
+
+        <!-- Thumbnail -->
         <img
             :src="project.imageSrc"
             :alt="project.imageAlt"
-            class="col-start-2 col-span-6 aspect-video w-full object-cover shadow-child md:col-start-1 md:col-span-2 md:aspect-auto md:h-full"
+            class="aspect-video w-full object-cover shadow-child"
         />
-        <!-- content wrapper -->
-        <div class="relative col-span-8 md:col-span-4 box-child-lg flex flex-col shadow-child">
-            <img src="/corner_tr.svg" alt="" class="pointer-events-none absolute top-0 right-0 opacity-0 transition-opacity duration-500 ease group-hover:opacity-100" aria-hidden="true" />
-            <img src="/corner_bl.svg" alt="" class="pointer-events-none absolute bottom-0 left-0 opacity-0 transition-opacity duration-500 ease group-hover:opacity-100" aria-hidden="true" />
 
-            <!-- head wrapper -->
-            <div class="flex flex-col gap-2">
-                <h3>{{ project.title }}</h3>
-                <div class="flex w-fit px-4 py-2 rounded-full bg-pill">
-                    <p class="label-sm text-white/75">{{ project.originAndDate }}</p>
-                </div>
-            </div>
-            <!-- text wrapper -->
-            <div class="flex flex-col gap-2 pt-4 mt-auto">
-                <p class="body-sm text-black/75">{{ project.description }}</p>
-                <span class="link-sm w-fit">{{ project.ctaLabel }}</span>
-            </div>
+        <!-- Content -->
+        <div class="flex flex-col gap-2">
+            <h3>{{ project.title }}</h3>
+            <p class="body-sm text-black/75">{{ project.description }}</p>
+            <span class="link-sm w-fit">{{ project.ctaLabel }}</span>
         </div>
     </NuxtLink>
 </template>

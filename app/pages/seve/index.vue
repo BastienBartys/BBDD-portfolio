@@ -5,6 +5,8 @@ import SectionFooter from '~/components/Section-Footer.vue';
 
 gsap.registerPlugin(ScrollTrigger)
 
+const project = useProject('seve');
+
 const chatSuggestions = [
   'What does this project do?',
   'What problem did you solve?',
@@ -117,7 +119,7 @@ useSeoMeta({
                 </div>
                 <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
                     <p class="col-span-1 w-fit label-sm text-black/50">Year</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">2022–2023</p>
+                    <p class="col-span-3 w-fit body-sm text-black/75">{{ project?.date }}</p>
                 </div>
 
                 <div class="flex flex-col w-full p-4">
