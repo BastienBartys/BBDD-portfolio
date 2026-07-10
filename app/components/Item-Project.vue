@@ -10,7 +10,7 @@ defineProps<{
     <NuxtLink
         v-if="project.ctaLink"
         :to="project.ctaLink"
-        class="group relative col-span-8 flex flex-col gap-4 p-8 shadow-child"
+        class="group relative col-span-8 flex flex-col gap-4 p-8 shadow-child md:col-span-3"
     >
         
         <!-- Corner hover elements -->

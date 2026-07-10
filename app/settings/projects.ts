@@ -48,4 +48,16 @@ export const projects: EntryProject[] = [
     imageSrc: "/images/projects/seve/seve-thumbnail.png",
     imageAlt: "Project thumbnail",
   },
+  {
+    slug: "armoni",
+    title: "Simplifying Fashion Project Management",
+    company: "ARMoni",
+    date:"2024–2025",
+    scopes:"Product Design · Business Management",
+    description: "Collaborated with an innovative platform to support stylists and PR teams. I designed features to streamline collaboration, information access, and runway organisation.",
+    ctaLabel: "Read case study →",
+    ctaLink: "/armoni",
+    imageSrc: "/images/projects/armoni/armoni-thumbnail.png",
+    imageAlt: "Project thumbnail",
+  },
 ];
