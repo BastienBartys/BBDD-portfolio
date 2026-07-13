@@ -5,15 +5,12 @@ import SectionFooter from '~/components/Section-Footer.vue';
 
 gsap.registerPlugin(ScrollTrigger)
 
-const project = useProject('seve');
-
 const chatSuggestions = [
   'What does this project do?',
   'What problem did you solve?',
   'What was your role?',
 ]
 
-const infoPanel = ref<HTMLElement | null>(null)
 const contentSection = ref<HTMLElement | null>(null)
 let ctx: gsap.Context | null = null
 
@@ -23,17 +20,6 @@ onMounted(async () => {
   await nextTick()
 
   ctx = gsap.context(() => {
-    const infoItems = infoPanel.value?.querySelectorAll('.info-reveal')
-    if (infoItems?.length) {
-      gsap.to(infoItems, {
-        opacity: 1,
-        y: 0,
-        duration: 0.75,
-        stagger: 0.04,
-        ease: 'power2.out',
-      })
-    }
-
     const contentItems = contentSection.value?.querySelectorAll('.content-reveal')
     if (contentItems?.length && contentSection.value) {
       gsap.to(contentItems, {
@@ -73,62 +59,7 @@ useSeoMeta({
     <SectionHeader/>
 
     <main class="flex flex-col md:grid md:grid-cols-8 w-full">
-        <!-- Info panel -->
-        <div ref="infoPanel" class="info-panel box-parent col-span-2 h-full">
-            <div class="sticky top-0">
-                <div class="flex flex-col w-full p-4">
-                    <h1 class="info-reveal mb-2">Sève</h1>
-                    <p class="info-reveal mb-4 body-sm text-black/75">
-                      Sève is a SaaS platform that helps fashion stylists manage the logistical complexity of their projects, from garment loans to brand contacts and returns.
-                    </p>
-                    <p class="info-reveal mb-4 body-sm text-black/75">
-                      Working alongside the founders, I translated user research into product features, designing user journeys, wireframes, and interactive prototypes to support this early startup's development.
-                    </p>
-                    <span class="info-reveal block w-fit">
-                      <NuxtLink to="seve/case-study" class="link-sm w-fit">Read the full case study →</NuxtLink>
-                    </span>
-                </div>
-                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-t border-[#e0e0e0]">
-                    <p class="col-span-1 w-fit label-sm text-black/50">Client</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">Sève</p>
-                </div>
-                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                    <p class="col-span-1 w-fit label-sm text-black/50">Team</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">
-                        2 Co-Founders<br>
-                        1 Designer (me)
-                    </p>
-                </div>
-                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                    <p class="col-span-1 w-fit label-sm text-black/50">Role</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">Product design consultant</p>
-                </div>
-                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                    <p class="col-span-1 w-fit label-sm text-black/50">Scope</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">
-                      Review user flows<br>
-                      and build new UX paths.
-                    </p>
-                </div>
-                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                    <p class="col-span-1 w-fit label-sm text-black/50">Stack</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">
-                        Figma<br>
-                        Bubble.io
-                    </p>
-                </div>
-                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                    <p class="col-span-1 w-fit label-sm text-black/50">Year</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">{{ project?.date }}</p>
-                </div>
-
-                <div class="flex flex-col w-full p-4">
-                    <span class="info-reveal block w-fit">
-                      <NuxtLink to="/#projects" class="link-sm w-fit">← Back to home</NuxtLink>
-                    </span>
-                </div>
-            </div>
-        </div>
+        <CaseStudyInfoPanel slug="seve" />
         <!-- Content -->
 
         <div ref="contentSection" class="col-span-4 box-parent w-full">
@@ -185,18 +116,12 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.info-reveal {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
 .content-reveal {
   opacity: 0;
   transform: translateY(20px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .info-reveal,
   .content-reveal {
     opacity: 1;
     transform: none;

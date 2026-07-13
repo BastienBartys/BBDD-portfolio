@@ -11,7 +11,6 @@ const chatSuggestions = [
   'What was your role?',
 ]
 
-const infoPanel = ref<HTMLElement | null>(null)
 const contentSection = ref<HTMLElement | null>(null)
 let ctx: gsap.Context | null = null
 
@@ -21,17 +20,6 @@ onMounted(async () => {
   await nextTick()
 
   ctx = gsap.context(() => {
-    const infoItems = infoPanel.value?.querySelectorAll('.info-reveal')
-    if (infoItems?.length) {
-      gsap.to(infoItems, {
-        opacity: 1,
-        y: 0,
-        duration: 0.75,
-        stagger: 0.04,
-        ease: 'power2.out',
-      })
-    }
-
     const contentItems = contentSection.value?.querySelectorAll('.content-reveal')
     if (contentItems?.length && contentSection.value) {
       gsap.to(contentItems, {
@@ -71,59 +59,7 @@ useSeoMeta({
     <SectionHeader/>
 
     <main class="flex flex-col md:grid md:grid-cols-8 w-full">
-        <!-- Info panel -->
-        <div ref="infoPanel" class="info-panel box-parent col-span-2 h-full">
-            <div class="sticky top-0">
-                <div class="flex flex-col w-full p-4">
-                    <h1 class="info-reveal mb-2">Project name</h1>
-                    <p class="info-reveal mb-4 body-sm text-black/75">Short project summary. Describe the context, the challenge, and the outcome in two or three sentences.</p>
-                    <span class="info-reveal block w-fit">
-                      <NuxtLink to="/case-study-template" class="link-sm w-fit">Read the full case study →</NuxtLink>
-                    </span>
-                </div>
-                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-t border-[#e0e0e0]">
-                    <p class="col-span-1 w-fit label-sm text-black/50">Client</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">Client name</p>
-                </div>
-                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                    <p class="col-span-1 w-fit label-sm text-black/50">Team</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">
-                        1 Product manager<br>
-                        2 Engineers<br>
-                        1 Designer (me)
-                    </p>
-                </div>
-                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                    <p class="col-span-1 w-fit label-sm text-black/50">Role</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">
-                        Product designer<br>
-                        UX/UI designer
-                    </p>
-                </div>
-                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                    <p class="col-span-1 w-fit label-sm text-black/50">Scope</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">End-to-end product design</p>
-                </div>
-                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                    <p class="col-span-1 w-fit label-sm text-black/50">Stack</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">
-                        Figma<br>
-                        Tool name<br>
-                        Tool name
-                    </p>
-                </div>
-                <div class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]">
-                    <p class="col-span-1 w-fit label-sm text-black/50">Year</p>
-                    <p class="col-span-3 w-fit body-sm text-black/75">20XX–20XX</p>
-                </div>
-
-                <div class="flex flex-col w-full p-4">
-                    <span class="info-reveal block w-fit">
-                      <NuxtLink to="/" class="link-sm w-fit">← Back to home</NuxtLink>
-                    </span>
-                </div>
-            </div>
-        </div>
+        <CaseStudyInfoPanel slug="template" />
         <!-- Content -->
         <div ref="contentSection" class="col-span-4 box-parent w-full">
 
@@ -181,18 +117,12 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.info-reveal {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
 .content-reveal {
   opacity: 0;
   transform: translateY(20px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .info-reveal,
   .content-reveal {
     opacity: 1;
     transform: none;

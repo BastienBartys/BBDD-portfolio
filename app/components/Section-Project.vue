@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { projects } from "../settings/projects";
 
-const featuredProjects = projects.slice(0, 4);
+const [
+  projectHoloffice,
+  projectDebbyDrago,
+  projectSeve,
+  projectArmoni,
+] = projects.slice(0, 4);
 </script>
 
 <template>
@@ -26,8 +31,8 @@ const featuredProjects = projects.slice(0, 4);
         <ItemGrid class="hidden md:block h-[32px]"/>
         <!-- New row (Project 1/2) -->
         <ItemGrid class="hidden md:block"/>
-        <ItemProject v-if="featuredProjects[0]" :project="featuredProjects[0]" />
-        <ItemProject v-if="featuredProjects[1]" :project="featuredProjects[1]" />
+        <ItemProject v-if="projectHoloffice" :project="projectHoloffice" />
+        <ItemProject v-if="projectDebbyDrago" :project="projectDebbyDrago" />
         <ItemGrid class="hidden md:block"/>
         <!-- New row (Project separator) -->
         <ItemGrid class="hidden md:block h-[32px]"/>
@@ -36,8 +41,8 @@ const featuredProjects = projects.slice(0, 4);
         <ItemGrid class="hidden md:block h-[32px]"/>
         <!-- New row (Project 3/4) -->
         <ItemGrid class="hidden md:block"/>
-        <ItemProject v-if="featuredProjects[2]" :project="featuredProjects[2]" />
-        <ItemProject v-if="featuredProjects[3]" :project="featuredProjects[3]" />
+        <ItemProject v-if="projectSeve" :project="projectSeve" />
+        <ItemProject v-if="projectArmoni" :project="projectArmoni" />
         <ItemGrid class="hidden md:block"/>
         <!-- New row (End separator) -->
         <ItemGrid class="h-[32px]"/>
