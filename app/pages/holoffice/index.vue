@@ -96,7 +96,7 @@ useSeoMeta({
         </div>
 
         <!-- AI -->
-        <div class="relative  hidden md:block col-span-2 box-parent h-full min-h-0">
+        <div class="relative hidden md:block col-span-2 box-parent h-full min-h-0">
           <CaseStudyChat
             project="Holoffice"
             project-slug="holoffice"

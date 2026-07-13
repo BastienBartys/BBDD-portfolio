@@ -96,11 +96,11 @@ useSeoMeta({
         </div>
 
         <!-- AI -->
-        <div class="overflow-hidden hidden md:block col-span-2 box-parent h-full min-h-0">
+        <div class="relative hidden md:block col-span-2 box-parent h-full min-h-0">
           <CaseStudyChat
-            project="Holoffice"
-            project-slug="holoffice"
-            :suggestions="holofficeSuggestions"
+            project="Debby Drago"
+            project-slug="debbydrago"
+            :suggestions="debbydragoSuggestions"
             entry-animate
             :entry-delay="1"
             scroll-trigger

@@ -88,7 +88,7 @@ export const projects: EntryProject[] = [
     previewCaseStudyLink: "/debbydrago/case-study",
     previewTeam: ["1 Artist", "1 Designer (me)"],
     previewRole: ["Brand designer", "E-commerce designer"],
-    previewScope: ["Brand identity", "and online store design"],
+    previewScope: ["Create brand identity", "and build online store"],
     previewStack: ["Figma", "Shopify"],
   },
   {
