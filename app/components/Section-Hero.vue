@@ -25,8 +25,9 @@ import ItemStar from './Item-Star.vue';
             </div>
         </div>
         <!-- Gradient div -->
-        <div class="col-span-5 flex h-1/2 w-full shadow-child md:h-full lg:col-span-4" style="background-image: url('images/hero-gradient.png'); background-size: cover; background-position: center;">
-            <div class="flex w-full mt-auto">
+        <div class="relative col-span-5 flex h-1/2 w-full overflow-hidden shadow-child md:h-full lg:col-span-4">
+            <HeroGradient />
+            <div class="relative z-10 flex w-full mt-auto">
                 <div class="flex flex-col w-full items-center gap-1 p-4">
                     <p class="label-lg text-[#F0F0F0] font-bold">x5</p>
                     <p class="label-sm text-[#F0F0F0]">Start-up collab</p>

@@ -19,6 +19,7 @@
     "@nuxtjs/i18n": "^10.2.4",
     "@nuxtjs/mdc": "^0.21.1",
     "@openrouter/ai-sdk-provider": "^2.5.1",
+    "@paper-design/shaders": "0.0.71",
     "@tailwindcss/vite": "^4.2.2",
     "@vueuse/nuxt": "14.2.1",
     "ai": "^6.0.158",
