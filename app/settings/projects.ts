@@ -87,7 +87,7 @@ export const projects: EntryProject[] = [
     date: "2022–Present",
     scopes: "Branding · E-Commerce",
     description:
-      "Transforming an artist's activity into a structured online business. I defined the branding, create product listings and manage customers' orders.",
+      "Debby Drago is an independent artist creating handmade dragons, jewelry, and collectible pieces for an international audience.",
     ctaLabel: "Read case study →",
     ctaLink: "/debbydrago",
     imageSrc: "/images/projects/debby/debby-thumbnail.png",
@@ -116,7 +116,7 @@ export const projects: EntryProject[] = [
     date: "2021–2023",
     scopes: "Product Design",
     description:
-      "Collaborated with an innovative platform to support stylists and PR teams. I designed features to streamline collaboration, information access, and runway organisation.",
+      "Sève is a SaaS platform that helps fashion stylists manage the logistical complexity behind their work, from garment loans to brand contacts and returns.",
     ctaLabel: "Read case study →",
     ctaLink: "/seve",
     imageSrc: "/images/projects/seve/seve-thumbnail.png",
@@ -145,7 +145,7 @@ export const projects: EntryProject[] = [
     date: "2024–2025",
     scopes: "Product Design · Business Management",
     description:
-      "Collaborated with an innovative platform to support stylists and PR teams. I designed features to streamline collaboration, information access, and runway organisation.",
+      "ARMoni is a decision making platform that helps emergency dispatch operators take important decisions in critical situations by sharing key information in real-time.",
     ctaLabel: "Read case study →",
     ctaLink: "/armoni",
     imageSrc: "/images/projects/armoni/armoni-thumbnail.png",
