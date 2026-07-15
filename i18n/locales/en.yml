@@ -44,10 +44,28 @@ case_study_chat:
   you: "You"
   clone: "Clone"
   send: "Send message"
-  holoffice_suggestions:
-    - "What does Holoffice do?"
-    - "What problem existed?"
-    - "How was this a meaningful challenge?"
+  follow_up: "Continue the conversation"
+  suggestions:
+    holoffice:
+      - "What does Holoffice do?"
+      - "What problem existed?"
+      - "How was this a meaningful challenge?"
+    seve:
+      - "What does Sève do?"
+      - "What problem did you solve?"
+      - "What was your role?"
+    debbydrago:
+      - "What is Debby Drago?"
+      - "How did you approach the branding?"
+      - "What was the biggest design challenge?"
+    armoni:
+      - "What is ARMoni?"
+      - "What problem does it solve?"
+      - "What was your role?"
+    preview:
+      - "What does this project do?"
+      - "What problem did you solve?"
+      - "What was your role?"
 
 holoffice:
   modal_title: "Access Holoffice"

@@ -50,7 +50,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleGlobalSpace))
         <!-- logo div -->
         <div class="box-child-md flex col-span-6 justify-start items-center md:col-span-3">
           <img src="/icons/logo.svg" class="size-[24px] opacity-75 hover:opacity-100"/>
-          <p class="text-[18px] leading-[24px] text-black/75">Bastien B.</p>
+          <p class="text-[18px] leading-[24px] text-black/75">BARTYS Bastien</p>
           <p class="hidden md:block body-sm select-none text-black/25">|</p>
           <p class="hidden md:block body-sm text-black/75">Product designer</p>
         </div>

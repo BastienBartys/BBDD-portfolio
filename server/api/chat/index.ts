@@ -1,13 +1,8 @@
 import type { UIMessage } from "ai";
 import { streamText, convertToModelMessages } from "ai";
-import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 
 export default defineLazyEventHandler(async () => {
-  const apiKey = useRuntimeConfig().openrouterApiKey;
-  if (!apiKey) throw new Error("Missing OpenRouter API key");
-  const openrouter = createOpenRouter({
-    apiKey: apiKey,
-  });
+  const openrouter = createOpenRouterClient();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return defineEventHandler(async (event: any) => {

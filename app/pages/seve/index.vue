@@ -5,12 +5,6 @@ import SectionFooter from '~/components/Section-Footer.vue';
 
 gsap.registerPlugin(ScrollTrigger)
 
-const chatSuggestions = [
-  'What does this project do?',
-  'What problem did you solve?',
-  'What was your role?',
-]
-
 const contentSection = ref<HTMLElement | null>(null)
 let ctx: gsap.Context | null = null
 
@@ -102,7 +96,6 @@ useSeoMeta({
           <CaseStudyChat
             project="Sève"
             project-slug="seve"
-            :suggestions="seveSuggestions"
             entry-animate
             :entry-delay="1"
             scroll-trigger

@@ -49,17 +49,22 @@ export const projects: EntryProject[] = [
     date: "2021–2024",
     scopes: "Branding · Product Design",
     description:
-      "Holoffice is a virtual workspace designed to recreate the social dynamics of a physical office for remote teams through shared digital spaces.",
+      "Holoffice is a virtual workspace designed to recreate the social dynamics of a physical office for remote teams through shared digital spaces.",
     ctaLabel: "Read case study →",
     ctaLink: "/holoffice",
     imageSrc: "/images/projects/holoffice/holoffice-thumbnail.png",
     imageAlt: "Project thumbnail",
+
     previewIntro: [
       "Holoffice is a virtual workspace designed to recreate the social dynamics of a physical office for remote teams through shared digital spaces.",
-      "Working directly with the CEO and engineers, I translated user research into product features, user journeys, and prototypes that emphasized collective awareness and cross-team collaboration.",
+      "Partnering with the CEO and engineers, I translated user research into user journeys, product features, and prototypes that emphasized collective awareness and cross-team collaboration.",
     ],
     previewCaseStudyLink: "/holoffice/case-study",
-    previewTeam: ["1 CEO", "3 Engineers", "1 Designer (me)"],
+    previewTeam: [
+      "1 CEO", 
+      "3 Engineers", 
+      "1 Designer (me)"
+    ],
     previewRole: [
       "Product designer",
       "3D designer",
@@ -67,7 +72,13 @@ export const projects: EntryProject[] = [
       "Brand designer",
     ],
     previewScope: ["Owned branding", "and UX design for Holoffice"],
-    previewStack: ["Holoffice", "Figma", "Wordpress", "After Effect", "Blender"],
+    previewStack: [
+      "Holoffice", 
+      "Figma", 
+      "Wordpress", 
+      "After Effect", 
+      "Blender"
+    ],
   },
   {
     slug: "debby-drago",
@@ -76,20 +87,27 @@ export const projects: EntryProject[] = [
     date: "2022–Present",
     scopes: "Branding · E-Commerce",
     description:
-      "Transforming an artist's activity into a structured online business. I defined the branding, create product listings and manage customers' orders.",
+      "Transforming an artist's activity into a structured online business. I defined the branding, create product listings and manage customers' orders.",
     ctaLabel: "Read case study →",
     ctaLink: "/debbydrago",
     imageSrc: "/images/projects/debby/debby-thumbnail.png",
     imageAlt: "Project thumbnail",
+
     previewIntro: [
-      "Transforming an artist's activity into a structured online business. I defined the branding, created product listings and manage customers' orders.",
-      "Working closely with the artist, I shaped the brand identity and built a storefront that presents the work clearly while keeping day-to-day sales manageable.",
+      "Debby Drago is an independent artist creating handmade dragons, jewelry, and collectible pieces for an international audience.",
+      "Working closely with the artist (my fiancee), we developed the brand identity, e-commerce presence, and product presentation to transform a long-time hobby into a structured business.",
     ],
     previewCaseStudyLink: "/debbydrago/case-study",
-    previewTeam: ["1 Artist", "1 Designer (me)"],
+    previewTeam: [
+      "1 Artist",
+      "1 Designer (me)"
+    ],
     previewRole: ["Brand designer", "E-commerce designer"],
     previewScope: ["Create brand identity", "and build online store"],
-    previewStack: ["Figma", "Shopify"],
+    previewStack: [
+      "Figma",
+      "Shopify"
+    ],
   },
   {
     slug: "seve",
@@ -103,19 +121,26 @@ export const projects: EntryProject[] = [
     ctaLink: "/seve",
     imageSrc: "/images/projects/seve/seve-thumbnail.png",
     imageAlt: "Project thumbnail",
+
     previewIntro: [
-      "Sève is a SaaS platform that helps fashion stylists manage the logistical complexity of their projects, from garment loans to brand contacts and returns.",
-      "Working alongside the founders, I translated user research into product features, designing user journeys, wireframes, and interactive prototypes to support this early startup's development.",
+      "Sève is a SaaS platform that helps fashion stylists manage the logistical complexity behind their work, from garment loans to brand contacts and returns.",
+      "Working alongside the founders, I translated user research into intuitive workflows, user journeys, wireframes, and interactive prototypes that streamlined day-to-day operations for an early-stage startup.",
     ],
     previewCaseStudyLink: "/seve/case-study",
-    previewTeam: ["2 Co-Founders", "1 Designer (me)"],
+    previewTeam: [
+      "2 Co-Founders", 
+      "1 Designer (me)"
+    ],
     previewRole: ["Product design consultant"],
     previewScope: ["Review user flows", "and build new UX paths."],
-    previewStack: ["Figma", "Bubble.io"],
+    previewStack: [
+      "Figma",
+      "Bubble.io"
+      ],
   },
   {
     slug: "armoni",
-    title: "Simplifying Fashion Project Management",
+    title: "Designing Faster Emergency Decisions",
     company: "ARMoni",
     date: "2024–2025",
     scopes: "Product Design · Business Management",
@@ -125,6 +150,25 @@ export const projects: EntryProject[] = [
     ctaLink: "/armoni",
     imageSrc: "/images/projects/armoni/armoni-thumbnail.png",
     imageAlt: "Project thumbnail",
+    
+    previewIntro: [
+      "ARMoni is a decision making platform that helps emergency dispatch operators take important decisions in critical situations by sharing key information in real-time.",
+      "As CPO, I defined the product vision, strategy, and set the building foundations.",
+    ],
+    previewCaseStudyLink: "/seve/case-study",
+    previewTeam: ["3 Co-Founders (me → CPO)"],
+    previewRole: [
+      "Product vision",
+      "Product engineering",
+      "Business management",
+      "UX-UI designer",
+    ],
+    previewScope: ["Create a meaningful product."],
+    previewStack: [
+      "Figma", 
+      "Excel", 
+      "Cursor"
+    ],
   },
 ];
 

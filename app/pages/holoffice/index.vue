@@ -5,12 +5,6 @@ import SectionFooter from '~/components/Section-Footer.vue';
 
 gsap.registerPlugin(ScrollTrigger)
 
-const { tm, rt } = useI18n();
-const holofficeSuggestions = computed(() => {
-  const items = tm('case_study_chat.holoffice_suggestions');
-  return Array.isArray(items) ? items.map((item) => rt(item)) : [];
-});
-
 const contentSection = ref<HTMLElement | null>(null)
 let ctx: gsap.Context | null = null
 
@@ -100,7 +94,6 @@ useSeoMeta({
           <CaseStudyChat
             project="Holoffice"
             project-slug="holoffice"
-            :suggestions="holofficeSuggestions"
             entry-animate
             :entry-delay="1"
             scroll-trigger
