@@ -7,8 +7,12 @@ import ItemStar from './Item-Star.vue';
     <div class="box-parent flex flex-col h-[70vh] md:grid md:grid-cols-8 md:aspect-3/1 md:h-auto">
         <!-- Text div -->
         <div class="col-span-3 box-child-md flex flex-col h-1/2 shadow-child md:h-full lg:col-span-2">
-            <h1>I design products that drive <span class="text-primary">measurable business outcomes</span>.</h1>
-            <p class="body-sm text-black/75">Product designer with a background in art direction and business.</p>
+            <h1 class="md:hidden">I'm Bastien, a product designer who simplifies <span class="text-primary">complex workflows</span>.</h1>
+            <h1 class="hidden md:block">I'm Bastien, a product designer who simplifies <span class="text-primary">complex workflows</span>.</h1>
+            <p class="body-sm text-black/75">
+                I'm a product designer helping startups transform research,<br>
+                business goals and technical constraints into digital experiences.
+            </p>
             <div class="relative flex flex-col gap-1 mt-auto">
                 <div class="flex gap-2">
                     <item-star></item-star>
