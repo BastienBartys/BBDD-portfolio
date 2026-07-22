@@ -10,16 +10,7 @@ const [
 </script>
 
 <template>
-    <div id="projects" class="box-parent grid grid-cols-[32px_repeat(6,auto)_32px] xl:grid-cols-8 auto-rows-auto">
-        <!-- New row (Start separator) -->
-        <ItemGrid class="h-[32px]"/>
-        <ItemGrid />
-        <ItemGrid />
-        <ItemGrid />
-        <ItemGrid />
-        <ItemGrid />
-        <ItemGrid />
-        <ItemGrid />
+    <div id="projects" class="box-parent grid grid-cols-[repeat(6,auto)] xl:grid-cols-8 auto-rows-auto">
         <!-- New row (Title) -->
         <div class="box-child-md flex justify-center items-center shadow-child col-span-8">
             <h2>Selected Work</h2>
@@ -44,14 +35,5 @@ const [
         <ItemProject v-if="projectArmoni" :project="projectArmoni" />
         <ItemProject v-if="projectDebbyDrago" :project="projectDebbyDrago" />
         <ItemGrid class="hidden md:block"/>
-        <!-- New row (End separator) -->
-        <ItemGrid class="h-[32px]"/>
-        <ItemGrid />
-        <ItemGrid />
-        <ItemGrid />
-        <ItemGrid />
-        <ItemGrid />
-        <ItemGrid />
-        <ItemGrid />
     </div>   
 </template>

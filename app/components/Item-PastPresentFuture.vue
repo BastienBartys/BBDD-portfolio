@@ -42,7 +42,7 @@ onUnmounted(() => clearInterval(interval))
 </script>
 
 <template>
-<div class="box-watchface rounded-[999px] flex w-full h-full">
+<div class="box-watchface rounded-[999px] flex w-full h-full p-2">
     <div class="relative w-full h-full rounded-[999px] bg-[#0A0A0A] border-2 border-color-[#050505]">
         <img 
           src="/watchfaces/pastpresentfuture/Hours.svg"

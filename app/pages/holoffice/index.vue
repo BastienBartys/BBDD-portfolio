@@ -50,8 +50,6 @@ useSeoMeta({
   <!-- Full page -->
   <div class="relative flex flex-col w-full p-0 md:p-4 shadow-main">
 
-    <SectionHeader/>
-
     <main class="flex flex-col md:grid md:grid-cols-8 w-full">
         <CaseStudyInfoPanel slug="holoffice" />
         <!-- Content -->

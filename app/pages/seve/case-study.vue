@@ -104,8 +104,6 @@ useSeoMeta({
   <!-- Full page -->
   <div id="top" class="relative flex flex-col w-full p-0 md:p-4 shadow-main">
 
-    <SectionHeader />
-
     <!-- Content -->
     <div class="box-parent flex flex-col lg:grid grid-cols-8 w-full">
       <!-- Side panel -->
