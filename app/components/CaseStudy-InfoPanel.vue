@@ -42,7 +42,7 @@ onUnmounted(() => {
   <div
     v-if="hasPreview && project"
     ref="panelRef"
-    class="info-panel box-parent col-span-2 h-full"
+    class="box-parent col-span-2 h-full"
   >
     <div class="sticky top-0">
       <div class="flex flex-col w-full p-4">

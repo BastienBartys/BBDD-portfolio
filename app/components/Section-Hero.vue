@@ -7,12 +7,12 @@ import ItemStar from './Item-Star.vue';
     <div class="box-parent flex flex-col h-[70vh] md:grid md:grid-cols-8 md:aspect-3/1 md:h-auto">
         <!-- Text div -->
         <div class="col-span-3 box-child-md flex flex-col h-1/2 shadow-child md:h-full lg:col-span-2">
-            <h1 class="md:hidden">I'm Bastien, a product designer who simplifies <span class="text-primary">complex workflows</span>.</h1>
-            <h1 class="hidden md:block">I'm Bastien, a product designer who simplifies <span class="text-primary">complex workflows</span>.</h1>
-            <p class="body-sm text-black/75">
-                I'm a product designer helping startups transform research,<br>
-                business goals and technical constraints into digital experiences.
-            </p>
+            <h1>I'm Bastien, a Design Engineer who simplifies <span class="text-primary">complex workflows</span>.</h1>
+            <div class="hidden flex flex-col gap-4 body-sm">
+                <p>Ciao,</p>
+                <p>I'm a Design Engineer with a background in art direction and entrepreneurship.</p>
+                <p>I help early-stage software companies transform complex problems into products that are clear, usable and built to scale.</p>
+            </div>
             <div class="relative flex flex-col gap-1 mt-auto">
                 <div class="flex gap-2">
                     <item-star></item-star>
@@ -23,7 +23,7 @@ import ItemStar from './Item-Star.vue';
                 </div>
                 <p class="label-sm text-black/50">Website  2026 — by Bastien & Matéo</p>
                 <!-- Watchface wrapper -->
-                <div class="absolute bottom-0 right-0 aspect-square w-[19%] min-w-[80px] p-2 md:hidden">
+                <div class="absolute bottom-0 right-0 aspect-square w-[19%] min-w-[80px] md:hidden">
                     <ItemPastPresentFuture></ItemPastPresentFuture>
                 </div>
             </div>

@@ -22,7 +22,7 @@ const [
         <ItemGrid />
         <!-- New row (Title) -->
         <div class="box-child-md flex justify-center items-center shadow-child col-span-8">
-            <h2>Selected Projects</h2>
+            <h2>Selected Work</h2>
         </div>
         <!-- New row (Project separator) -->
         <ItemGrid class="hidden md:block h-[32px]"/>

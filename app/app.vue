@@ -12,7 +12,7 @@ useSeoMeta({
   //Basic SEO
   author: 'Bastien Bartys',
   title: title,
-  titleTemplate: 'BBDD · Designing & building solutions that matter.',
+  titleTemplate: 'Bastien BARTYS · Design & build solutions that matter.',
   
   //Open graph
   ogLocale: 'en_GB',

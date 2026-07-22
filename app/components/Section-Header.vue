@@ -28,25 +28,19 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 </script>
 
 <template>
-    <div class="box-parent flex">
-        <!-- Logo div -->
-          <NuxtLink to="/" class="box-child-md flex flex-none w-fit justify-start items-center">
-            <img src="/icons/logo.svg" class="size-[24px] opacity-75 hover:opacity-100"/>
-            <p class="text-[18px] leading-[24px] text-black/75">BARTYS B.</p>
-            <p class="label-sm select-none text-black/25">|</p>
-            <p class="body-sm text-black/75">Product designer</p>
-          </NuxtLink>
-        <!-- Contact div -->
-        <div class="flex w-full items-center align-end justify-end px-3 gap-2">
-          <a href="https://linkedin.com/in/bb-dd" target="_blank" rel="noopener noreferrer" class="flex p-2 aspect-square resize-none opacity-75 hover:opacity-100">
-            <img src="/icons/linkedin.svg" class="size-[20px] resize-none"/>
-          </a>
-          <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer" class="hidden opacity-75 md:flex p-2 hover:opacity-100">
-            <img src="/icons/email.svg" class="size-[20px]"/>
-          </a>
-          <a id="contact-me-header" href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer">
-            <item-button></item-button>
-          </a>
-        </div>
+  <div class="box-parent flex items-center">
+    <!-- Logo div -->
+    <div class="w-full pr-auto shadow-child">
+      <NuxtLink to="/" class="box-child-md flex flex-none w-fit justify-start items-center">
+        <img src="/icons/logo.svg" class="size-[24px] opacity-75 hover:opacity-100"/>
+        <p class="text-[18px] leading-[24px] text-black/75">Bastien Bartys</p>
+        <p class="label-sm select-none text-black/25">|</p>
+        <p class="body-sm text-black/75">Design Engineer</p>
+      </NuxtLink>
     </div>
+    <!-- About div -->
+    <div class="flex h-[56px] aspect-square pt-1 shadow-child">
+      <img src="/images/profile_pic_bg.png" class="aspect-square resize-none h-full opacity-75"/>
+    </div>
+  </div>
 </template>
