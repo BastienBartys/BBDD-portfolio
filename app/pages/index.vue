@@ -9,6 +9,5 @@ import SectionFooter from '~/components/Section-Footer.vue';
     <SectionAbout class="max-w-[1200px]"/>
     <SectionTestimonials class="max-w-[1200px]"/>
     <SectionFooter class="max-w-[1200px]"/>
-    <SectionPerso class="max-w-[1200px]"/>
   </div>
 </template>
