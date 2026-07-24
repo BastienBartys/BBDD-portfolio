@@ -2,5 +2,5 @@
 
 <!-- Grid item for empty space styling -->
 <template>
-    <div class="box-grid shadow-child"></div>
+    <div class="box-grid"></div>
 </template>

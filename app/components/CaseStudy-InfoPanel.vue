@@ -129,7 +129,7 @@ onUnmounted(() => {
 
       <div class="flex flex-col w-full p-4">
         <span class="info-reveal block w-fit">
-          <NuxtLink to="/#projects" class="link-sm w-fit">
+          <NuxtLink to="/#work" class="link-sm w-fit">
             ← Back to home
           </NuxtLink>
         </span>

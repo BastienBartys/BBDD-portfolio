@@ -42,19 +42,19 @@ onUnmounted(() => clearInterval(interval))
 </script>
 
 <template>
-<div class="box-watchface rounded-[999px] flex w-full h-full p-2">
-    <div class="relative w-full h-full rounded-[999px] bg-[#0A0A0A] border-2 border-color-[#050505]">
-        <img 
-          src="/watchfaces/pastpresentfuture/Hours.svg"
-          class="absolute w-[93.6%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-          :style="{ transform: `rotate(-${hourRotation}deg)`, transition: animated ? 'transform 2.5s cubic-bezier(0.1, 0, 0.1, 1)' : 'none' }"/>
-        <img 
-          src="/watchfaces/pastpresentfuture/Minutes.svg"
-          class="absolute w-[69%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-          :style="{ transform: `rotate(-${minuteRotation}deg)`, transition: animated ? 'transform 2.5s cubic-bezier(0, 1, 0, 1)' : 'none' }"/>
-        <img
-          src="/watchfaces/pastpresentfuture/Frontground.svg"
-          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"/>
-    </div>
-</div>
+  <div class="box-watchface flex p-2 w-full aspect-square rounded-[999px] md:mt-5">
+      <div class="relative w-full h-full rounded-[999px] bg-[#0A0A0A] border-2 border-color-[#050505]">
+          <img 
+            src="/watchfaces/pastpresentfuture/Hours.svg"
+            class="absolute w-[93.6%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+            :style="{ transform: `rotate(-${hourRotation}deg)`, transition: animated ? 'transform 2.5s cubic-bezier(0.1, 0, 0.1, 1)' : 'none' }"/>
+          <img 
+            src="/watchfaces/pastpresentfuture/Minutes.svg"
+            class="absolute w-[69%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+            :style="{ transform: `rotate(-${minuteRotation}deg)`, transition: animated ? 'transform 2.5s cubic-bezier(0, 1, 0, 1)' : 'none' }"/>
+          <img
+            src="/watchfaces/pastpresentfuture/Frontground.svg"
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"/>
+      </div>
+  </div>
 </template>
