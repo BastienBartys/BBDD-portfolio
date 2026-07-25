@@ -7,16 +7,12 @@ defineProps<{
 </script>
 
 <template>
-    <div class="box-child-lg flex flex-col shadow-child">
-        <div class="flex flex-col gap-2">
-            <h3>{{ project.name }}</h3>
-            <div class="flex w-fit px-4 py-2 rounded-full bg-pill">
-              <p class="label-sm text-white/75">{{ project.companyAndRole }}</p>
-            </div>
+    <div class="flex flex-col p-8 gap-2 shadow-child">
+        <div class="flex flex-col">
+            <p class="font-[21px] font-leading-[24px] text-black/75">{{ project.name }}</p>
+            <p class="label-sm text-black/25">{{ project.companyAndRole }}</p>
         </div>
-        <div class="flex flex-col gap-2 mt-auto">
-            <p class="body-md italic text-black/75" v-html="project.quote"></p>
-            <p class="label-sm text-black/50">{{ project.origin }}</p>
-        </div>
+        <p class="body-sm italic text-black/75" v-html="project.quote"></p>
+        <p class="label-sm text-black/50">{{ project.origin }}</p>
     </div>
 </template>
