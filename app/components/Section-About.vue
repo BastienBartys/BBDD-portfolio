@@ -28,8 +28,15 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 </script>
 
 <template>
-    <div class="box-parent flex flex-col md:grid md:grid-cols-8 md:grid-rows-[1fr_auto] md:min-h-[440px] md:h-[65vh]">
-        <div class="flex h-[160px] shadow-child md:col-span-1 md:flex-col md:h-auto">
+    <div class="flex flex-col">
+        <div class="flex px-8 py-4 md:gap-4">
+           <p class="flex-1 link-sm text-center md:flex-none">About</p>
+           <p class="flex-1 link-sm text-center md:flex-none">Resume</p>
+           <p class="flex-1 link-sm text-center md:flex-none">Books</p>
+           <p class="flex-1 link-sm text-center md:flex-none">Chess</p>
+        </div>
+        <div class="box-parent flex flex-col md:grid md:grid-cols-8 md:grid-rows-[1fr_auto] md:min-h-[440px] md:h-[65vh]">
+            <div class="flex h-[160px] shadow-child md:col-span-1 md:flex-col md:h-auto">
             <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
             <img src="/images/alt.jpg" alt="" class="h-full w-full min-h-0 object-cover shadow-child"/>
         </div>
@@ -78,4 +85,5 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
             </a>
         </div>
     </div> 
+</div>
 </template>
