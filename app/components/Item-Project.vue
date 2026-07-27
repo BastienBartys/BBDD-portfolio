@@ -17,27 +17,35 @@ defineProps<{
         <img src="/corner_tr.svg" alt="" class="pointer-events-none absolute top-0 right-0 opacity-0 transition-opacity duration-500 ease group-hover:opacity-100" aria-hidden="true" />
         <img src="/corner_bl.svg" alt="" class="pointer-events-none absolute bottom-0 left-0 opacity-0 transition-opacity duration-500 ease group-hover:opacity-100" aria-hidden="true" />
 
-        <!-- Head -->
-        <div class="flex flex-col gap-[2px]">
-            <div class="flex">
-                <p class="body-sm text-black/75">{{project.company}}</p>
-                <p class="label-sm ml-auto text-black/75">{{project.date}}</p>
-            </div>
-            <p class="label-sm text-black/25">{{project.scopes}}</p>
-        </div>
 
-        <!-- Thumbnail -->
-        <img
-            :src="project.imageSrc"
-            :alt="project.imageAlt"
-            class="aspect-video w-full object-cover shadow-child"
-        />
-
+        <!-- Title -->
+        <h3>{{ project.title }}</h3>
+        
         <!-- Content -->
         <div class="flex flex-col gap-2">
-            <h3>{{ project.title }}</h3>
-            <p class="body-sm text-black/75">{{ project.description }}</p>
+
+            <!-- Head -->
+            <div class="flex">
+                <div class="flex flex-col gap-1 md:flex-row">
+                    <p class="body-sm text-black/75">{{project.company}}</p>
+                    <p class="hidden md:block label-sm text-black/25">|</p>
+                    <p class="label-sm text-black/25">{{project.scopes}}</p>
+                </div>
+                <p class="label-sm ml-auto text-black/75">{{project.date}}</p>
+            </div>
+
+            <!-- Thumbnail -->
+            <img
+                :src="project.imageSrc"
+                :alt="project.imageAlt"
+                class="aspect-video w-full object-cover shadow-child"
+            />
+
+            <!-- Body -->
+            <p class="body-sm text-black/75 whitespace-pre-line">{{ project.description }}</p>
             <span class="link-sm w-fit">{{ project.ctaLabel }}</span>
+
         </div>
+
     </NuxtLink>
 </template>

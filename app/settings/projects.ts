@@ -49,7 +49,7 @@ export const projects: EntryProject[] = [
     date: "2021–2024",
     scopes: "Branding · Product Design",
     description:
-      "Holoffice is a virtual workspace designed to recreate the social dynamics of a physical office for remote teams through shared digital spaces.",
+      "Holoffice is a virtual workspace designed to recreate\nthe social dynamics of a physical office for remote teams\nthrough shared digital spaces.",
     ctaLabel: "Read case study →",
     ctaLink: "/holoffice",
     imageSrc: "/images/projects/holoffice/holoffice-thumbnail.png",
@@ -87,7 +87,7 @@ export const projects: EntryProject[] = [
     date: "2022–Present",
     scopes: "Branding · E-Commerce",
     description:
-      "Debby Drago is an independent artist creating handmade dragons, jewelry, and collectible pieces for an international audience.",
+      "Debby Drago is an independent artist creating\nhandmade dragons, jewelry, and collectible pieces\nfor an international audience.",
     ctaLabel: "Read case study →",
     ctaLink: "/debbydrago",
     imageSrc: "/images/projects/debby/debby-thumbnail.png",
@@ -116,7 +116,7 @@ export const projects: EntryProject[] = [
     date: "2021–2023",
     scopes: "Product Design",
     description:
-      "Sève is a SaaS platform that helps fashion stylists manage the logistical complexity behind their work, from garment loans to brand contacts and returns.",
+      "Sève is a SaaS platform that helps fashion stylists\nmanage the logistical complexity behind their work,\nfrom garment loans to brand contacts and returns.",
     ctaLabel: "Read case study →",
     ctaLink: "/seve",
     imageSrc: "/images/projects/seve/seve-thumbnail.png",
@@ -145,7 +145,7 @@ export const projects: EntryProject[] = [
     date: "2024–2025",
     scopes: "Product Design · Business Management",
     description:
-      "ARMoni is a decision making platform that helps emergency dispatch operators take important decisions in critical situations by sharing key information in real-time.",
+      "ARMoni is a decision making platform that helps\nemergency dispatch operators take important decisions\nin critical situations by sharing key information in real-time.",
     ctaLabel: "Read case study →",
     ctaLink: "/armoni",
     imageSrc: "/images/projects/armoni/armoni-thumbnail.png",
