@@ -132,7 +132,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
             <p class="body-sm text-black/25">— Marcus Aurelius</p>
         </div>
         <!-- Nav -->
-        <div class="box-parent grid grid-cols-[32px_repeat(4,1fr)_32px]">
+        <div class="box-parent grid grid-cols-[32px_repeat(4,1fr)_32px] sticky bottom-0">
             <item-grid />
             <button
                 v-for="tab in tabs"

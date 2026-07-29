@@ -40,7 +40,6 @@ body {
 
 /* Variables for divs */
 .box-parent {
-  position: relative;
   width: 100%;
   background: #F0F0F0;
 }
