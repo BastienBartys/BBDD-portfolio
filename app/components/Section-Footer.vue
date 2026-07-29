@@ -46,7 +46,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleGlobalSpace))
 </script>
 
 <template>
-    <div class="box-parent grid grid-cols-8 h-auto">
+    <div class="grid grid-cols-8 h-auto w-full">
         <!-- logo div -->
       <div class="col-span-6 md:col-span-3">
         <NuxtLink to="/" class="box-child-md flex justify-start items-center">
