@@ -85,6 +85,11 @@ body {
   
 }
 
+.bg-active-nav {
+  background: radial-gradient(ellipse 125% 100% at 50% 100%, #F5D9A3 0%, #C5A159 100%);
+  
+}
+
 .bg-bg {
   background: #F0F0F0;
 }
