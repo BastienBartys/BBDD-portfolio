@@ -140,7 +140,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
                 type="button"
                 class="relative flex-1 py-4 text-center shadow-child md:flex-none link-sm"
                 :class="activeTab === tab.id
-                    ? '!text-black/75 bg-[#EBEBEB] hover:!text-black hover:!no-underline'
+                    ? '!text-black/75 bg-[#EBEBEB] hover:!text-black !no-underline'
                     : ''"
                 :aria-pressed="activeTab === tab.id"
                 @click="activeTab = tab.id"

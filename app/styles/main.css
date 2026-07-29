@@ -187,11 +187,11 @@ h3 {
   font-size: 13px;
   line-height: 16px;
   letter-spacing: -0.015em;
+  text-decoration: underline;
   color: #378137BF;
 }
 
 .link-sm:hover {
-  text-decoration: underline;
   color: #378137;
 }
 
