@@ -6,7 +6,7 @@ import ItemStar from './Item-Star.vue';
 <template>
     <div class="box-parent flex flex-col">
         <SectionSeparator />  
-        <div class="relative box-parent flex flex-col gap-4 p-8 md:grid md:grid-cols-[32px_repeat(6,1fr)_32px] md:gap-0 md:p-0 md:h-[350px]">
+        <div class="box-parent flex flex-col gap-4 p-8 md:grid md:grid-cols-[32px_repeat(6,1fr)_32px] md:gap-0 md:p-0 md:h-[350px]">
             <ItemGrid class="hidden col-span-1 md:block" />
             <!-- Text -->
             <div class="relative flex flex-col gap-4 md:p-8 md:shadow-child md:col-span-2 md:justify-center">
