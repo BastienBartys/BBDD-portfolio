@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { separator } from '#build/ui';
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionFooter from '~/components/Section-Footer.vue';
@@ -48,10 +49,11 @@ useSeoMeta({
 
 <template>
   <!-- Full page -->
-  <div class="relative flex flex-col w-full p-0 md:p-4 shadow-main">
+  <div class="relative flex flex-col w-full p-0 shadow-main">
 
-    <main class="flex flex-col md:grid md:grid-cols-8 w-full">
-        <CaseStudyInfoPanel slug="holoffice" />
+    <SectionSeparator />
+    <main class="flex flex-col md:grid md:grid-cols-6 md:px-8 w-full">
+      <CaseStudyInfoPanel slug="holoffice" />
         <!-- Content -->
         <div ref="contentSection" class="col-span-4 box-parent w-full">
 
@@ -95,12 +97,13 @@ useSeoMeta({
             entry-animate
             :entry-delay="1"
             scroll-trigger
-          />
-        </div>
-    </main>
-
-    <SectionFooter/>
-
+            />
+          </div>
+        </main>
+        
+      <SectionSeparator />
+      <SectionFooter/>
+    
   </div>
 </template>
 

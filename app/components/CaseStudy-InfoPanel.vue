@@ -7,8 +7,8 @@ const props = defineProps<{
 
 const project = useProject(props.slug);
 
-const title = computed(() => project?.previewTitle ?? project?.company ?? "");
-const client = computed(() => project?.previewClient ?? project?.company ?? "");
+const title = computed(() => project?.previewTitle ?? project?.title ?? "");
+const company = computed(() => project?.previewClient ?? project?.company ?? "");
 const hasPreview = computed(() => Boolean(project?.previewIntro?.length));
 
 const panelRef = ref<HTMLElement | null>(null);
@@ -45,12 +45,18 @@ onUnmounted(() => {
     class="box-parent col-span-2 h-full"
   >
     <div class="sticky top-0">
-      <div class="flex flex-col w-full p-4">
-        <h1 class="info-reveal mb-2">{{ title }}</h1>
+      <div class="flex flex-col w-full p-8 gap-4">
+        
+        <div class="flex w-full justify-between">
+        <p class="info-reveal label-sm text-black/50">{{ company }}</p>
+        <NuxtLink to="/#work" class="info-reveal link-sm">Close ×</NuxtLink>
+      </div>
+
+        <p class="info-reveal text-[24px] leading-[32px]">{{ title }}</p>
         <p
           v-for="(paragraph, index) in project.previewIntro"
           :key="index"
-          class="info-reveal mb-4 body-sm text-black/75"
+          class="info-reveal body-sm text-black/75"
         >
           {{ paragraph }}
         </p>
@@ -59,82 +65,75 @@ onUnmounted(() => {
             Read the full case study →
           </NuxtLink>
         </span>
+        
+        
+      <div class="flex flex-col gap-2 py-4">
+
+        <div
+          class="info-reveal grid grid-cols-4 w-full"
+        >
+          <p class="col-span-1 w-fit label-sm text-black/50">Timeline</p>
+          <p class="col-span-3 w-fit body-sm text-black/75">{{ project.date }}</p>
+        </div>
+
+        <div
+          v-if="project.previewTeam?.length"
+          class="info-reveal grid grid-cols-4 w-full"
+        >
+          <p class="col-span-1 w-fit label-sm text-black/50">Team</p>
+          <p class="col-span-3 w-fit body-sm text-black/75">
+            <template v-for="(line, index) in project.previewTeam" :key="line">
+              <br v-if="index > 0" />
+              {{ line }}
+            </template>
+          </p>
+        </div>
+
+        <div
+          v-if="project.previewRole?.length"
+          class="info-reveal grid grid-cols-4 w-full"
+        >
+          <p class="col-span-1 w-fit label-sm text-black/50">Role</p>
+          <p class="col-span-3 w-fit body-sm text-black/75">
+            <template v-for="(line, index) in project.previewRole" :key="line">
+              <br v-if="index > 0" />
+              {{ line }}
+            </template>
+          </p>
+        </div>
+      
+        <div
+          v-if="project.previewScope?.length"
+          class="info-reveal grid grid-cols-4 w-full"
+        >
+          <p class="col-span-1 w-fit label-sm text-black/50">Scope</p>
+          <p class="col-span-3 w-fit body-sm text-black/75">
+            <template v-for="(line, index) in project.previewScope" :key="line">
+              <br v-if="index > 0" />
+              {{ line }}
+            </template>
+          </p>
+        </div>
+
+        <div
+          v-if="project.previewStack?.length"
+          class="info-reveal grid grid-cols-4 w-full"
+        >
+          <p class="col-span-1 w-fit label-sm text-black/50">Stack</p>
+          <p class="col-span-3 w-fit body-sm text-black/75">
+            <template v-for="(line, index) in project.previewStack" :key="line">
+              <br v-if="index > 0" />
+              {{ line }}
+            </template>
+          </p>
+        </div>
+
       </div>
 
-      <div
-        class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-t border-[#e0e0e0]"
-      >
-        <p class="col-span-1 w-fit label-sm text-black/50">Client</p>
-        <p class="col-span-3 w-fit body-sm text-black/75">{{ client }}</p>
       </div>
 
-      <div
-        v-if="project.previewTeam?.length"
-        class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]"
-      >
-        <p class="col-span-1 w-fit label-sm text-black/50">Team</p>
-        <p class="col-span-3 w-fit body-sm text-black/75">
-          <template v-for="(line, index) in project.previewTeam" :key="line">
-            <br v-if="index > 0" />
-            {{ line }}
-          </template>
-        </p>
-      </div>
-
-      <div
-        v-if="project.previewRole?.length"
-        class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]"
-      >
-        <p class="col-span-1 w-fit label-sm text-black/50">Role</p>
-        <p class="col-span-3 w-fit body-sm text-black/75">
-          <template v-for="(line, index) in project.previewRole" :key="line">
-            <br v-if="index > 0" />
-            {{ line }}
-          </template>
-        </p>
-      </div>
-
-      <div
-        v-if="project.previewScope?.length"
-        class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]"
-      >
-        <p class="col-span-1 w-fit label-sm text-black/50">Scope</p>
-        <p class="col-span-3 w-fit body-sm text-black/75">
-          <template v-for="(line, index) in project.previewScope" :key="line">
-            <br v-if="index > 0" />
-            {{ line }}
-          </template>
-        </p>
-      </div>
-
-      <div
-        v-if="project.previewStack?.length"
-        class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]"
-      >
-        <p class="col-span-1 w-fit label-sm text-black/50">Stack</p>
-        <p class="col-span-3 w-fit body-sm text-black/75">
-          <template v-for="(line, index) in project.previewStack" :key="line">
-            <br v-if="index > 0" />
-            {{ line }}
-          </template>
-        </p>
-      </div>
-
-      <div
-        class="info-reveal grid grid-cols-4 w-full p-4 py-2 border-b border-[#e0e0e0]"
-      >
-        <p class="col-span-1 w-fit label-sm text-black/50">Year</p>
-        <p class="col-span-3 w-fit body-sm text-black/75">{{ project.date }}</p>
-      </div>
-
-      <div class="flex flex-col w-full p-4">
-        <span class="info-reveal block w-fit">
-          <NuxtLink to="/#work" class="link-sm w-fit">
-            ← Back to home
-          </NuxtLink>
-        </span>
-      </div>
     </div>
+
   </div>
 </template>
 

@@ -48,9 +48,9 @@ useSeoMeta({
 
 <template>
   <!-- Full page -->
-  <div class="relative flex flex-col w-full p-0 md:p-4 shadow-main">
-
-    <main class="flex flex-col md:grid md:grid-cols-8 w-full">
+  <div class="relative flex flex-col w-full p-0 shadow-main">
+    <SectionSeparator />
+    <main class="flex flex-col md:grid md:grid-cols-6 md:px-8 w-full">
         <CaseStudyInfoPanel slug="template" />
         <!-- Content -->
         <div ref="contentSection" class="col-span-4 box-parent w-full">
@@ -102,9 +102,8 @@ useSeoMeta({
           />
         </div>
     </main>
-
+    <SectionSeparator />
     <SectionFooter/>
-
   </div>
 </template>
 
