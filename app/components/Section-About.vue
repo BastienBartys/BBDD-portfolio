@@ -127,7 +127,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 <template>
     <div class="flex flex-col w-full">
         <!-- Head -->
-        <div class="flex flex-col gap-2 px-8 py-4">
+        <div class="flex flex-col gap-2 px-8 py-4 md:items-center">
             <p class="text-[25px] leading-[32px] italic text-black">“Life is such as our thoughts make it.”</p>
             <p class="body-sm text-black/25">— Marcus Aurelius</p>
         </div>
