@@ -55,7 +55,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="root" class="flex flex-col gap-2 pt-2">
+  <div ref="root" class="flex flex-col gap-2">
     <p class="label-sm text-black/50">
       {{ $t("case_study_chat.follow_up") }}
     </p>
@@ -76,7 +76,7 @@ onUnmounted(() => {
         v-for="suggestion in suggestions"
         :key="suggestion"
         type="button"
-        class="suggestion-item flex w-full items-start gap-2 py-1 text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
+        class="suggestion-item flex w-full items-start text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
         :disabled="disabled"
         @click="emit('select', suggestion)"
       >

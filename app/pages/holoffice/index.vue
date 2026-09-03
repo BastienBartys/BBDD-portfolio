@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { separator } from '#build/ui';
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionFooter from '~/components/Section-Footer.vue';
@@ -50,59 +49,38 @@ useSeoMeta({
 <template>
   <!-- Full page -->
   <div class="relative flex flex-col w-full p-0 shadow-main">
-
-    <SectionSeparator />
-    <main class="flex flex-col md:grid md:grid-cols-6 md:px-8 w-full">
-      <CaseStudyInfoPanel slug="holoffice" />
-        <!-- Content -->
-        <div ref="contentSection" class="col-span-4 box-parent w-full">
-
-        <div class="content-reveal box-parent bg-body p-4">
-            <video class="aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
-              <source src="/videos/holoffice.mp4" type="video/mp4" />
-            </video>
-            <!-- Summary -->
-            <div id="details" class="grid grid-cols-2 auto-rows-min bg-bg p-4 gap-4 shadow-child">
-              <div class="flex flex-col gap-1 h-fit">
-                <p class="label-sm text-black/50">Role</p>
-                <p class="body-md text-black/75">Product Designer</p>
-              </div>
-              <div class="flex flex-col gap-1 h-fit">
-                <p class="label-sm text-black/50">Scope</p>
-                <p class="body-md text-black/75">UX/UI design</p>
-              </div>
-              <div class="col-span-2 flex flex-col gap-1 h-fit w-full">
-                <p class="label-sm text-black/50">Team</p>
-                <div class="flex gap-2 items-center">
-                  <p class="body-md text-black/75">1 CEO</p>
-                  <p class="body-sm text-black/25">|</p>
-                  <p class="body-md text-black/75">3 Engineers</p>
-                  <p class="body-sm text-black/25">|</p>
-                  <p class="body-md text-black/75">1 Designer (me)</p>
-                </div>
-              </div>
-            </div>
+    <div class="relative flex flex-col"> 
+      <SectionSeparator />
+      <main class="flex flex-col md:grid md:grid-cols-6 md:px-8 w-full">
+        <div class="relative col-span-2">
+          <CaseStudyInfoPanel slug="holoffice" />
+          <!-- AI -->
+          <div class="col-span-2 box-parent">
+            <CaseStudyChat
+              project="Holoffice"
+              project-slug="holoffice"
+              entry-animate
+              :entry-delay="1"
+              scroll-trigger
+              />
           </div>
-
-          <video class="content-reveal aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
-              <source src="/videos/holoffice.mp4" type="video/mp4" />
-            </video>
         </div>
 
-        <!-- AI -->
-        <div class="relative hidden md:block col-span-2 box-parent h-full min-h-0">
-          <CaseStudyChat
-            project="Holoffice"
-            project-slug="holoffice"
-            entry-animate
-            :entry-delay="1"
-            scroll-trigger
-            />
-          </div>
-        </main>
-        
-      <SectionSeparator />
-      <SectionFooter/>
+        <!-- Case Study Content -->
+        <div ref="contentSection" class="col-span-4 box-parent flex flex-col w-full h-fit p-8 gap-4">
+          <video class="content-reveal aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
+            <source src="/videos/holoffice.mp4" type="video/mp4" />
+          </video>
+          <video class="content-reveal aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
+            <source src="/videos/holoffice.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </main>
+          
+    <SectionSeparator class="fixed bottom-4 z-10" />
+  </div>
+
+  <SectionFooter/>
     
   </div>
 </template>

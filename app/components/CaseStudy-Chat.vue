@@ -140,15 +140,9 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="root" :data-entry-animate="entryAnimate || undefined" class="flex flex-col h-screen sticky top-0 min-h-0 bg-bg">
-    <div class="chat-reveal shrink-0 p-4 py-2 border-b border-[#e0e0e0] text-center">
-      <p class="title-md">
-        {{ $t("case_study_chat.title") }}
-        <span class="text-primary">*</span>
-      </p>
-    </div>
-
-    <div ref="messagesScroll" class="flex-1 min-h-0 overflow-y-auto p-4">
+  <div ref="root" :data-entry-animate="entryAnimate || undefined" class="flex flex-col px-8 py-4 gap-4">
+    <!-- Scrollable conversation area: messages, typing state, and inline follow-up suggestions. -->
+    <div ref="messagesScroll" class="flex-1 min-h-0 overflow-y-auto">
       <div v-if="chat.messages.length === 0" class="h-full" />
 
       <div v-else class="flex flex-col gap-4">
@@ -161,6 +155,7 @@ onUnmounted(() => {
           @complete="index === chat.messages.length - 1 ? onTypewriterComplete() : undefined"
         />
 
+        <!-- Temporary assistant typing bubble shown before a streamed reply has visible text. -->
         <div
           v-if="showLoadingBubble"
           class="flex flex-col gap-1 items-start message-enter"
@@ -185,29 +180,31 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <div class="sticky bottom-0 shrink-0 flex flex-col border-t border-[#e0e0e0]">
-      <div v-if="chat.messages.length === 0" class="chat-reveal flex p-4 py-2 border-b border-[#e0e0e0]">
-        <h3>{{ $t("case_study_chat.ask_more", { project: props.project }) }}</h3>
+    <!-- Sticky footer: empty-state prompts plus the input form that always stays accessible. -->
+    <div class="sticky bottom-0 shrink-0 flex flex-col gap-4">
+
+      <div class="flex flex-col gap-2">
+        <template v-if="chat.messages.length === 0">
+          <!-- Suggested starter questions for the empty chat state. -->
+          <button
+            v-for="(suggestion, index) in suggestionList"
+            :key="suggestion"
+            type="button"
+            class="chat-reveal flex w-full items-start gap-2 text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
+            :class="index < suggestionList.length - 1 ? '' : ''"
+            :disabled="isBusy"
+            @click="sendSuggestion(suggestion)"
+          >
+            <span class="text-black/40 shrink-0">↳</span>
+            <span>{{ suggestion }}</span>
+          </button>
+        </template>
       </div>
 
-      <template v-if="chat.messages.length === 0">
-        <button
-          v-for="(suggestion, index) in suggestionList"
-          :key="suggestion"
-          type="button"
-          class="chat-reveal flex w-full items-start gap-2 p-4 py-2 text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
-          :class="index < suggestionList.length - 1 ? 'border-b border-[#e0e0e0]' : ''"
-          :disabled="isBusy"
-          @click="sendSuggestion(suggestion)"
-        >
-          <span class="text-black/40 shrink-0">↳</span>
-          <span>{{ suggestion }}</span>
-        </button>
-      </template>
-
+      <!-- Persistent composer used to send free-form messages. -->
       <form
-        class="chat-reveal flex items-end gap-2 p-4 bg-[#F5F5F5]"
-        :class="chat.messages.length === 0 ? 'border-t border-[#e0e0e0]' : ''"
+        class="chat-reveal flex items-center gap-2 p-2 pl-4 bg-[#EBEBEB]"
+        :class="chat.messages.length === 0 ? '' : ''"
         @submit.prevent="sendMessage"
       >
         <textarea
@@ -215,16 +212,16 @@ onUnmounted(() => {
           v-model="messageInput"
           rows="1"
           :placeholder="$t('chat.placeholder')"
-          class="flex-1 min-h-[24px] max-h-32 resize-none bg-transparent body-sm text-black/75 placeholder:text-black/40 focus:outline-none"
+          class="flex-1 bg-transparent body-sm text-black/75 placeholder:text-black/40 focus:outline-none"
           @keydown.enter.exact.prevent="sendMessage"
         />
         <button
           type="submit"
-          class="shrink-0 flex items-center justify-center size-8 text-black/50 hover:text-black disabled:opacity-30 transition-colors"
+          class="resize-none flex items-center justify-center size-8 text-black/50 hover:text-black disabled:opacity-30 transition-colors"
           :disabled="!messageInput.trim() || isBusy"
           :aria-label="$t('case_study_chat.send')"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="size-4" stroke="currentColor" stroke-width="2">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="size-5" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
           </svg>
         </button>
