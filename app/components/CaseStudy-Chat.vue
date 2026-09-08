@@ -140,7 +140,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="root" :data-entry-animate="entryAnimate || undefined" class="flex flex-col px-8 py-4 gap-4">
+  <div ref="root" :data-entry-animate="entryAnimate || undefined" class="box-parent bg-bg flex flex-col px-8 py-4 gap-4 sticky bottom-12 z-10">
     <!-- Scrollable conversation area: messages, typing state, and inline follow-up suggestions. -->
     <div ref="messagesScroll" class="flex-1 min-h-0 overflow-y-auto">
       <div v-if="chat.messages.length === 0" class="h-full" />
@@ -181,7 +181,7 @@ onUnmounted(() => {
     </div>
 
     <!-- Sticky footer: empty-state prompts plus the input form that always stays accessible. -->
-    <div class="sticky bottom-0 shrink-0 flex flex-col gap-4">
+    <div class="shrink-0 flex flex-col gap-4">
 
       <div class="flex flex-col gap-2">
         <template v-if="chat.messages.length === 0">
@@ -201,9 +201,9 @@ onUnmounted(() => {
         </template>
       </div>
 
-      <!-- Persistent composer used to send free-form messages. -->
+      <!-- Textfield -->
       <form
-        class="chat-reveal flex items-center gap-2 p-2 pl-4 bg-[#EBEBEB]"
+        class="chat-reveal flex items-center gap-2 p-1 pl-4 bg-[#EBEBEB] rounded-sm shadow-button"
         :class="chat.messages.length === 0 ? '' : ''"
         @submit.prevent="sendMessage"
       >
@@ -212,16 +212,16 @@ onUnmounted(() => {
           v-model="messageInput"
           rows="1"
           :placeholder="$t('chat.placeholder')"
-          class="flex-1 bg-transparent body-sm text-black/75 placeholder:text-black/40 focus:outline-none"
+          class="resize-none my-1 flex-1 bg-transparent body-sm text-black/75 placeholder:text-black/40 focus:outline-none"
           @keydown.enter.exact.prevent="sendMessage"
         />
         <button
           type="submit"
-          class="resize-none flex items-center justify-center size-8 text-black/50 hover:text-black disabled:opacity-30 transition-colors"
+          class="flex items-center justify-center aspect-square w-10 mt-auto disabled:opacity-30 transition-colors"
           :disabled="!messageInput.trim() || isBusy"
           :aria-label="$t('case_study_chat.send')"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="size-5" stroke="currentColor" stroke-width="2">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="size-5 resize-none text-black/50" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
           </svg>
         </button>

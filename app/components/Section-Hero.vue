@@ -20,11 +20,11 @@ import ItemStar from './Item-Star.vue';
                     </div>
                 </div>
                 <div class="flex flex-col gap-4 body-sm text-black/75">
-                    <p>I'm a Design Engineer with a background<br>
-                        in art direction and entrepreneurship.</p>
-                        <p>I help teams transform complex<br>
-                        problems into clear digital products.</p>
+                    <p>I bridge product, design and technology<br>
+                        to turn complex problems into clear,<br>
+                        usable digital products.</p>
                 </div>
+                <p class="label-sm text-black/25"><span class="md:hidden">Product</span> Strategy · UX/UI · Prototyping · Product Development</p>
             </div>
             <!-- Gradient -->
             <div class="relative flex aspect-video w-full shadow-child  md:aspect-auto md:col-span-3 md:p-8">

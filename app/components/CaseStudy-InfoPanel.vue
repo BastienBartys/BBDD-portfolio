@@ -42,11 +42,8 @@ onUnmounted(() => {
   <div
     v-if="hasPreview && project"
     ref="panelRef"
-    class="box-parent col-span-2"
+    class="sticky top-8 z-5 box-parent grow flex flex-col w-full p-8 gap-4"
   >
-    <div class="sticky top-0">
-      <div class="flex flex-col w-full p-8 gap-4">
-        
         <div class="flex w-full justify-between">
         <p class="info-reveal label-sm text-black/50">{{ company }}</p>
         <NuxtLink to="/#work" class="info-reveal link-sm">Close ×</NuxtLink>
@@ -130,11 +127,7 @@ onUnmounted(() => {
 
       </div>
 
-      </div>
-
     </div>
-
-  </div>
 </template>
 
 <style scoped>

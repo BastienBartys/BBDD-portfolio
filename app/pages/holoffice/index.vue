@@ -48,22 +48,23 @@ useSeoMeta({
 
 <template>
   <!-- Full page -->
-  <div class="relative flex flex-col w-full p-0 shadow-main">
-    <div class="relative flex flex-col"> 
-      <SectionSeparator />
+  <div class="relative flex flex-col w-full p-0 shadow-main bg-body">
+
+    <div class="relative flex flex-col bg-bg"> 
+      <SectionSeparator class="sticky top-0 z-10" />
+
       <main class="flex flex-col md:grid md:grid-cols-6 md:px-8 w-full">
-        <div class="relative col-span-2">
+        
+        <!-- Infos and AI -->
+        <div class="col-span-2 box-parent flex flex-col h-full">
           <CaseStudyInfoPanel slug="holoffice" />
-          <!-- AI -->
-          <div class="col-span-2 box-parent">
-            <CaseStudyChat
+          <CaseStudyChat
               project="Holoffice"
               project-slug="holoffice"
               entry-animate
               :entry-delay="1"
               scroll-trigger
               />
-          </div>
         </div>
 
         <!-- Case Study Content -->
@@ -77,7 +78,7 @@ useSeoMeta({
         </div>
       </main>
           
-    <SectionSeparator class="fixed bottom-4 z-10" />
+    <SectionSeparator class="sticky bottom-0 z-10" />
   </div>
 
   <SectionFooter/>
