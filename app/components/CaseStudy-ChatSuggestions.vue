@@ -76,12 +76,12 @@ onUnmounted(() => {
         v-for="suggestion in suggestions"
         :key="suggestion"
         type="button"
-        class="suggestion-item flex w-full items-start text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
+        class="suggestion-item flex gap-2 body-sm text-black/50 hover:text-black/75 transition-colors disabled:opacity-25"
         :disabled="disabled"
         @click="emit('select', suggestion)"
       >
-        <span class="text-black/40 shrink-0">↳</span>
-        <span>{{ suggestion }}</span>
+        <span class="text-black/50">↳</span>
+        <p>{{ suggestion }}</p>
       </button>
     </template>
   </div>

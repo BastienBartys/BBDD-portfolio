@@ -42,7 +42,7 @@ onUnmounted(() => {
   <div
     v-if="hasPreview && project"
     ref="panelRef"
-    class="sticky top-8 z-5 box-parent grow flex flex-col w-full p-8 gap-4"
+    class="sticky top-8 z-5 grow flex flex-col w-full p-8 gap-4 shadow-child h-fit"
   >
         <div class="flex w-full justify-between">
         <p class="info-reveal label-sm text-black/50">{{ company }}</p>
@@ -57,14 +57,14 @@ onUnmounted(() => {
         >
           {{ paragraph }}
         </p>
-        <span v-if="project.previewCaseStudyLink" class="info-reveal block w-fit">
+        <!-- <span v-if="project.previewCaseStudyLink" class="info-reveal block w-fit">
           <NuxtLink :to="project.previewCaseStudyLink" class="link-sm w-fit">
             Read the full case study →
           </NuxtLink>
-        </span>
+        </span> -->
         
         
-      <div class="flex flex-col gap-2 py-4">
+      <div class="flex flex-col gap-2 pt-4">
 
         <div
           class="info-reveal grid grid-cols-4 w-full"

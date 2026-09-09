@@ -140,7 +140,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="root" :data-entry-animate="entryAnimate || undefined" class="box-parent bg-bg flex flex-col px-8 py-4 gap-4 sticky bottom-12 z-10">
+  <div ref="root" :data-entry-animate="entryAnimate || undefined" class="md:sticky bottom-8 z-10 bg-bg flex flex-col h-fit px-8 py-4 gap-4 shadow-child">
     <!-- Scrollable conversation area: messages, typing state, and inline follow-up suggestions. -->
     <div ref="messagesScroll" class="flex-1 min-h-0 overflow-y-auto">
       <div v-if="chat.messages.length === 0" class="h-full" />

@@ -56,7 +56,7 @@ useSeoMeta({
       <main class="flex flex-col md:grid md:grid-cols-6 md:px-8 w-full">
         
         <!-- Infos and AI -->
-        <div class="col-span-2 box-parent flex flex-col h-full">
+        <div class="col-span-2 flex flex-col shadow-child h-full">
           <CaseStudyInfoPanel slug="holoffice" />
           <CaseStudyChat
               project="Holoffice"
