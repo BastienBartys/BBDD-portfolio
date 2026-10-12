@@ -16,13 +16,12 @@ import ItemStar from './Item-Star.vue';
                     </div>
                     <div class="flex flex-col">
                         <p class="title-md text-black/75">Bastien Bartys</p>
-                        <p class="body-sm text-black/25">Design Engineer</p>
+                        <p class="body-sm text-black/25">Product Owner</p>
                     </div>
                 </div>
                 <div class="flex flex-col gap-4 body-sm text-black/75">
-                    <p>I bridge product, design and technology<br>
-                        to turn complex problems into clear,<br>
-                        usable digital products.</p>
+                    <p>I transform user needs into delivered products:<br>
+                        research, prioritization, specifications, and prototypes.</p>
                 </div>
                 <p class="label-sm text-black/25"><span class="md:hidden">Product</span> Strategy · UX/UI · Prototyping · Product Development</p>
             </div>
