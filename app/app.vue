@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
 const title = 'Bastien Bartys'
-const description = 'Portfolio of a thinker who designs & builds solutions that matter.'
+const description = 'Product Owner designing & building solutions that matter.'
 const url = 'https://bastienbartys.com'
 const image = `${url}/images/og-image.jpg`
 const color = `#363430`

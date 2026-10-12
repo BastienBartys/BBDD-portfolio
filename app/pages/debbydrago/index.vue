@@ -41,8 +41,8 @@ onUnmounted(() => {
 })
 
 useSeoMeta({
-  title: 'Holoffice Case Study · 2022–2025',
-  description: 'Redefining the meaning of remote work',
+  title: 'Debby-Drago Case Study · 2022–Present',
+  description: 'Crafting an Artist’s E-Commerce',
 })
 </script>
 

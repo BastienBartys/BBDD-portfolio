@@ -42,7 +42,7 @@ onUnmounted(() => {
 
 useSeoMeta({
   title: 'Sève Case Study · 2022–2023',
-  description: 'Short project tagline or one-line summary goes here.',
+  description: 'Simplifying Fashion Project Management',
 })
 </script>
 

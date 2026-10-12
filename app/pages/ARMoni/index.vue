@@ -41,8 +41,8 @@ onUnmounted(() => {
 })
 
 useSeoMeta({
-  title: 'Holoffice Case Study · 2022–2025',
-  description: 'Redefining the meaning of remote work',
+  title: 'ARMoni Case Study · 2024–2025',
+  description: 'Designing Faster Emergency Decisions',
 })
 </script>
 

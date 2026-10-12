@@ -74,6 +74,7 @@ export const projects: EntryProject[] = [
     previewScope: ["Owned branding and UX design for Holoffice"],
     previewStack: [
       "Holoffice", 
+      "Jira", 
       "Figma", 
       "Wordpress", 
       "After Effect", 
