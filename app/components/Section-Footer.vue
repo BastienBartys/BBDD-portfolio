@@ -53,7 +53,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleGlobalSpace))
           <img src="/icons/logo.svg" class="size-[24px] opacity-75 hover:opacity-100"/>
           <p class="text-[18px] leading-[24px] text-black/75">BARTYS Bastien</p>
           <p class="hidden md:block body-sm select-none text-black/25">|</p>
-          <p class="hidden md:block body-sm text-black/75">Design Engineer</p>
+          <p class="hidden md:block body-sm text-black/75">Product Owner</p>
         </NuxtLink>
       </div>
 
