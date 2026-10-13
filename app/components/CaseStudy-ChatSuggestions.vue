@@ -78,6 +78,7 @@ onUnmounted(() => {
         type="button"
         class="suggestion-item flex gap-2 body-sm text-black/50 hover:text-black/75 transition-colors disabled:opacity-25"
         :disabled="disabled"
+        @mousedown.prevent
         @click="emit('select', suggestion)"
       >
         <span class="text-black/50">↳</span>

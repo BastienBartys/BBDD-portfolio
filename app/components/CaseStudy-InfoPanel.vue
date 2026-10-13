@@ -11,6 +11,10 @@ const title = computed(() => project?.previewTitle ?? project?.title ?? "");
 const company = computed(() => project?.previewClient ?? project?.company ?? "");
 const hasPreview = computed(() => Boolean(project?.previewIntro?.length));
 
+// While the chat is in mobile focused mode, only the header (company, close, title) stays visible.
+const layout = useCaseStudyChatLayout();
+const compact = computed(() => layout?.expanded.value ?? false);
+
 const panelRef = ref<HTMLElement | null>(null);
 let ctx: gsap.Context | null = null;
 
@@ -43,6 +47,7 @@ onUnmounted(() => {
     v-if="hasPreview && project"
     ref="panelRef"
     class="sticky top-8 z-5 grow flex flex-col w-full p-8 gap-4 shadow-child h-fit"
+    :class="compact ? 'panel-compact' : ''"
   >
         <div class="flex w-full justify-between">
         <p class="info-reveal label-sm text-black/50">{{ company }}</p>
@@ -54,6 +59,7 @@ onUnmounted(() => {
           v-for="(paragraph, index) in project.previewIntro"
           :key="index"
           class="info-reveal body-sm text-black/75"
+          :class="compact ? 'hidden' : ''"
         >
           {{ paragraph }}
         </p>
@@ -64,7 +70,7 @@ onUnmounted(() => {
         </span> -->
         
         
-      <div class="flex flex-col gap-2 pt-4">
+      <div class="flex flex-col gap-2 pt-4" :class="compact ? 'hidden' : ''">
 
         <div
           class="info-reveal grid grid-cols-4 w-full"
@@ -131,6 +137,12 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* Don't take the chat's space when the sidebar fills the viewport. */
+.panel-compact {
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
 .info-reveal {
   opacity: 0;
   transform: translateY(20px);

@@ -48,6 +48,48 @@ const showInlineSuggestions = computed(() => {
 
 const inlineSuggestions = computed(() => suggestionList.value)
 
+const hasSuggestionsBlock = computed(() => {
+  return showInlineSuggestions.value && (isLoadingSuggestions.value || inlineSuggestions.value.length > 0)
+})
+
+// Mobile "focused" mode: while the textfield is active with an ongoing chat, the sidebar
+// grows to the viewport and the message list becomes the scrollable area.
+const MOBILE_QUERY = "(width < 48rem)" // below Tailwind `md`
+const layout = useCaseStudyChatLayout()
+const isInputFocused = ref(false)
+const isExpanded = computed(() => isInputFocused.value && chat.messages.length > 0)
+
+function onInputFocus() {
+  isInputFocused.value = window.matchMedia(MOBILE_QUERY).matches
+}
+
+function onInputBlur() {
+  isInputFocused.value = false
+}
+
+watch(isExpanded, (value) => {
+  layout?.setExpanded(value)
+  if (value) scrollToBottom(false)
+  // The sidebar height change moves everything below it without a scroll event.
+  nextTick(() => ScrollTrigger.refresh())
+})
+
+// In focused mode the message list is a real scroll container: keep it pinned to the latest
+// message when content grows after the fact (e.g. the final markdown render of a reply).
+const messagesContent = ref<HTMLElement | null>(null)
+let contentObserver: ResizeObserver | null = null
+
+onMounted(() => {
+  if (typeof ResizeObserver === 'undefined') return
+  contentObserver = new ResizeObserver(() => {
+    if (isExpanded.value) scrollToBottom(false)
+  })
+  watch(messagesContent, (el, previous) => {
+    if (previous) contentObserver?.unobserve(previous)
+    if (el) contentObserver?.observe(el)
+  }, { immediate: true })
+})
+
 function scrollToBottom(smooth = true) {
   nextTick(() => {
     const container = messagesScroll.value
@@ -136,16 +178,23 @@ onMounted(async () => {
 
 onUnmounted(() => {
   ctx?.revert()
+  contentObserver?.disconnect()
+  layout?.setExpanded(false)
 })
 </script>
 
 <template>
-  <div ref="root" :data-entry-animate="entryAnimate || undefined" class="md:sticky bottom-8 z-10 bg-bg flex flex-col h-fit px-8 py-4 gap-4 shadow-child">
+  <div
+    ref="root"
+    :data-entry-animate="entryAnimate || undefined"
+    class="md:sticky bottom-8 z-10 bg-bg flex flex-col h-fit px-8 py-4 gap-4 shadow-child"
+    :class="isExpanded ? 'flex-1 min-h-0' : ''"
+  >
     <!-- Scrollable conversation area: messages, typing state, and inline follow-up suggestions. -->
     <div ref="messagesScroll" class="flex-1 min-h-0 overflow-y-auto">
       <div v-if="chat.messages.length === 0" class="h-full" />
 
-      <div v-else class="flex flex-col gap-4">
+      <div v-else ref="messagesContent" class="flex flex-col gap-4">
         <CaseStudyChatMessage
           v-for="(message, index) in chat.messages"
           :key="message.id"
@@ -170,8 +219,9 @@ onUnmounted(() => {
           </div>
         </div>
 
+        <!-- Follow-ups sit inline after the last message, except in focused mode where they pin above the textfield. -->
         <CaseStudyChatSuggestions
-          v-if="showInlineSuggestions && (isLoadingSuggestions || inlineSuggestions.length > 0)"
+          v-if="hasSuggestionsBlock && !isExpanded"
           :suggestions="inlineSuggestions"
           :loading="isLoadingSuggestions"
           :disabled="isBusy"
@@ -182,6 +232,14 @@ onUnmounted(() => {
 
     <!-- Sticky footer: empty-state prompts plus the input form that always stays accessible. -->
     <div class="shrink-0 flex flex-col gap-4">
+
+      <CaseStudyChatSuggestions
+        v-if="hasSuggestionsBlock && isExpanded"
+        :suggestions="inlineSuggestions"
+        :loading="isLoadingSuggestions"
+        :disabled="isBusy"
+        @select="sendSuggestion"
+      />
 
       <div class="flex flex-col gap-2">
         <template v-if="chat.messages.length === 0">
@@ -214,12 +272,16 @@ onUnmounted(() => {
           :placeholder="$t('chat.placeholder')"
           class="resize-none my-1 flex-1 bg-transparent body-sm text-black/75 placeholder:text-black/40 focus:outline-none"
           @keydown.enter.exact.prevent="sendMessage"
+          @focus="onInputFocus"
+          @blur="onInputBlur"
         />
+        <!-- mousedown.prevent keeps the textfield focused (and the keyboard up) when sending. -->
         <button
           type="submit"
           class="flex items-center justify-center aspect-square w-10 mt-auto disabled:opacity-30 transition-colors"
           :disabled="!messageInput.trim() || isBusy"
           :aria-label="$t('case_study_chat.send')"
+          @mousedown.prevent
         >
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="size-5 resize-none text-black/50" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />

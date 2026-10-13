@@ -56,7 +56,7 @@ useSeoMeta({
       <main class="flex flex-col md:grid md:grid-cols-6 md:px-8 w-full">
         
         <!-- Infos and AI -->
-        <div class="col-span-2 flex flex-col shadow-child h-full">
+        <CaseStudySidebar>
           <CaseStudyInfoPanel slug="seve" />
           <CaseStudyChat
               project="Sève"
@@ -65,7 +65,7 @@ useSeoMeta({
               :entry-delay="1"
               scroll-trigger
               />
-        </div>
+        </CaseStudySidebar>
 
         <!-- Case Study Content -->
         <div ref="contentSection" class="col-span-4 box-parent flex flex-col w-full h-fit p-8 gap-4">
