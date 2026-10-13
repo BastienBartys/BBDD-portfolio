@@ -75,7 +75,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleGlobalSpace))
             <p class="label-sm select-none text-black/25">|</p>
             <a href="https://linkedin.com/in/bb-dd" target="_blank" rel="noopener noreferrer" class="link-sm">linkedin</a>
             <p class="label-sm select-none text-black/25">|</p>
-            <a href="/cv-en.pdf" download="2026_04_cv_bartys_bastien_en.pdf" class="link-sm">download my cv</a>
+            <a href="/CV-BARTYS-BASTIEN-fr.pdf" download="CV-BARTYS-BASTIEN.pdf" class="link-sm">download my cv</a>
         </div>
     </div>
 </template>
