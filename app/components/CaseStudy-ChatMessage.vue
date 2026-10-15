@@ -34,13 +34,15 @@ watch([isComplete, () => props.isStreaming], ([complete, streaming]) => {
     class="flex flex-col gap-1 message-enter"
     :class="message.role === 'user' ? 'items-end' : 'items-start'"
   >
-    <p class="label-sm text-black/50">
-      {{ message.role === "user" ? $t("case_study_chat.you") : $t("case_study_chat.clone") }}
+    <p v-if="message.role !== 'user'" class="label-sm text-black/50">
+      {{ $t("case_study_chat.clone") }}
     </p>
 
     <div
-      class="body-sm text-black/75"
-      :class="message.role === 'user' ? 'text-right' : 'text-left'"
+      class="body-sm"
+      :class="message.role === 'user'
+        ? 'max-w-[85%] px-4 py-2 rounded-full bg-black/10 italic text-black/50'
+        : 'text-left text-black/75'"
     >
       <template v-if="message.role === 'user' || !shouldAnimate || isComplete">
         <MDC :value="fullText" :cache-key="message.id" unwrap="p" />

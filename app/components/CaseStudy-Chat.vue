@@ -52,12 +52,12 @@ const hasSuggestionsBlock = computed(() => {
   return showInlineSuggestions.value && (isLoadingSuggestions.value || inlineSuggestions.value.length > 0)
 })
 
-// Mobile "focused" mode: while the textfield is active with an ongoing chat, the sidebar
-// grows to the viewport and the message list becomes the scrollable area.
+// Mobile "focused" mode: while the textfield is active, the sidebar becomes a fixed layer over
+// the page and the message list becomes the only scrollable area.
 const MOBILE_QUERY = "(width < 48rem)" // below Tailwind `md`
 const layout = useCaseStudyChatLayout()
 const isInputFocused = ref(false)
-const isExpanded = computed(() => isInputFocused.value && chat.messages.length > 0)
+const isExpanded = computed(() => isInputFocused.value)
 
 function onInputFocus() {
   isInputFocused.value = window.matchMedia(MOBILE_QUERY).matches
@@ -70,8 +70,6 @@ function onInputBlur() {
 watch(isExpanded, (value) => {
   layout?.setExpanded(value)
   if (value) scrollToBottom(false)
-  // The sidebar height change moves everything below it without a scroll event.
-  nextTick(() => ScrollTrigger.refresh())
 })
 
 // In focused mode the message list is a real scroll container: keep it pinned to the latest
@@ -191,7 +189,7 @@ onUnmounted(() => {
     :class="isExpanded ? 'flex-1 min-h-0' : ''"
   >
     <!-- Scrollable conversation area: messages, typing state, and inline follow-up suggestions. -->
-    <div ref="messagesScroll" class="flex-1 min-h-0 overflow-y-auto">
+    <div ref="messagesScroll" data-chat-scroll class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
       <div v-if="chat.messages.length === 0" class="h-full" />
 
       <div v-else ref="messagesContent" class="flex flex-col gap-4">
@@ -251,6 +249,7 @@ onUnmounted(() => {
             class="chat-reveal flex w-full items-start gap-2 text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
             :class="index < suggestionList.length - 1 ? '' : ''"
             :disabled="isBusy"
+            @mousedown.prevent
             @click="sendSuggestion(suggestion)"
           >
             <span class="text-black/40 shrink-0">↳</span>
@@ -332,5 +331,13 @@ textarea {
 
 textarea::-webkit-scrollbar {
   display: none;
+}
+
+/* iOS zooms into fields under 16px on focus, which breaks the fixed chat layer. */
+@media (width < 48rem) {
+  textarea {
+    font-size: 16px;
+    line-height: 20px;
+  }
 }
 </style>
