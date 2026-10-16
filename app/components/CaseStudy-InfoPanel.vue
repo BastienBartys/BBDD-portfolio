@@ -55,6 +55,7 @@ onUnmounted(() => {
   <div
     v-if="hasPreview && project"
     ref="panelRef"
+    data-info-panel
     class="z-5 grow flex flex-col w-full shadow-child h-fit"
     :class="[
       revealed ? 'is-revealed' : '',
@@ -62,7 +63,6 @@ onUnmounted(() => {
     ]"
   >
     <div
-      data-flip-id="chat-eyebrow"
       class="flex w-full justify-between overflow-hidden"
       :class="compact ? 'h-0 opacity-0 pointer-events-none' : ''"
     >
@@ -72,7 +72,7 @@ onUnmounted(() => {
 
     <p class="info-reveal">
       <span
-        data-flip-id="chat-title"
+        data-shared="title"
         class="inline-block"
         :class="compact ? 'text-[20px] leading-[24px]' : 'text-[24px] leading-[32px]'"
       >
@@ -81,7 +81,6 @@ onUnmounted(() => {
     </p>
 
     <div
-      data-flip-id="chat-details"
       class="flex flex-col gap-4 overflow-hidden"
       :class="compact ? 'h-0 opacity-0 pointer-events-none' : ''"
     >

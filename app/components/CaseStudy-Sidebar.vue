@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import gsap from "gsap";
-import { Flip } from "gsap/Flip";
-
-gsap.registerPlugin(Flip);
 
 // A visual viewport this much shorter than the layout viewport means the on-screen keyboard is open.
 const KEYBOARD_THRESHOLD = 120;
@@ -66,72 +63,93 @@ function close() {
   layerRect.value = null;
 }
 
-const FLIP_SELECTOR = "[data-flip-id]";
-const FLIP_PROPS = "fontSize,lineHeight,opacity";
-const FLIP_DURATION = 0.62;
+const SHARED_SELECTOR = "[data-shared]";
 
-let flipTween: gsap.core.Timeline | gsap.core.Tween | null = null;
+type SharedSnapshot = {
+  rect: DOMRect;
+};
+
+let moveGeneration = 0;
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function captureFlipState() {
+function captureShared() {
   if (!root.value || prefersReducedMotion()) return null;
-  const targets = root.value.querySelectorAll(FLIP_SELECTOR);
-  if (!targets.length) return null;
-  flipTween?.kill();
-  return Flip.getState(targets, { props: FLIP_PROPS });
+  const snapshots = new Map<string, SharedSnapshot>();
+  root.value.querySelectorAll<HTMLElement>(SHARED_SELECTOR).forEach((el) => {
+    const id = el.dataset.shared;
+    if (!id) return;
+    snapshots.set(id, { rect: el.getBoundingClientRect() });
+  });
+  return snapshots.size ? snapshots : null;
 }
 
-function playFlip(state: Flip.FlipState) {
+// Applied in the same frame as the new layout, so the shared pieces never appear at their
+// destination and then jump.
+function playSharedMove(before: Map<string, SharedSnapshot>) {
   if (!root.value) return;
+  const generation = ++moveGeneration;
+  const panel = root.value.querySelector<HTMLElement>("[data-info-panel]");
+  // The panel sits under the chat. Lift it so the title can cross that boundary while it moves.
+  if (panel) panel.style.zIndex = "30";
 
-  flipTween = Flip.from(state, {
-    targets: root.value.querySelectorAll(FLIP_SELECTOR),
-    duration: FLIP_DURATION,
-    ease: "power3.inOut",
-    nested: true,
-    prune: true,
-    absoluteOnLeave: true,
-    onEnter(elements) {
-      gsap.fromTo(
-        elements,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.35, ease: "power2.out" },
-      );
-    },
-    onLeave(elements) {
-      gsap.to(elements, {
-        opacity: 0,
-        y: -12,
-        duration: 0.3,
-        ease: "power2.in",
-      });
-    },
+  const releasePanel = () => {
+    if (generation !== moveGeneration) return;
+    if (panel) panel.style.zIndex = "";
+  };
+
+  let pending = 0;
+
+  root.value.querySelectorAll<HTMLElement>(SHARED_SELECTOR).forEach((el) => {
+    const id = el.dataset.shared;
+    const previous = id ? before.get(id) : undefined;
+    if (!previous) return;
+
+    const next = el.getBoundingClientRect();
+    const dx = previous.rect.left - next.left;
+    const dy = previous.rect.top - next.top;
+    if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+
+    pending += 1;
+    gsap.killTweensOf(el);
+    gsap.fromTo(
+      el,
+      { x: dx, y: dy },
+      {
+        x: 0,
+        y: 0,
+        duration: 0.45,
+        ease: "power2.inOut",
+        overwrite: "auto",
+        onComplete: () => {
+          if (generation !== moveGeneration) return;
+          gsap.set(el, { clearProps: "transform" });
+          pending -= 1;
+          if (pending === 0) releasePanel();
+        },
+      },
+    );
   });
+
+  if (pending === 0) releasePanel();
 }
 
-function afterLayout(callback: () => void) {
-  nextTick(() => {
-    requestAnimationFrame(() => requestAnimationFrame(callback));
-  });
-}
-
-// `sync` so the state is captured before Vue patches the DOM for the new mode.
+// `sync` so positions are read before Vue patches the DOM for the new mode.
 watch(
   expanded,
   (value) => {
-    const state = captureFlipState();
+    const before = captureShared();
     if (value) open();
     else close();
-    if (state) afterLayout(() => playFlip(state));
+    if (before) nextTick(() => playSharedMove(before));
   },
   { flush: "sync" },
 );
 
 onUnmounted(() => {
-  flipTween?.kill();
+  moveGeneration += 1;
   close();
 });
 
@@ -150,7 +168,6 @@ const layerStyle = computed(() => {
   <div ref="root" class="col-span-2 flex flex-col shadow-child h-full" :style="rootStyle">
     <div
       ref="layer"
-      data-flip-id="chat-shell"
       class="flex flex-col grow"
       :class="expanded ? 'chat-layer fixed inset-x-0 z-50 bg-bg overflow-hidden overscroll-none' : ''"
       :style="layerStyle"

@@ -67,15 +67,17 @@ function onInputBlur() {
   isInputFocused.value = false
 }
 
-// The suggestions remount when they move between the scroll area and the footer; their entry
-// stagger is skipped meanwhile so the sidebar's Flip reads as one element moving.
+// The suggestions remount when they move between the scroll area and the footer.
+// Skip their own entrance while the shared move is playing.
 const isSwitchingLayout = ref(false)
+const entered = ref(!props.entryAnimate)
 let switchTimer: ReturnType<typeof setTimeout> | undefined
 
 watch(isExpanded, (value) => {
+  entered.value = true
   isSwitchingLayout.value = true
   clearTimeout(switchTimer)
-  switchTimer = setTimeout(() => (isSwitchingLayout.value = false), 700)
+  switchTimer = setTimeout(() => (isSwitchingLayout.value = false), 500)
 
   layout?.setExpanded(value)
   if (value) scrollToBottom(false)
@@ -179,6 +181,9 @@ onMounted(async () => {
         start: 'top 85%',
         once: true,
       } : undefined,
+      onComplete: () => {
+        entered.value = true
+      },
     })
   }, root.value)
 })
@@ -195,8 +200,8 @@ onUnmounted(() => {
   <div
     ref="root"
     :data-entry-animate="entryAnimate || undefined"
+    :class="[isExpanded ? 'flex-1 min-h-0' : '', entered ? 'is-entered' : '']"
     class="md:sticky bottom-8 z-10 bg-bg flex flex-col h-fit px-8 py-4 gap-4 shadow-child"
-    :class="isExpanded ? 'flex-1 min-h-0' : ''"
   >
     <!-- Scrollable conversation area: messages, typing state, and inline follow-up suggestions. -->
     <div ref="messagesScroll" data-chat-scroll class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
@@ -230,7 +235,7 @@ onUnmounted(() => {
         <!-- Follow-ups sit inline after the last message, except in focused mode where they pin above the textfield. -->
         <CaseStudyChatSuggestions
           v-if="hasSuggestionsBlock && !isExpanded"
-          data-flip-id="chat-suggestions"
+          data-shared="suggestions"
           :suggestions="inlineSuggestions"
           :loading="isLoadingSuggestions"
           :disabled="isBusy"
@@ -245,7 +250,7 @@ onUnmounted(() => {
 
       <CaseStudyChatSuggestions
         v-if="hasSuggestionsBlock && isExpanded"
-        data-flip-id="chat-suggestions"
+        data-shared="suggestions"
         :suggestions="inlineSuggestions"
         :loading="isLoadingSuggestions"
         :disabled="isBusy"
@@ -255,7 +260,7 @@ onUnmounted(() => {
 
       <div
         class="flex flex-col gap-2"
-        :data-flip-id="chat.messages.length === 0 ? 'chat-suggestions' : undefined"
+        :data-shared="chat.messages.length === 0 ? 'suggestions' : undefined"
       >
         <template v-if="chat.messages.length === 0">
           <!-- Suggested starter questions for the empty chat state. -->
@@ -277,7 +282,7 @@ onUnmounted(() => {
 
       <!-- Textfield -->
       <form
-        data-flip-id="chat-input"
+        data-shared="input"
         class="chat-reveal flex items-center gap-2 p-1 pl-4 bg-[#EBEBEB] rounded-sm shadow-button"
         :class="chat.messages.length === 0 ? '' : ''"
         @submit.prevent="sendMessage"
@@ -310,7 +315,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-[data-entry-animate] .chat-reveal {
+[data-entry-animate]:not(.is-entered) .chat-reveal {
   opacity: 0;
   transform: translateX(-20px);
 }
@@ -332,7 +337,7 @@ onUnmounted(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-entry-animate] .chat-reveal {
+  [data-entry-animate]:not(.is-entered) .chat-reveal {
     opacity: 1;
     transform: none;
   }
