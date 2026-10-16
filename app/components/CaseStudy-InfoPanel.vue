@@ -11,7 +11,7 @@ const title = computed(() => project?.previewTitle ?? project?.title ?? "");
 const company = computed(() => project?.previewClient ?? project?.company ?? "");
 const hasPreview = computed(() => Boolean(project?.previewIntro?.length));
 
-// While the chat is in mobile focused mode, only the header (company, close, title) stays visible.
+// While the chat is in mobile focused mode, only the title stays visible.
 const layout = useCaseStudyChatLayout();
 const compact = computed(() => layout?.expanded.value ?? false);
 
@@ -49,12 +49,17 @@ onUnmounted(() => {
     class="sticky top-8 z-5 grow flex flex-col w-full p-8 gap-4 shadow-child h-fit"
     :class="compact ? 'panel-compact' : ''"
   >
-        <div class="flex w-full justify-between">
+        <div class="flex w-full justify-between" :class="compact ? 'hidden' : ''">
         <p class="info-reveal label-sm text-black/50">{{ company }}</p>
         <NuxtLink to="/#work" class="info-reveal link-sm">Close ×</NuxtLink>
       </div>
 
-        <p class="info-reveal text-[24px] leading-[32px]">{{ title }}</p>
+        <p
+          class="info-reveal"
+          :class="compact ? 'text-[20px] leading-[24px]' : 'text-[24px] leading-[32px]'"
+        >
+          {{ title }}
+        </p>
         <p
           v-for="(paragraph, index) in project.previewIntro"
           :key="index"
