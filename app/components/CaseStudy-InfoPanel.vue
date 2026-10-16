@@ -46,8 +46,8 @@ onUnmounted(() => {
   <div
     v-if="hasPreview && project"
     ref="panelRef"
-    class="sticky top-8 z-5 grow flex flex-col w-full p-8 gap-4 shadow-child h-fit"
-    :class="compact ? 'panel-compact' : ''"
+    class="sticky top-8 z-5 grow flex flex-col w-full gap-4 shadow-child h-fit"
+    :class="compact ? 'panel-compact items-center text-center px-8 py-4' : 'p-8'"
   >
         <div class="flex w-full justify-between" :class="compact ? 'hidden' : ''">
         <p class="info-reveal label-sm text-black/50">{{ company }}</p>

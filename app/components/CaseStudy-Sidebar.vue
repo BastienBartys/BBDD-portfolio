@@ -81,9 +81,7 @@ const layerStyle = computed(() => {
       :class="expanded ? 'chat-layer fixed inset-x-0 z-50 bg-bg overflow-hidden overscroll-none' : ''"
       :style="layerStyle"
     >
-      <SectionSeparator v-if="expanded" class="shrink-0" />
       <slot />
-      <SectionSeparator v-if="expanded" class="shrink-0" />
     </div>
   </div>
 </template>

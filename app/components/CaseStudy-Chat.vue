@@ -332,12 +332,4 @@ textarea {
 textarea::-webkit-scrollbar {
   display: none;
 }
-
-/* iOS zooms into fields under 16px on focus, which breaks the fixed chat layer. */
-@media (width < 48rem) {
-  textarea {
-    font-size: 16px;
-    line-height: 20px;
-  }
-}
 </style>
