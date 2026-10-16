@@ -46,12 +46,15 @@ function open() {
   setPageLocked(true);
   window.visualViewport?.addEventListener("resize", updateLayerRect);
   window.visualViewport?.addEventListener("scroll", updateLayerRect);
+  // Chrome's bottom address bar collapses above the keyboard without a visualViewport resize.
+  window.addEventListener("resize", updateLayerRect);
   nextTick(() => layer.value?.addEventListener("touchmove", onTouchMove, { passive: false }));
 }
 
 function close() {
   window.visualViewport?.removeEventListener("resize", updateLayerRect);
   window.visualViewport?.removeEventListener("scroll", updateLayerRect);
+  window.removeEventListener("resize", updateLayerRect);
   layer.value?.removeEventListener("touchmove", onTouchMove);
   setPageLocked(false);
   placeholderHeight.value = null;
