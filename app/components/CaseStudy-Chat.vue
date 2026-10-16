@@ -67,7 +67,16 @@ function onInputBlur() {
   isInputFocused.value = false
 }
 
+// The suggestions remount when they move between the scroll area and the footer; their entry
+// stagger is skipped meanwhile so the sidebar's Flip reads as one element moving.
+const isSwitchingLayout = ref(false)
+let switchTimer: ReturnType<typeof setTimeout> | undefined
+
 watch(isExpanded, (value) => {
+  isSwitchingLayout.value = true
+  clearTimeout(switchTimer)
+  switchTimer = setTimeout(() => (isSwitchingLayout.value = false), 700)
+
   layout?.setExpanded(value)
   if (value) scrollToBottom(false)
 })
@@ -177,6 +186,7 @@ onMounted(async () => {
 onUnmounted(() => {
   ctx?.revert()
   contentObserver?.disconnect()
+  clearTimeout(switchTimer)
   layout?.setExpanded(false)
 })
 </script>
@@ -220,9 +230,11 @@ onUnmounted(() => {
         <!-- Follow-ups sit inline after the last message, except in focused mode where they pin above the textfield. -->
         <CaseStudyChatSuggestions
           v-if="hasSuggestionsBlock && !isExpanded"
+          data-flip-id="chat-suggestions"
           :suggestions="inlineSuggestions"
           :loading="isLoadingSuggestions"
           :disabled="isBusy"
+          :skip-enter="isSwitchingLayout"
           @select="sendSuggestion"
         />
       </div>
@@ -233,13 +245,18 @@ onUnmounted(() => {
 
       <CaseStudyChatSuggestions
         v-if="hasSuggestionsBlock && isExpanded"
+        data-flip-id="chat-suggestions"
         :suggestions="inlineSuggestions"
         :loading="isLoadingSuggestions"
         :disabled="isBusy"
+        :skip-enter="isSwitchingLayout"
         @select="sendSuggestion"
       />
 
-      <div class="flex flex-col gap-2">
+      <div
+        class="flex flex-col gap-2"
+        :data-flip-id="chat.messages.length === 0 ? 'chat-suggestions' : undefined"
+      >
         <template v-if="chat.messages.length === 0">
           <!-- Suggested starter questions for the empty chat state. -->
           <button
@@ -260,6 +277,7 @@ onUnmounted(() => {
 
       <!-- Textfield -->
       <form
+        data-flip-id="chat-input"
         class="chat-reveal flex items-center gap-2 p-1 pl-4 bg-[#EBEBEB] rounded-sm shadow-button"
         :class="chat.messages.length === 0 ? '' : ''"
         @submit.prevent="sendMessage"

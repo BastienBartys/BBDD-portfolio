@@ -16,10 +16,14 @@ const layout = useCaseStudyChatLayout();
 const compact = computed(() => layout?.expanded.value ?? false);
 
 const panelRef = ref<HTMLElement | null>(null);
+const revealed = ref(false);
 let ctx: gsap.Context | null = null;
 
 onMounted(async () => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    revealed.value = true;
+    return;
+  }
 
   await nextTick();
 
@@ -32,7 +36,12 @@ onMounted(async () => {
         duration: 0.75,
         stagger: 0.04,
         ease: "power2.out",
+        onComplete: () => {
+          revealed.value = true;
+        },
       });
+    } else {
+      revealed.value = true;
     }
   }, panelRef);
 });
@@ -46,40 +55,46 @@ onUnmounted(() => {
   <div
     v-if="hasPreview && project"
     ref="panelRef"
-    class="z-5 grow flex flex-col w-full gap-4 shadow-child h-fit"
-    :class="compact ? 'panel-compact items-center text-center px-8 py-4' : 'sticky top-8 p-8'"
+    class="z-5 grow flex flex-col w-full shadow-child h-fit"
+    :class="[
+      revealed ? 'is-revealed' : '',
+      compact ? 'panel-compact items-center text-center gap-0 px-8 py-4' : 'sticky top-8 gap-4 p-8',
+    ]"
   >
-        <div class="flex w-full justify-between" :class="compact ? 'hidden' : ''">
-        <p class="info-reveal label-sm text-black/50">{{ company }}</p>
-        <NuxtLink to="/#work" class="info-reveal link-sm">Close ×</NuxtLink>
-      </div>
+    <div
+      data-flip-id="chat-eyebrow"
+      class="flex w-full justify-between overflow-hidden"
+      :class="compact ? 'h-0 opacity-0 pointer-events-none' : ''"
+    >
+      <p class="info-reveal label-sm text-black/50">{{ company }}</p>
+      <NuxtLink to="/#work" class="info-reveal link-sm">Close ×</NuxtLink>
+    </div>
 
-        <p
-          class="info-reveal"
-          :class="compact ? 'text-[20px] leading-[24px]' : 'text-[24px] leading-[32px]'"
-        >
-          {{ title }}
-        </p>
-        <p
-          v-for="(paragraph, index) in project.previewIntro"
-          :key="index"
-          class="info-reveal body-sm text-black/75"
-          :class="compact ? 'hidden' : ''"
-        >
-          {{ paragraph }}
-        </p>
-        <!-- <span v-if="project.previewCaseStudyLink" class="info-reveal block w-fit">
-          <NuxtLink :to="project.previewCaseStudyLink" class="link-sm w-fit">
-            Read the full case study →
-          </NuxtLink>
-        </span> -->
-        
-        
-      <div class="flex flex-col gap-2 pt-4" :class="compact ? 'hidden' : ''">
+    <p class="info-reveal">
+      <span
+        data-flip-id="chat-title"
+        class="inline-block"
+        :class="compact ? 'text-[20px] leading-[24px]' : 'text-[24px] leading-[32px]'"
+      >
+        {{ title }}
+      </span>
+    </p>
 
-        <div
-          class="info-reveal grid grid-cols-4 w-full"
-        >
+    <div
+      data-flip-id="chat-details"
+      class="flex flex-col gap-4 overflow-hidden"
+      :class="compact ? 'h-0 opacity-0 pointer-events-none' : ''"
+    >
+      <p
+        v-for="(paragraph, index) in project.previewIntro"
+        :key="index"
+        class="info-reveal body-sm text-black/75"
+      >
+        {{ paragraph }}
+      </p>
+
+      <div class="flex flex-col gap-2 pt-4">
+        <div class="info-reveal grid grid-cols-4 w-full">
           <p class="col-span-1 w-fit label-sm text-black/50">Timeline</p>
           <p class="col-span-3 w-fit body-sm text-black/75">{{ project.date }}</p>
         </div>
@@ -109,7 +124,7 @@ onUnmounted(() => {
             </template>
           </p>
         </div>
-      
+
         <div
           v-if="project.previewScope?.length"
           class="info-reveal grid grid-cols-4 w-full"
@@ -135,10 +150,9 @@ onUnmounted(() => {
             </template>
           </p>
         </div>
-
       </div>
-
     </div>
+  </div>
 </template>
 
 <style scoped>
@@ -151,6 +165,11 @@ onUnmounted(() => {
 .info-reveal {
   opacity: 0;
   transform: translateY(20px);
+}
+
+.is-revealed .info-reveal {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

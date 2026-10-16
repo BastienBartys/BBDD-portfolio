@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import gsap from "gsap";
+import { Flip } from "gsap/Flip";
+
+gsap.registerPlugin(Flip);
+
 // A visual viewport this much shorter than the layout viewport means the on-screen keyboard is open.
 const KEYBOARD_THRESHOLD = 120;
 
@@ -61,9 +66,74 @@ function close() {
   layerRect.value = null;
 }
 
-watch(expanded, (value) => (value ? open() : close()));
+const FLIP_SELECTOR = "[data-flip-id]";
+const FLIP_PROPS = "fontSize,lineHeight,opacity";
+const FLIP_DURATION = 0.62;
 
-onUnmounted(close);
+let flipTween: gsap.core.Timeline | gsap.core.Tween | null = null;
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function captureFlipState() {
+  if (!root.value || prefersReducedMotion()) return null;
+  const targets = root.value.querySelectorAll(FLIP_SELECTOR);
+  if (!targets.length) return null;
+  flipTween?.kill();
+  return Flip.getState(targets, { props: FLIP_PROPS });
+}
+
+function playFlip(state: Flip.FlipState) {
+  if (!root.value) return;
+
+  flipTween = Flip.from(state, {
+    targets: root.value.querySelectorAll(FLIP_SELECTOR),
+    duration: FLIP_DURATION,
+    ease: "power3.inOut",
+    nested: true,
+    prune: true,
+    absoluteOnLeave: true,
+    onEnter(elements) {
+      gsap.fromTo(
+        elements,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.35, ease: "power2.out" },
+      );
+    },
+    onLeave(elements) {
+      gsap.to(elements, {
+        opacity: 0,
+        y: -12,
+        duration: 0.3,
+        ease: "power2.in",
+      });
+    },
+  });
+}
+
+function afterLayout(callback: () => void) {
+  nextTick(() => {
+    requestAnimationFrame(() => requestAnimationFrame(callback));
+  });
+}
+
+// `sync` so the state is captured before Vue patches the DOM for the new mode.
+watch(
+  expanded,
+  (value) => {
+    const state = captureFlipState();
+    if (value) open();
+    else close();
+    if (state) afterLayout(() => playFlip(state));
+  },
+  { flush: "sync" },
+);
+
+onUnmounted(() => {
+  flipTween?.kill();
+  close();
+});
 
 const rootStyle = computed(() => {
   if (!expanded.value || !placeholderHeight.value) return undefined;
@@ -80,6 +150,7 @@ const layerStyle = computed(() => {
   <div ref="root" class="col-span-2 flex flex-col shadow-child h-full" :style="rootStyle">
     <div
       ref="layer"
+      data-flip-id="chat-shell"
       class="flex flex-col grow"
       :class="expanded ? 'chat-layer fixed inset-x-0 z-50 bg-bg overflow-hidden overscroll-none' : ''"
       :style="layerStyle"
@@ -88,25 +159,3 @@ const layerStyle = computed(() => {
     </div>
   </div>
 </template>
-
-<style scoped>
-.chat-layer {
-  animation: chat-layer-in 0.15s ease-out both;
-}
-
-@keyframes chat-layer-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chat-layer {
-    animation: none;
-  }
-}
-</style>

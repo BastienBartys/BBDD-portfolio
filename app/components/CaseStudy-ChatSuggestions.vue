@@ -5,6 +5,7 @@ const props = defineProps<{
   suggestions: string[];
   loading?: boolean;
   disabled?: boolean;
+  skipEnter?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -15,7 +16,7 @@ const root = ref<HTMLElement | null>(null);
 let animationCtx: gsap.Context | null = null;
 
 function animateIn() {
-  if (!root.value || props.loading || !props.suggestions.length) return;
+  if (!root.value || props.loading || props.skipEnter || !props.suggestions.length) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   animationCtx?.revert();
