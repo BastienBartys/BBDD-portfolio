@@ -12,7 +12,7 @@ import ItemStar from './Item-Star.vue';
             <div class="relative flex flex-col gap-4 md:p-8 md:shadow-child md:col-span-2 md:justify-center">
                 <div class="flex h-fit gap-2">
                     <div class="overflow-hidden flex rounded-[4px] h-[40px] bg-button shadow-button aspect-square">
-                        <img src="/images/profile_pic_bg.png" class="aspect-square h-full"/>
+                        <img src="/images/profile_pic.png" class="aspect-square h-full"/>
                     </div>
                     <div class="flex flex-col">
                         <p class="title-md text-black/75">Bastien Bartys</p>
