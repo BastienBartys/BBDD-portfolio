@@ -17,7 +17,7 @@
 ## Q: How did your studies at e-artsup and HEC shape your approach?
 
 > e-artsup gave me the design foundation, while HEC completely opened my eyes to business, entrepreneurship, and working
-> with highly motivated people. The mix of the two taught me how design is first about strategy, impact, and finally
+> with highly motivated people. The mix of the two taught me how design is first about strategy, impact, and only then
 > execution.
 
 ---

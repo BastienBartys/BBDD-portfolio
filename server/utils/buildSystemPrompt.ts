@@ -1,4 +1,4 @@
-export const PROJECT_SLUGS = ["holoffice", "seve", "debby-drago"] as const;
+export const PROJECT_SLUGS = ["holoffice", "seve", "debby-drago", "armoni"] as const;
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
 
 const PROJECT_SUMMARIES: Record<ProjectSlug, string> = {
@@ -8,6 +8,8 @@ const PROJECT_SUMMARIES: Record<ProjectSlug, string> = {
     "Sève — Digital workspace for fashion stylists and editors (2022–23). Iterative Figma prototyping to reduce admin overhead.",
   "debby-drago":
     "Debby Drago — Personal project (2025–now). Online shop built from scratch: branding, product listings, order management.",
+  armoni:
+    "ARMoni — Decision-making platform for emergency dispatch operators (2024–25). Bastien was co-founder and CPO: vision, strategy, and product foundations.",
 };
 
 const storage = useStorage("assets:server");
