@@ -51,7 +51,7 @@ export const projects: EntryProject[] = [
     description:
       "Holoffice is a virtual workspace designed to recreate\nthe social dynamics of a physical office for remote teams\nthrough shared digital spaces.",
     ctaLabel: "Read case study →",
-    ctaLink: "/holoffice",
+    ctaLink: "/projects/holoffice",
     imageSrc: "/images/projects/holoffice/holoffice-thumbnail.png",
     imageAlt: "Project thumbnail",
 
@@ -59,7 +59,7 @@ export const projects: EntryProject[] = [
       "Holoffice is a virtual workspace designed to recreate the social dynamics of a physical office for remote teams through shared digital spaces.",
       "Partnering with the CEO and engineers, I translated user research into user journeys, product features, and prototypes that emphasized collective awareness and cross-team collaboration.",
     ],
-    previewCaseStudyLink: "/holoffice/case-study",
+    previewCaseStudyLink: "/projects/holoffice",
     previewTeam: [
       "1 CEO", 
       "3 Engineers", 
@@ -90,7 +90,7 @@ export const projects: EntryProject[] = [
     description:
       "Debby Drago is an independent artist creating\nhandmade dragons, jewelry, and collectible pieces\nfor an international audience.",
     ctaLabel: "Read case study →",
-    ctaLink: "/debbydrago",
+    ctaLink: "/projects/debbydrago",
     imageSrc: "/images/projects/debby/debby-thumbnail.png",
     imageAlt: "Project thumbnail",
 
@@ -98,7 +98,7 @@ export const projects: EntryProject[] = [
       "Debby Drago is an independent artist creating handmade dragons, jewelry, and collectible pieces for an international audience.",
       "Working closely with the artist (my fiancee), we developed the brand identity, e-commerce presence, and product presentation to transform a long-time hobby into a structured business.",
     ],
-    previewCaseStudyLink: "/debbydrago/case-study",
+    previewCaseStudyLink: "/projects/debbydrago",
     previewTeam: [
       "1 Artist",
       "1 Designer (me)"
@@ -119,7 +119,7 @@ export const projects: EntryProject[] = [
     description:
       "Sève is a SaaS platform that helps fashion stylists\nmanage the logistical complexity behind their work,\nfrom garment loans to brand contacts and returns.",
     ctaLabel: "Read case study →",
-    ctaLink: "/seve",
+    ctaLink: "/projects/seve",
     imageSrc: "/images/projects/seve/seve-thumbnail.png",
     imageAlt: "Project thumbnail",
 
@@ -127,7 +127,7 @@ export const projects: EntryProject[] = [
       "Sève is a SaaS platform that helps fashion stylists manage the logistical complexity behind their work, from garment loans to brand contacts and returns.",
       "Working alongside the founders, I translated user research into intuitive workflows, user journeys, wireframes, and interactive prototypes that streamlined day-to-day operations for an early-stage startup.",
     ],
-    previewCaseStudyLink: "/seve/case-study",
+    previewCaseStudyLink: "/projects/seve",
     previewTeam: [
       "2 Co-Founders", 
       "1 Designer (me)"
@@ -148,7 +148,7 @@ export const projects: EntryProject[] = [
     description:
       "ARMoni is a decision making platform that helps\nemergency dispatch operators take important decisions\nin critical situations by sharing key information in real-time.",
     ctaLabel: "Read case study →",
-    ctaLink: "/armoni",
+    ctaLink: "/projects/armoni",
     imageSrc: "/images/projects/armoni/armoni-thumbnail.png",
     imageAlt: "Project thumbnail",
     
@@ -156,7 +156,7 @@ export const projects: EntryProject[] = [
       "ARMoni is a decision making platform that helps emergency dispatch operators take important decisions in critical situations by sharing key information in real-time.",
       "As CPO, I defined the product vision, strategy, and set the building foundations.",
     ],
-    previewCaseStudyLink: "/seve/case-study",
+    previewCaseStudyLink: "/projects/armoni",
     previewTeam: ["3 Co-Founders (me → CPO)"],
     previewRole: [
       "Product vision",
