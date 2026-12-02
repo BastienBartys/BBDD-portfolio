@@ -7,12 +7,16 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {
     "@ai-sdk/openai": "^3.0.52",
     "@ai-sdk/vue": "^3.0.158",
-    "@nuxt/eslint": "1.15.2",
     "@nuxt/fonts": "0.14.0",
     "@nuxt/icon": "2.2.1",
     "@nuxt/ui": "^4.6.1",
@@ -23,7 +27,6 @@
     "@tailwindcss/vite": "^4.2.2",
     "@vueuse/nuxt": "14.2.1",
     "ai": "^6.0.158",
-    "eslint": "^10.2.0",
     "gsap": "^3.15.0",
     "nuxt": "^4.4.2",
     "tailwindcss": "^4.2.2",
@@ -32,7 +35,12 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "typescript": "^6.0.2"
+    "@nuxt/eslint": "1.15.2",
+    "eslint": "^10.2.0",
+    "typescript": "^6.0.2",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14",
+    "yaml": "^2.9.1"
   },
   "packageManager": "pnpm@10.33.0+sha512.10568bb4a6afb58c9eb3630da90cc9516417abebd3fabbe6739f0ae795728da1491e9db5a544c76ad8eb7570f5c4bb3d6c637b2cb41bfdcdb47fa823c8649319"
 }

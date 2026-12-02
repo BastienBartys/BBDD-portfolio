@@ -14,6 +14,8 @@ const props = withDefaults(defineProps<{
   entryDelay?: number;
   scrollTrigger?: boolean;
 }>(), {
+  projectSlug: undefined,
+  suggestionsSlug: undefined,
   entryAnimate: false,
   entryDelay: 0,
   scrollTrigger: false,

@@ -1,8 +1,3 @@
-<script setup lang="ts">
-import ItemStar from './Item-Star.vue';
-
-</script>
-
 <template>
     <div class="box-parent flex flex-col">
         <SectionSeparator />  
@@ -21,7 +16,7 @@ import ItemStar from './Item-Star.vue';
                 </div>
                 <div class="flex flex-col gap-4 body-sm text-black/75">
                     <p>I transform user needs into delivered products:<br>
-                        research, prioritization, specifications, and prototypes.</p>
+                        research, prioritization, specifications, and prototypes.</p>
                 </div>
                 <p class="label-sm text-black/25"><span class="md:hidden">Product</span> Strategy · UX/UI · Prototyping · Product Development</p>
             </div>

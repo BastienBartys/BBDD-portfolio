@@ -16,9 +16,10 @@ function updateClock() {
     hour12: false
   }).formatToParts(now)
 
-  const h = +parts.find(p => p.type === 'hour').value
-  const m = +parts.find(p => p.type === 'minute').value
-  const s = +parts.find(p => p.type === 'second').value
+  const part = (type: Intl.DateTimeFormatPartTypes) => Number(parts.find(p => p.type === type)?.value ?? 0)
+  const h = part('hour')
+  const m = part('minute')
+  const s = part('second')
 
   const minutes = m + s / 60
   const hours = (h % 12) + m / 60
