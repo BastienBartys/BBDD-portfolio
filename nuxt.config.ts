@@ -41,12 +41,11 @@ export default defineNuxtConfig({
     "/fr/seve": { redirect: "/fr/projects/seve" },
     "/fr/seve/**": { redirect: "/fr/projects/seve" },
     "/fr/seves": { redirect: "/fr/projects/seve" },
+    // Route rules match case-insensitively (Nuxt ≥ 4.6), so these also cover /ARMoni.
     "/armoni": { redirect: "/projects/armoni" },
-    "/ARMoni": { redirect: "/projects/armoni" },
-    "/ARMoni/**": { redirect: "/projects/armoni" },
+    "/armoni/**": { redirect: "/projects/armoni" },
     "/fr/armoni": { redirect: "/fr/projects/armoni" },
-    "/fr/ARMoni": { redirect: "/fr/projects/armoni" },
-    "/fr/ARMoni/**": { redirect: "/fr/projects/armoni" },
+    "/fr/armoni/**": { redirect: "/fr/projects/armoni" },
   },
   runtimeConfig: {
     openrouterApiKey: "",

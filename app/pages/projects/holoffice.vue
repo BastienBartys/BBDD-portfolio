@@ -47,7 +47,6 @@ useSeoMeta({
 </script>
 
 <template>
-  <!-- Full page -->
   <div class="relative flex flex-col w-full p-0 shadow-main bg-body">
 
     <div class="relative flex flex-col bg-bg"> 
