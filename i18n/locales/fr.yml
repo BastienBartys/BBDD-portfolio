@@ -46,6 +46,8 @@ case_study_chat:
   clone: "Clone"
   send: "Envoyer le message"
   follow_up: "Poursuivre la conversation"
+  error: "Désolé, je n'ai pas pu répondre. Réessayez dans un instant."
+  retry: "Réessayer"
   suggestions:
     holoffice:
       - "Que fait Holoffice ?"

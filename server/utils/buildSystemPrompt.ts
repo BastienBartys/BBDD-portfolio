@@ -44,9 +44,16 @@ async function loadProject(slug: ProjectSlug): Promise<string> {
   const cached = cachedProjects.get(slug);
   if (cached) return cached;
 
-  const content = await readPrompt(`projects/${slug}.md`);
-  cachedProjects.set(slug, content);
-  return content;
+  try {
+    const content = await readPrompt(`projects/${slug}.md`);
+    cachedProjects.set(slug, content);
+    return content;
+  } catch (error) {
+    // A missing project file must not take the whole chat down (issue #8): answer from
+    // the one-line summary instead. Not cached, so adding the file fixes it on the next request.
+    console.error(`[chat] ${(error as Error).message}. Falling back to the project summary.`);
+    return PROJECT_SUMMARIES[slug];
+  }
 }
 
 function formatOtherProjects(activeSlug: ProjectSlug): string {
