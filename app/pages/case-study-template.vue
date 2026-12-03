@@ -48,7 +48,7 @@ useSeoMeta({
             <div id="overview" class="box-parent flex flex-col gap-2 p-4">
               <NuxtLink to="/" class="link-sm w-fit mb-4">← back to home</NuxtLink>
               <p class="label-sm text-black/50">Holoffice · 2022–2025</p>
-              <h1>Redefining the meaning of remote work</h1>
+              <h1>Redefining the meaning of remote work</h1>
             </div>
             <!-- <img src="/images/alt.jpg" alt="" class="aspect-video w-full min-h-0 object-cover shadow-child"/> -->
           <div class="box-parent bg-body p-4">  
