@@ -74,7 +74,7 @@ cp .env.example .env
 
 Set `NUXT_OPENROUTER_API_KEY` for the chat feature. Without it, the chat answers "unavailable" (503).
 
-The chat endpoints are rate-limited per visitor and per day (`server/utils/rateLimit.ts`). To find the visitor's IP behind reverse proxies, set `NUXT_CHAT_TRUSTED_PROXIES` to the number of proxies in front of the server (default 1, 0 for none). Also set a monthly spending limit on the OpenRouter key: it's the final safety net.
+The chat endpoints are rate-limited per visitor and have a site-wide daily budget sized for a $0.10/day OpenRouter spending limit (`server/utils/rateLimit.ts`). To find the visitor's IP behind reverse proxies, set `NUXT_CHAT_TRUSTED_PROXIES` to the number of proxies in front of the server (default 1, 0 for none). Also set a monthly spending limit on the OpenRouter key: it's the final safety net.
 
 ### Develop
 

@@ -47,6 +47,7 @@ case_study_chat:
   follow_up: "Continue the conversation"
   error: "Sorry, I couldn't answer that. Please try again in a moment."
   error_rate_limited: "You've sent a lot of messages in a short time. Please wait a few minutes and try again."
+  error_daily_budget: "The clone has answered all the questions it can for today. Come back tomorrow!"
   retry: "Try again"
   suggestions:
     holoffice:

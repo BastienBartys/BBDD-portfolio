@@ -116,11 +116,19 @@ describe("client IP and origin", () => {
 describe("rate limiting", () => {
   it("allows the limit, then refuses with a retry delay, then resets", () => {
     const limiter = createRateLimiter({ limit: 3, windowMs: 60_000 });
-    const t0 = 1_000_000;
+    const t0 = 1_000_000 * 60_000; // start of a minute
     expect([1, 2, 3].map(() => limiter.hit("ip", t0).allowed)).toEqual([true, true, true]);
     expect(limiter.hit("ip", t0 + 15_000)).toEqual({ allowed: false, retryAfterSeconds: 45 });
     expect(limiter.hit("other-ip", t0 + 15_000).allowed).toBe(true);
     expect(limiter.hit("ip", t0 + 60_000).allowed).toBe(true);
+  });
+
+  it("resets daily windows at midnight UTC, like OpenRouter's daily limit", () => {
+    const limiter = createRateLimiter({ limit: 1, windowMs: 24 * 3600_000 });
+    const lateEvening = Date.parse("2026-12-03T23:30:00Z");
+    expect(limiter.hit("site", lateEvening).allowed).toBe(true);
+    expect(limiter.hit("site", lateEvening)).toEqual({ allowed: false, retryAfterSeconds: 30 * 60 });
+    expect(limiter.hit("site", Date.parse("2026-12-04T00:00:00Z")).allowed).toBe(true);
   });
 
   it("stays within its memory bound", () => {
@@ -131,25 +139,42 @@ describe("rate limiting", () => {
     expect(limiter.hit("d", 1).allowed).toBe(false);
   });
 
-  it("caps the whole site per day, whatever the IPs", () => {
+  it("stops the whole site once the day's budget is spent, until midnight UTC", () => {
     const limiter = createEndpointLimiter(CHAT_RATE_LIMITS.chat);
-    const daily = CHAT_RATE_LIMITS.chat.daily.limit;
-    for (let i = 0; i < daily; i++) expect(limiter.hit(`ip-${i}`, 0).allowed).toBe(true);
-    expect(limiter.hit("fresh-ip", 0).allowed).toBe(false);
-    expect(limiter.hit("fresh-ip", CHAT_RATE_LIMITS.chat.daily.windowMs).allowed).toBe(true);
+    const { limit, windowMs } = CHAT_RATE_LIMITS.chat.dailyBudget;
+    for (let i = 0; i < limit; i++) expect(limiter.spendBudget(0).allowed).toBe(true);
+    expect(limiter.spendBudget(0)).toMatchObject({ allowed: false, scope: "daily_budget" });
+    expect(limiter.spendBudget(windowMs).allowed).toBe(true);
   });
 
-  it("limits a single visitor well before the daily cap", () => {
+  it("limits a single visitor per 10 minutes and per day", () => {
     const limiter = createEndpointLimiter(CHAT_RATE_LIMITS.chat);
-    const { limit } = CHAT_RATE_LIMITS.chat.perVisitor;
-    for (let i = 0; i < limit; i++) expect(limiter.hit("visitor", 0).allowed).toBe(true);
-    expect(limiter.hit("visitor", 0).allowed).toBe(false);
+    const [burst, day] = CHAT_RATE_LIMITS.chat.perVisitor;
+    for (let i = 0; i < burst.limit; i++) expect(limiter.hitVisitor("visitor", 0).allowed).toBe(true);
+    expect(limiter.hitVisitor("visitor", 0)).toMatchObject({ allowed: false, scope: "visitor" });
+    expect(limiter.hitVisitor("someone-else", 0).allowed).toBe(true);
+    // Later the same day: the 10-minute window is fresh, the daily one isn't.
+    let allowed = 0;
+    while (limiter.hitVisitor("visitor", burst.windowMs).allowed) allowed++;
+    expect(burst.limit + allowed).toBe(day.limit);
+    expect(limiter.hitVisitor("visitor", 2 * burst.windowMs)).toMatchObject({ allowed: false, scope: "visitor" });
+  });
+
+  it("one visitor can't use the whole day's budget", () => {
+    for (const limits of Object.values(CHAT_RATE_LIMITS)) {
+      const visitorDaily = Math.min(...limits.perVisitor.filter((w) => w.windowMs >= limits.dailyBudget.windowMs).map((w) => w.limit));
+      expect(visitorDaily).toBeLessThan(limits.dailyBudget.limit);
+    }
   });
 });
 
 describe("chat error message", () => {
   it("recognises a rate-limit answer", () => {
-    expect(chatErrorKind(new Error(JSON.stringify({ statusCode: 429, statusMessage: "Too many requests" })))).toBe("rate_limited");
+    expect(chatErrorKind(new Error(JSON.stringify({ statusCode: 429, statusMessage: "Too many requests", data: { code: "rate_limited" } })))).toBe("rate_limited");
+  });
+
+  it("recognises the end of the day's budget", () => {
+    expect(chatErrorKind(new Error(JSON.stringify({ statusCode: 429, data: { code: "daily_budget" } })))).toBe("daily_budget");
   });
 
   it("treats anything else as a generic error", () => {

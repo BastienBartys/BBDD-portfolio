@@ -126,11 +126,16 @@ const sendSuggestion = (text: string) => {
 };
 
 const hasError = computed(() => chat.status === "error")
-const errorText = computed(() =>
-  chatErrorKind(chat.error) === "rate_limited"
-    ? t("case_study_chat.error_rate_limited")
-    : t("case_study_chat.error"),
-)
+const errorText = computed(() => {
+  switch (chatErrorKind(chat.error)) {
+    case "rate_limited":
+      return t("case_study_chat.error_rate_limited")
+    case "daily_budget":
+      return t("case_study_chat.error_daily_budget")
+    default:
+      return t("case_study_chat.error")
+  }
+})
 
 // Resends the last question (and drops a reply that broke off mid-stream).
 const retry = () => {

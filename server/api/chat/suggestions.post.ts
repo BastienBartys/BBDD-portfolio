@@ -22,9 +22,8 @@ function buildSuggestionsPrompt(locale?: string): string {
 const limiter = createEndpointLimiter(CHAT_RATE_LIMITS.suggestions);
 
 export default defineEventHandler(async (event) => {
-  guardChatRequest(event, limiter);
   // Suggestions follow the clone's reply, so the conversation ends with it.
-  const { messages, locale } = await readChatBody(event, {
+  const { messages, locale } = await readGuardedChatBody(event, limiter, {
     projectSlugs: PROJECT_SLUGS,
     lastRole: "assistant",
   });

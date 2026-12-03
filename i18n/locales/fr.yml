@@ -48,6 +48,7 @@ case_study_chat:
   follow_up: "Poursuivre la conversation"
   error: "Désolé, je n'ai pas pu répondre. Réessayez dans un instant."
   error_rate_limited: "Vous avez envoyé beaucoup de messages en peu de temps. Patientez quelques minutes, puis réessayez."
+  error_daily_budget: "Le clone a répondu à toutes les questions possibles pour aujourd'hui. Revenez demain !"
   retry: "Réessayer"
   suggestions:
     holoffice:

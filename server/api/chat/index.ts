@@ -3,8 +3,7 @@ import { streamText, convertToModelMessages } from "ai";
 const limiter = createEndpointLimiter(CHAT_RATE_LIMITS.chat);
 
 export default defineEventHandler(async (event) => {
-  guardChatRequest(event, limiter);
-  const { messages, projectSlug } = await readChatBody(event, {
+  const { messages, projectSlug } = await readGuardedChatBody(event, limiter, {
     projectSlugs: PROJECT_SLUGS,
     lastRole: "user",
   });
