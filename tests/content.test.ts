@@ -4,9 +4,7 @@ import { LOCALES, exists, expectOnlyKnown, getKey, listFiles, loadLocale, prompt
 
 // Known gaps tracked in GitHub issues. When you fix one, remove it here:
 // the test fails until you do, so this list never goes stale.
-const KNOWN_MISSING_PROMPTS: Record<string, string> = {
-  seve: "#8 Sève chat always fails: missing prompt file seve.md",
-};
+const KNOWN_MISSING_PROMPTS: Record<string, string> = {};
 
 const slugs = promptSlugs();
 const PROMPTS = "server/assets/prompts";

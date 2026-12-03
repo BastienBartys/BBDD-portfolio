@@ -124,6 +124,20 @@ const sendSuggestion = (text: string) => {
   scrollToBottom()
 };
 
+const hasError = computed(() => chat.status === "error")
+
+// Resends the last question (and drops a reply that broke off mid-stream).
+const retry = () => {
+  if (isBusy.value) return;
+  typewriterComplete.value = false
+  chat.regenerate();
+  scrollToBottom()
+};
+
+watch(hasError, (value) => {
+  if (value) scrollToBottom()
+})
+
 const sendMessage = (e?: Event) => {
   e?.preventDefault();
   if (!messageInput.value.trim() || isBusy.value) return;
@@ -232,6 +246,28 @@ onUnmounted(() => {
             <span class="size-1.5 rounded-full bg-black/30 animate-[bounce_1s_0.2s_infinite]" />
             <span class="size-1.5 rounded-full bg-black/30 animate-[bounce_1s_0.4s_infinite]" />
           </div>
+        </div>
+
+        <!-- The request failed (server error, network, ...): say so instead of silently dropping the reply. -->
+        <div
+          v-if="hasError"
+          role="alert"
+          class="flex flex-col gap-1 items-start message-enter"
+        >
+          <p class="label-sm text-black/50">
+            {{ $t("case_study_chat.clone") }}
+          </p>
+          <p class="body-sm text-black/75">
+            {{ $t("case_study_chat.error") }}
+          </p>
+          <button
+            type="button"
+            class="link-sm"
+            @mousedown.prevent
+            @click="retry"
+          >
+            {{ $t("case_study_chat.retry") }}
+          </button>
         </div>
 
         <!-- Follow-ups sit inline after the last message, except in focused mode where they pin above the textfield. -->
