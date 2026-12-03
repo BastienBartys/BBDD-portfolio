@@ -16,7 +16,7 @@ Use pnpm (the version is pinned in `package.json` → `packageManager`). Node 24
 | `pnpm build` | Production build into `.output/` |
 | `pnpm check` | lint + typecheck + test. **Run it before every commit.** |
 
-The chat needs `NUXT_OPENROUTER_API_KEY` in `.env` (see `.env.example`). Everything else works without it.
+The chat needs `NUXT_OPENROUTER_API_KEY` in `.env` (see `.env.example`). Everything else works without it. The chat endpoints cost money on every call: read their body only through `readGuardedChatBody` (`server/utils/chatGuard.ts`), which validates requests and applies the rate limits and the daily budget (issue #9). The limits in `server/utils/rateLimit.ts` are sized for a $0.10/day OpenRouter spending limit: change both together.
 
 ## Layout
 
