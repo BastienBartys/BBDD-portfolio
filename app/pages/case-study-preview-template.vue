@@ -47,7 +47,6 @@ useSeoMeta({
 </script>
 
 <template>
-  <!-- Full page -->
   <div class="relative flex flex-col w-full p-0 shadow-main">
     <SectionSeparator />
     <main class="flex flex-col md:grid md:grid-cols-6 md:px-8 w-full">

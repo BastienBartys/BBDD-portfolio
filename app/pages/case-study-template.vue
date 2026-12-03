@@ -20,7 +20,6 @@ useSeoMeta({
 </script>
 
 <template>
-  <!-- Full page -->
   <div id="top" class="relative flex flex-col w-full p-0 md:p-4 shadow-main">
 
     <!-- Main -->
