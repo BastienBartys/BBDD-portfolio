@@ -1,33 +1,53 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
+import { isControlFocused, isScrolledToBottom, shouldSpaceScrollToTop } from '~/utils/backToTop'
 
-function shouldIgnoreSpaceShortcut(event: KeyboardEvent) {
-  const target = event.target as HTMLElement | null
-  if (!target) return false
+// Space at the very bottom of the page goes back to the top (see utils/backToTop.ts
+// for when it stays out of the way).
 
-  const tag = target.tagName
-  return (
-    tag === 'INPUT'
-    || tag === 'TEXTAREA'
-    || tag === 'SELECT'
-    || target.isContentEditable
-  )
+// Remember which element got focus from a mouse click or tap, so Space doesn't count it.
+let lastInputWasPointer = false
+let pointerFocused: EventTarget | null = null
+
+function onPointerDown() {
+  lastInputWasPointer = true
 }
 
-function handleGlobalSpace(event: KeyboardEvent) {
-  if (event.code !== 'Space' || event.altKey || event.ctrlKey || event.metaKey) return
-  if (shouldIgnoreSpaceShortcut(event)) return
+function onFocusIn(event: FocusEvent) {
+  pointerFocused = lastInputWasPointer ? event.target : null
+}
 
-  const control = document.getElementById('back-to-top')
-  if (!control) return
+function onKeydown(event: KeyboardEvent) {
+  // Runs before the browser moves focus for Tab, so the next focusin counts as keyboard.
+  lastInputWasPointer = false
 
-  const rect = control.getBoundingClientRect()
-  const isVisible = rect.top < window.innerHeight && rect.bottom > 0
-  if (!isVisible) return
+  const root = document.scrollingElement ?? document.documentElement
+  const go = shouldSpaceScrollToTop({
+    code: event.code,
+    altKey: event.altKey,
+    ctrlKey: event.ctrlKey,
+    metaKey: event.metaKey,
+    shiftKey: event.shiftKey,
+    defaultPrevented: event.defaultPrevented,
+    controlFocused: isControlFocused(document.activeElement as HTMLElement | null, document.body, pointerFocused),
+    atBottom: isScrolledToBottom(root.scrollTop, window.innerHeight, root.scrollHeight),
+  })
+  if (!go) return
 
   event.preventDefault()
-  control.click()
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
+
+onMounted(() => {
+  window.addEventListener('pointerdown', onPointerDown, { capture: true, passive: true })
+  window.addEventListener('focusin', onFocusIn)
+  window.addEventListener('keydown', onKeydown)
+})
+onUnmounted(() => {
+  window.removeEventListener('pointerdown', onPointerDown, { capture: true })
+  window.removeEventListener('focusin', onFocusIn)
+  window.removeEventListener('keydown', onKeydown)
+})
 
 function scrollToTop(event: Event) {
   const target = event.currentTarget as HTMLElement | null
@@ -40,9 +60,6 @@ function scrollToTop(event: Event) {
 
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
-
-onMounted(() => window.addEventListener('keydown', handleGlobalSpace))
-onUnmounted(() => window.removeEventListener('keydown', handleGlobalSpace))
 </script>
 
 <template>
@@ -66,7 +83,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleGlobalSpace))
               @click="scrollToTop"
             >
                 <p class="label-sm text-black/75">back to top</p>
-                <p class="hidden md:block label-sm text-black/75">␣</p>
+                <p class="hidden md:block label-sm text-black/75" aria-hidden="true">␣</p>
             </button>
         </div>
         <!-- contact div -->
