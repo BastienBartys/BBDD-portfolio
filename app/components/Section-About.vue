@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { onMounted, onUnmounted, ref } from 'vue'
+import { ref } from 'vue'
 import SectionSeparator from './Section-Separator.vue'
 import ItemGrid from './Item-Grid.vue'
 import ItemBook from './Item-Book.vue'
@@ -98,29 +98,6 @@ const readings = [
     image: 'images/books/TalkingToStrangers.jpg',
   },
 ]
-
-const isTypingInField = (target: EventTarget | null) => {
-  if (!(target instanceof HTMLElement)) return false
-  const tag = target.tagName
-  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable
-}
-
-const handleKeydown = (e: KeyboardEvent) => {
-  if (isTypingInField(e.target)) return
-
-  const btn = document.getElementById('contact-me-about')
-  if (e.key === 'Enter' && btn) {
-    const rect = btn.getBoundingClientRect()
-    const isVisible = rect.top >= 0 && rect.bottom <= window.innerHeight
-    if (isVisible) {
-      e.preventDefault()
-      ;(btn as HTMLAnchorElement).click()
-    }
-  }
-}
-
-onMounted(() => window.addEventListener('keydown', handleKeydown))
-onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 
 </script>
 
