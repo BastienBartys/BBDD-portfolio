@@ -5,7 +5,7 @@ const PROJECT_SUMMARIES: Record<ProjectSlug, string> = {
   holoffice:
     "Holoffice — Remote virtual office product (2021–24). Pivoted from VR to desktop; Bastien handled all user-facing design.",
   seve:
-    "Sève — Digital workspace for fashion stylists and editors (2022–23). Iterative Figma prototyping to reduce admin overhead.",
+    "Sève — Digital workspace for fashion stylists and editors (2021–23). Iterative Figma prototyping to reduce admin overhead.",
   "debby-drago":
     "Debby Drago — Personal project (2025–now). Online shop built from scratch: branding, product listings, order management.",
   armoni:

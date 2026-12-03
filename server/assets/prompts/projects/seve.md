@@ -28,4 +28,4 @@ Closely. Sève was an early-stage startup, so I worked directly with the two co-
 
 ## Q: What tools did you use?
 
-Figma for the design work, from journeys and wireframes to interactive prototypes. The product itself was built with Bubble.io, a no-code platform.
+On my side, mostly Figma and PowerPoint: Figma for the journeys, wireframes and interactive prototypes. The final product itself was made on Bubble.io, a no-code platform.
