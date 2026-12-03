@@ -1,4 +1,3 @@
-import type { UIMessage } from "ai";
 import { convertToModelMessages, generateObject } from "ai";
 import { z } from "zod";
 
@@ -20,18 +19,15 @@ function buildSuggestionsPrompt(locale?: string): string {
   ].join("\n");
 }
 
-export default defineEventHandler(async (event) => {
-  const {
-    messages,
-    locale,
-  }: {
-    messages: UIMessage[];
-    locale?: string;
-  } = await readBody(event);
+const limiter = createEndpointLimiter(CHAT_RATE_LIMITS.suggestions);
 
-  if (!messages?.length) {
-    return { suggestions: [] as string[] };
-  }
+export default defineEventHandler(async (event) => {
+  guardChatRequest(event, limiter);
+  // Suggestions follow the clone's reply, so the conversation ends with it.
+  const { messages, locale } = await readChatBody(event, {
+    projectSlugs: PROJECT_SLUGS,
+    lastRole: "assistant",
+  });
 
   const openrouter = createOpenRouterClient();
 
@@ -40,6 +36,9 @@ export default defineEventHandler(async (event) => {
     schema: suggestionsSchema,
     system: buildSuggestionsPrompt(locale),
     messages: await convertToModelMessages(messages),
+    // Three short questions; this caps the cost of any single request.
+    maxOutputTokens: 500,
+    abortSignal: requestAbortSignal(event),
   });
 
   return { suggestions: object.suggestions };

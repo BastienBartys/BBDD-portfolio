@@ -46,6 +46,7 @@ case_study_chat:
   send: "Send message"
   follow_up: "Continue the conversation"
   error: "Sorry, I couldn't answer that. Please try again in a moment."
+  error_rate_limited: "You've sent a lot of messages in a short time. Please wait a few minutes and try again."
   retry: "Try again"
   suggestions:
     holoffice:

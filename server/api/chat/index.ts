@@ -1,20 +1,25 @@
-import type { UIMessage } from "ai";
 import { streamText, convertToModelMessages } from "ai";
 
-export default defineLazyEventHandler(async () => {
-  const openrouter = createOpenRouterClient();
+const limiter = createEndpointLimiter(CHAT_RATE_LIMITS.chat);
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return defineEventHandler(async (event: any) => {
-    const { messages, projectSlug }: { messages: UIMessage[]; projectSlug?: string } = await readBody(event);
-    const system = await buildSystemPrompt(projectSlug);
-
-    const result = streamText({
-      model: openrouter("google/gemini-2.5-flash"),
-      messages: await convertToModelMessages(messages),
-      system,
-    });
-
-    return result.toUIMessageStreamResponse();
+export default defineEventHandler(async (event) => {
+  guardChatRequest(event, limiter);
+  const { messages, projectSlug } = await readChatBody(event, {
+    projectSlugs: PROJECT_SLUGS,
+    lastRole: "user",
   });
+
+  const openrouter = createOpenRouterClient();
+  const system = await buildSystemPrompt(projectSlug);
+
+  const result = streamText({
+    model: openrouter("google/gemini-2.5-flash"),
+    messages: await convertToModelMessages(messages),
+    system,
+    // Replies are meant to be short; this caps the cost of any single request.
+    maxOutputTokens: 1500,
+    abortSignal: requestAbortSignal(event),
+  });
+
+  return result.toUIMessageStreamResponse();
 });

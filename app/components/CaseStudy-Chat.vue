@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { getTextFromMessage } from "@nuxt/ui/utils/ai";
 import { useChat } from "~/composables/useChat";
+import { CHAT_MESSAGE_MAX_CHARS, chatErrorKind } from "~/utils/chatError";
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -21,7 +22,7 @@ const props = withDefaults(defineProps<{
   scrollTrigger: false,
 });
 
-const { locale } = useI18n();
+const { locale, t } = useI18n();
 const { chat, messageInput, messageTextarea } = useChat(props.projectSlug);
 
 const { suggestionList, isLoadingSuggestions, isBusy } = useChatSuggestions(chat, {
@@ -125,6 +126,11 @@ const sendSuggestion = (text: string) => {
 };
 
 const hasError = computed(() => chat.status === "error")
+const errorText = computed(() =>
+  chatErrorKind(chat.error) === "rate_limited"
+    ? t("case_study_chat.error_rate_limited")
+    : t("case_study_chat.error"),
+)
 
 // Resends the last question (and drops a reply that broke off mid-stream).
 const retry = () => {
@@ -258,7 +264,7 @@ onUnmounted(() => {
             {{ $t("case_study_chat.clone") }}
           </p>
           <p class="body-sm text-black/75">
-            {{ $t("case_study_chat.error") }}
+            {{ errorText }}
           </p>
           <button
             type="button"
@@ -329,6 +335,7 @@ onUnmounted(() => {
           ref="messageTextarea"
           v-model="messageInput"
           rows="1"
+          :maxlength="CHAT_MESSAGE_MAX_CHARS"
           :placeholder="$t('chat.placeholder')"
           class="resize-none my-1 flex-1 bg-transparent body-sm text-black/75 placeholder:text-black/40 focus:outline-none"
           @keydown.enter.exact.prevent="sendMessage"

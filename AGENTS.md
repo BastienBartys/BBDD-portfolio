@@ -16,7 +16,7 @@ Use pnpm (the version is pinned in `package.json` → `packageManager`). Node 24
 | `pnpm build` | Production build into `.output/` |
 | `pnpm check` | lint + typecheck + test. **Run it before every commit.** |
 
-The chat needs `NUXT_OPENROUTER_API_KEY` in `.env` (see `.env.example`). Everything else works without it.
+The chat needs `NUXT_OPENROUTER_API_KEY` in `.env` (see `.env.example`). Everything else works without it. The chat endpoints cost money on every call: keep them behind `guardChatRequest` and `readChatBody` (`server/utils/chatGuard.ts`), which rate-limit and validate requests (issue #9).
 
 ## Layout
 

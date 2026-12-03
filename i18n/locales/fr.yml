@@ -47,6 +47,7 @@ case_study_chat:
   send: "Envoyer le message"
   follow_up: "Poursuivre la conversation"
   error: "Désolé, je n'ai pas pu répondre. Réessayez dans un instant."
+  error_rate_limited: "Vous avez envoyé beaucoup de messages en peu de temps. Patientez quelques minutes, puis réessayez."
   retry: "Réessayer"
   suggestions:
     holoffice:
