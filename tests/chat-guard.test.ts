@@ -1,6 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { APICallError, RetryError } from "ai";
+import { describe, expect, it, vi } from "vitest";
 import { CHAT_MESSAGE_MAX_CHARS, chatErrorKind } from "../app/utils/chatError";
 import { CHAT_LIMITS, clientIp, isCrossSiteRequest, parseChatBody } from "../server/utils/chatRequest";
+import { chatStreamErrorText, isKeyLimitError } from "../server/utils/openrouterLimit";
 import { CHAT_RATE_LIMITS, createEndpointLimiter, createRateLimiter } from "../server/utils/rateLimit";
 import { promptSlugs } from "./helpers";
 
@@ -174,5 +176,48 @@ describe("chat error message", () => {
     expect(chatErrorKind(new Error(JSON.stringify({ statusCode: 500 })))).toBe("generic");
     expect(chatErrorKind(new Error("Failed to fetch"))).toBe("generic");
     expect(chatErrorKind(undefined)).toBe("generic");
+  });
+});
+
+// The body OpenRouter sends when the key's own spending limit is used up (docs: 402 or 403,
+// with metadata.limit_source "openrouter_key_limit").
+function openRouterError(statusCode: number, limitSource?: string, message = "Refused") {
+  return new APICallError({
+    message,
+    url: "https://openrouter.ai/api/v1/chat/completions",
+    requestBodyValues: {},
+    statusCode,
+    responseBody: JSON.stringify({
+      error: { code: statusCode, message, metadata: limitSource ? { limit_source: limitSource } : undefined },
+    }),
+  });
+}
+
+describe("OpenRouter spending limit", () => {
+  it("recognises the key's spending limit, as a 402 or a 403", () => {
+    expect(isKeyLimitError(openRouterError(403, "openrouter_key_limit"))).toBe(true);
+    expect(isKeyLimitError(openRouterError(402, "openrouter_key_limit"))).toBe(true);
+    expect(isKeyLimitError(openRouterError(403, undefined, "Key limit exceeded (daily limit)"))).toBe(true);
+  });
+
+  it("finds it when the AI SDK wraps the error", () => {
+    const wrapped = new RetryError({ message: "Failed", reason: "errorNotRetryable", errors: [openRouterError(403, "openrouter_key_limit")] });
+    expect(isKeyLimitError(wrapped)).toBe(true);
+    expect(isKeyLimitError(new Error("Stream failed", { cause: openRouterError(402, "openrouter_key_limit") }))).toBe(true);
+  });
+
+  it("ignores other refusals and errors", () => {
+    expect(isKeyLimitError(openRouterError(403, undefined, "Flagged by moderation"))).toBe(false);
+    expect(isKeyLimitError(openRouterError(402, "openrouter_credits"))).toBe(false);
+    expect(isKeyLimitError(openRouterError(500))).toBe(false);
+    expect(isKeyLimitError(new Error("Failed to fetch"))).toBe(false);
+    expect(isKeyLimitError(undefined)).toBe(false);
+  });
+
+  it("shows the visitor the 'come back tomorrow' message, and nothing else leaks", () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(chatErrorKind(new Error(chatStreamErrorText(openRouterError(403, "openrouter_key_limit"))))).toBe("daily_budget");
+    expect(chatStreamErrorText(openRouterError(500, undefined, "secret details"))).toBe("An error occurred.");
+    vi.restoreAllMocks();
   });
 });

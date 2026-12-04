@@ -74,7 +74,7 @@ cp .env.example .env
 
 Set `NUXT_OPENROUTER_API_KEY` for the chat feature. Without it, the chat answers "unavailable" (503).
 
-The chat endpoints are rate-limited per visitor and have a site-wide daily budget sized for a $0.10/day OpenRouter spending limit (`server/utils/rateLimit.ts`). The counts live in the server's memory: on Vercel, each running instance counts separately and starts again from zero, so they're approximate. The daily spending limit on the OpenRouter key is the real ceiling: keep it set.
+The chat endpoints are rate-limited per visitor and have a site-wide daily budget sized for a $0.10/day OpenRouter spending limit (`server/utils/rateLimit.ts`). The counts live in the server's memory: on Vercel, each running instance counts separately and starts again from zero, so they're approximate. The daily spending limit on the OpenRouter key is the real ceiling: keep it set. When it's reached, visitors get the same "come back tomorrow" message (`server/utils/openrouterLimit.ts`).
 
 ### Develop
 
