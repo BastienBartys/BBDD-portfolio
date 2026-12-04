@@ -28,7 +28,6 @@ export async function readGuardedChatBody(
   const ip = clientIp(
     getRequestHeader(event, "x-forwarded-for"),
     event.node.req.socket.remoteAddress,
-    Number(useRuntimeConfig(event).chatTrustedProxies),
   );
   refuseIfLimited(event, limiter.hitVisitor(ip));
 

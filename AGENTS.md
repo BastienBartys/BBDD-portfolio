@@ -4,7 +4,7 @@ Bastien Bartys's portfolio: a Nuxt 4 site with case studies and an AI "clone" ch
 
 ## Commands
 
-Use pnpm (the version is pinned in `package.json` → `packageManager`). Node 24, the same as the Dockerfile.
+Use pnpm (the version is pinned in `package.json` → `packageManager`). Node 24, the same as CI.
 
 | Command | What it does |
 |---|---|
@@ -44,4 +44,4 @@ Adding a project means: an entry in `projects.ts`, a page in `app/pages/projects
 - Add a test when you fix a bug that a test could have caught.
 - Write all user-visible text in both `en.yml` and `fr.yml`. Don't hard-code new English copy in components.
 - Never commit `.env` or API keys.
-- Deployment: the site ships as a Docker image (`Dockerfile`), built and pushed to the Gitea registry by `.gitea/workflows/docker.yaml`.
+- Deployment: Vercel builds and hosts the site from GitHub. There is no other deploy setup.

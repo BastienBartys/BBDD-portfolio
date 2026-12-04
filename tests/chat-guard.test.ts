@@ -92,13 +92,6 @@ describe("client IP and origin", () => {
     expect(clientIp("203.0.113.7", "10.0.0.2")).toBe("203.0.113.7");
   });
 
-  it("handles more than one proxy, or none", () => {
-    // Visitor → Cloudflare → Traefik → app: Traefik appends Cloudflare's address.
-    expect(clientIp("6.6.6.6, 203.0.113.7, 172.68.1.1", "10.0.0.2", 2)).toBe("203.0.113.7");
-    // No proxy: the header is whatever the visitor sent, so ignore it.
-    expect(clientIp("6.6.6.6", "198.51.100.4", 0)).toBe("198.51.100.4");
-  });
-
   it("falls back to the connection address", () => {
     expect(clientIp(undefined, "198.51.100.4")).toBe("198.51.100.4");
     expect(clientIp(" , ", "198.51.100.4")).toBe("198.51.100.4");
