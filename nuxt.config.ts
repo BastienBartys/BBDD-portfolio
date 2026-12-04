@@ -49,9 +49,6 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     openrouterApiKey: "",
-    // Reverse proxies in front of the server, to find the visitor's IP for the chat rate
-    // limits (server/utils/chatRequest.ts → clientIp). Env: NUXT_CHAT_TRUSTED_PROXIES.
-    chatTrustedProxies: 1,
   },
   fonts: {
     defaults: {

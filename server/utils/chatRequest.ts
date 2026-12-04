@@ -101,23 +101,13 @@ function keepRecent(messages: UIMessage[]): UIMessage[] {
 
 /**
  * The visitor's IP for rate limiting.
- * Each reverse proxy appends the address it received the request from to X-Forwarded-For,
- * so with `trustedProxies` proxies in front of the server, the visitor is that many entries
- * from the end. Entries before it were written by the visitor and can be faked.
- * `trustedProxies` comes from NUXT_CHAT_TRUSTED_PROXIES (default 1); 0 = no proxy, use the
- * connection address. If it's set wrong, the daily caps still bound the cost.
+ * The site runs on Vercel, which replaces X-Forwarded-For with the visitor's address. The last
+ * entry is used, so that if a proxy ever appends to the header instead, the visitor still can't
+ * fake their address by sending their own X-Forwarded-For.
  */
-export function clientIp(
-  forwardedFor: string | undefined,
-  socketAddress: string | undefined,
-  trustedProxies = 1,
-): string {
-  if (trustedProxies > 0) {
-    const entries = forwardedFor?.split(",").map((entry) => entry.trim()).filter(Boolean) ?? [];
-    const visitor = entries.at(-trustedProxies) ?? entries[0];
-    if (visitor) return visitor;
-  }
-  return socketAddress || "unknown";
+export function clientIp(forwardedFor: string | undefined, socketAddress: string | undefined): string {
+  const entries = forwardedFor?.split(",").map((entry) => entry.trim()).filter(Boolean) ?? [];
+  return entries.at(-1) || socketAddress || "unknown";
 }
 
 /**
