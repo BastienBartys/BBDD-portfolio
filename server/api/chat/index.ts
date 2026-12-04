@@ -20,5 +20,6 @@ export default defineEventHandler(async (event) => {
     abortSignal: requestAbortSignal(event),
   });
 
-  return result.toUIMessageStreamResponse();
+  // If OpenRouter's spending limit is reached, the visitor sees "come back tomorrow".
+  return result.toUIMessageStreamResponse({ onError: chatStreamErrorText });
 });

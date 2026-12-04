@@ -30,15 +30,19 @@ export default defineEventHandler(async (event) => {
 
   const openrouter = createOpenRouterClient();
 
-  const { object } = await generateObject({
-    model: openrouter("google/gemini-2.5-flash"),
-    schema: suggestionsSchema,
-    system: buildSuggestionsPrompt(locale),
-    messages: await convertToModelMessages(messages),
-    // Three short questions; this caps the cost of any single request.
-    maxOutputTokens: 500,
-    abortSignal: requestAbortSignal(event),
-  });
-
-  return { suggestions: object.suggestions };
+  try {
+    const { object } = await generateObject({
+      model: openrouter("google/gemini-2.5-flash"),
+      schema: suggestionsSchema,
+      system: buildSuggestionsPrompt(locale),
+      messages: await convertToModelMessages(messages),
+      // Three short questions; this caps the cost of any single request.
+      maxOutputTokens: 500,
+      abortSignal: requestAbortSignal(event),
+    });
+    return { suggestions: object.suggestions };
+  } catch (error) {
+    if (isKeyLimitError(error)) throw createError(KEY_LIMIT_ERROR);
+    throw error;
+  }
 });
