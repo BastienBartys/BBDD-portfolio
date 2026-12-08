@@ -71,9 +71,6 @@ useSeoMeta({
           <video class="content-reveal aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
             <source src="/videos/seve.mp4" type="video/mp4" />
           </video>
-          <video class="content-reveal aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
-            <source src="/videos/seve.mp4" type="video/mp4" />
-          </video>
         </div>
       </main>
           

@@ -68,12 +68,7 @@ useSeoMeta({
 
         <!-- Case Study Content -->
         <div ref="contentSection" class="col-span-4 box-parent flex flex-col w-full h-fit p-8 gap-4">
-          <video class="content-reveal aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
-            <source src="/videos/holoffice.mp4" type="video/mp4" />
-          </video>
-          <video class="content-reveal aspect-video w-full min-h-0 object-cover shadow-child" autoplay muted loop playsinline preload="metadata">
-            <source src="/videos/holoffice.mp4" type="video/mp4" />
-          </video>
+          <CaseStudyComingSoon class="content-reveal" />
         </div>
       </main>
           

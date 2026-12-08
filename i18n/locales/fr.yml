@@ -39,6 +39,10 @@ chat:
     mateo_name: "&#64;Matéo"
     mateo_url: "https://mateo-siam.com/"
 
+case_study:
+  coming_soon_title: "Étude de cas bientôt disponible"
+  coming_soon_body: "Le récit complet arrive bientôt. En attendant, pose tes questions sur ce projet à mon clone."
+
 case_study_chat:
   title: "Parlez avec mon clone"
   ask_more: "En savoir plus sur {project}."
