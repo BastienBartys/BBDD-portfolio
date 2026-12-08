@@ -14,7 +14,7 @@
                         <p class="body-sm text-black/25">Product Owner</p>
                     </div>
                 </div>
-                <div class="flex flex-col gap-4 body-sm text-black/75">
+                <div class="flex flex-col gap-4 pt-4 md:pt-0 body-sm text-black/75">
                     <p>I transform user needs into delivered products:<br>
                         research, prioritization, specifications, and prototypes.</p>
                 </div>

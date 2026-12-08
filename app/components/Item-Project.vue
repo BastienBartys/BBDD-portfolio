@@ -41,7 +41,7 @@ defineProps<{
             />
 
             <!-- Body -->
-            <p class="body-sm text-black/75 whitespace-pre-line">{{ project.description }}</p>
+            <p class="body-sm text-black/75 lg:whitespace-pre-line">{{ project.description }}</p>
             <span class="link-sm w-fit">{{ project.ctaLabel }}</span>
 
         </div>
