@@ -93,17 +93,17 @@ onUnmounted(() => {
       </p>
 
       <div class="flex flex-col gap-2 pt-4">
-        <div class="info-reveal grid grid-cols-4 w-full">
-          <p class="col-span-1 w-fit label-sm text-black/50">Timeline</p>
-          <p class="col-span-3 w-fit body-sm text-black/75">{{ project.date }}</p>
+        <div class="info-reveal grid grid-cols-[minmax(4.5rem,1fr)_3fr] w-full">
+          <p class="w-fit label-sm text-black/50">Timeline</p>
+          <p class="w-fit body-sm text-black/75">{{ project.date }}</p>
         </div>
 
         <div
           v-if="project.previewTeam?.length"
-          class="info-reveal grid grid-cols-4 w-full"
+          class="info-reveal grid grid-cols-[minmax(4.5rem,1fr)_3fr] w-full"
         >
-          <p class="col-span-1 w-fit label-sm text-black/50">Team</p>
-          <p class="col-span-3 w-fit body-sm text-black/75">
+          <p class="w-fit label-sm text-black/50">Team</p>
+          <p class="w-fit body-sm text-black/75">
             <template v-for="(line, index) in project.previewTeam" :key="line">
               <br v-if="index > 0" />
               {{ line }}
@@ -113,10 +113,10 @@ onUnmounted(() => {
 
         <div
           v-if="project.previewRole?.length"
-          class="info-reveal grid grid-cols-4 w-full"
+          class="info-reveal grid grid-cols-[minmax(4.5rem,1fr)_3fr] w-full"
         >
-          <p class="col-span-1 w-fit label-sm text-black/50">Role</p>
-          <p class="col-span-3 w-fit body-sm text-black/75">
+          <p class="w-fit label-sm text-black/50">Role</p>
+          <p class="w-fit body-sm text-black/75">
             <template v-for="(line, index) in project.previewRole" :key="line">
               <br v-if="index > 0" />
               {{ line }}
@@ -126,10 +126,10 @@ onUnmounted(() => {
 
         <div
           v-if="project.previewScope?.length"
-          class="info-reveal grid grid-cols-4 w-full"
+          class="info-reveal grid grid-cols-[minmax(4.5rem,1fr)_3fr] w-full"
         >
-          <p class="col-span-1 w-fit label-sm text-black/50">Scope</p>
-          <p class="col-span-3 w-fit body-sm text-black/75">
+          <p class="w-fit label-sm text-black/50">Scope</p>
+          <p class="w-fit body-sm text-black/75">
             <template v-for="(line, index) in project.previewScope" :key="line">
               <br v-if="index > 0" />
               {{ line }}
@@ -139,10 +139,10 @@ onUnmounted(() => {
 
         <div
           v-if="project.previewStack?.length"
-          class="info-reveal grid grid-cols-4 w-full"
+          class="info-reveal grid grid-cols-[minmax(4.5rem,1fr)_3fr] w-full"
         >
-          <p class="col-span-1 w-fit label-sm text-black/50">Stack</p>
-          <p class="col-span-3 w-fit body-sm text-black/75">
+          <p class="w-fit label-sm text-black/50">Stack</p>
+          <p class="w-fit body-sm text-black/75">
             <template v-for="(line, index) in project.previewStack" :key="line">
               <br v-if="index > 0" />
               {{ line }}
