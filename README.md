@@ -35,23 +35,13 @@ Server-side config expects `NUXT_OPENROUTER_API_KEY` (see `.env.example`).
 ### Backend (`server/`)
 
 - `**api/chat/**` — Streaming chat endpoint for the portfolio assistant.
-- `**api/holoffice/**` — Auth and session checks for the Holoffice demo flow.
 - `**assets/prompts/**` — Markdown context for the AI assistant (`system.md`, `personal.md`, `general.md`, `projects/*.md`). Bundled as Nitro server assets; assembled by `utils/buildSystemPrompt.ts`. Case study pages pass a `projectSlug` for scoped context.
 
 `runtimeConfig` in `nuxt.config.ts` keeps secrets on the server (OpenRouter key).
 
 ## Case studies access
 
-The `case-studies`pages are protected by a lightweight server-side password gate:
-
-- `POST /api/project/auth` validates the submitted password and sets a `project_auth` cookie.
-- `GET /api/project/check` is used by the page on load to decide whether to show the password modal or content.
-
-Cookie behavior:
-
-- Name: `project_auth`
-- Flags: `httpOnly`, `sameSite=lax`, `path=/`
-- Lifetime: 24 hours (`maxAge`)
+All case studies are public. There is no password gate: anything in `app/pages/projects/` or `server/assets/prompts/projects/` can be read by anyone, so don't put confidential content there.
 
 ## Getting started
 

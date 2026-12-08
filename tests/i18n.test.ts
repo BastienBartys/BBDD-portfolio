@@ -3,13 +3,7 @@ import { LOCALES, expectOnlyKnown, getKey, leafKeys, listFiles, loadLocale, read
 
 // Known gaps tracked in GitHub issues. When you fix one, remove it here:
 // the test fails until you do, so this list never goes stale.
-const KNOWN_MISSING_IN_FR: Record<string, string> = {
-  "seve.modal_title": "#10 leftover Sève password gate strings",
-  "seve.placeholder": "#10 leftover Sève password gate strings",
-  "seve.error": "#10 leftover Sève password gate strings",
-  "seve.submit": "#10 leftover Sève password gate strings",
-  "seve.placeholder_content": "#10 leftover Sève password gate strings",
-};
+const KNOWN_MISSING_IN_FR: Record<string, string> = {};
 
 const messages = Object.fromEntries(LOCALES.map((code) => [code, loadLocale(code)]));
 
