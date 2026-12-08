@@ -38,6 +38,10 @@ chat:
     mateo_name: "&#64;Matéo"
     mateo_url: "https://mateo-siam.com/"
 
+case_study:
+  coming_soon_title: "Case study coming soon"
+  coming_soon_body: "The full write-up is on its way. In the meantime, ask my clone about this project."
+
 case_study_chat:
   title: "Talk with my clone"
   ask_more: "Ask more about {project}."
