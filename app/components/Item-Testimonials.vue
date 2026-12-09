@@ -12,7 +12,7 @@ defineProps<{
             <p class="text-[21px] leading-[24px] text-black/75">{{ project.name }}</p>
             <p class="label-sm text-black/25">{{ project.companyAndRole }}</p>
         </div>
-        <p class="body-sm italic text-black/75" v-html="project.quote"></p>
+        <p class="body-sm italic text-black/75">{{ project.quote }}</p>
         <p class="label-sm text-black/50">{{ project.origin }}</p>
     </div>
 </template>

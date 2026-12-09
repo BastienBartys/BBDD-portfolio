@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: false },
   css: ["~/styles/main.css"],
-  modules: ["@nuxt/fonts", "@nuxt/icon", "@nuxt/eslint", "@vueuse/nuxt", "@nuxt/ui", "@nuxtjs/mdc", "@nuxtjs/i18n"],
+  modules: ["@nuxt/fonts", "@nuxt/icon", "@nuxt/eslint", "@vueuse/nuxt", "@nuxt/ui", "@nuxtjs/mdc", "@nuxtjs/i18n", "nuxt-security"],
   i18n: {
     locales: [
       { code: "en", language: "en-US", file: "en.yml", name: "English" },
@@ -49,6 +49,47 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     openrouterApiKey: "",
+  },
+  // Security headers (issue #11). Everything the site loads is same-origin: scripts, fonts
+  // (@nuxt/fonts self-hosts them), images, videos and the chat stream. Nuxt's inline config
+  // script gets a per-request nonce, so scripts don't need 'unsafe-inline'.
+  security: {
+    headers: {
+      contentSecurityPolicy: {
+        "default-src": ["'self'"],
+        "base-uri": ["'none'"],
+        "object-src": ["'none'"],
+        "frame-ancestors": ["'none'"],
+        "form-action": ["'self'"],
+        // 'strict-dynamic' + nonce: only scripts Nuxt rendered (and the ones they load) run.
+        // 'self', https: and 'unsafe-inline' are fallbacks that browsers ignore when they
+        // support nonces.
+        "script-src": ["'self'", "https:", "'unsafe-inline'", "'strict-dynamic'", "'nonce-{{nonce}}'"],
+        "script-src-attr": ["'none'"],
+        // Vue :style bindings, GSAP and the hero shader set inline styles.
+        "style-src": ["'self'", "'unsafe-inline'"],
+        "img-src": ["'self'", "data:"],
+        "font-src": ["'self'", "data:"],
+        "media-src": ["'self'"],
+        "connect-src": ["'self'"],
+        // Browsers don't upgrade localhost, so `node .output/server/index.mjs` still works.
+        "upgrade-insecure-requests": true,
+      },
+      // Nothing here needs cross-origin isolation; off so a future cross-origin embed
+      // (a video player, say) isn't silently blocked.
+      crossOriginEmbedderPolicy: false,
+      referrerPolicy: "strict-origin-when-cross-origin",
+      xFrameOptions: "DENY",
+      strictTransportSecurity: { maxAge: 31536000, includeSubdomains: true },
+    },
+    // The chat has its own per-visitor limits and daily budget (server/utils/rateLimit.ts).
+    // The module's limiter counts every request, assets included, per server instance.
+    rateLimiter: false,
+    // It rejects requests whose query or body looks like HTML, which would refuse chat
+    // questions about code. Output is escaped instead (no v-html, see eslint.config.mjs).
+    xssValidator: false,
+    // Keep console.error: chat failures are logged on the server.
+    removeLoggers: false,
   },
   fonts: {
     defaults: {
