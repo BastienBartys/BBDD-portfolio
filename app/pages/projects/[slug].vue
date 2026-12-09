@@ -16,9 +16,22 @@ useRevealOnScroll(contentSection)
 
 const hasWriteup = computed(() => project.value.slug === 'holoffice')
 
+// The title gets " · Bastien Bartys" from the titleTemplate in app/app.vue. Social cards
+// use the project's own title, description and thumbnail (issue #23).
+const { t } = useI18n()
+const site = useSiteConfig()
+const seoTitle = computed(() => t('case_study.seo_title', { company: project.value.company, date: project.value.date }))
+const seoImage = computed(() => new URL(project.value.imageSrc, site.url).href)
+
 useSeoMeta({
-  title: () => `${project.value.company} Case Study · ${project.value.date}`,
+  title: seoTitle,
   description: () => project.value.title,
+  ogTitle: () => `${seoTitle.value} · Bastien Bartys`,
+  ogDescription: () => project.value.title,
+  ogImage: seoImage,
+  twitterTitle: () => `${seoTitle.value} · Bastien Bartys`,
+  twitterDescription: () => project.value.title,
+  twitterImage: seoImage,
 })
 </script>
 

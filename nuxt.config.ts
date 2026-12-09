@@ -1,11 +1,25 @@
 import tailwindcss from "@tailwindcss/vite";
+import { projects } from "./app/settings/projects";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: false },
   css: ["~/styles/main.css"],
-  modules: ["@nuxt/fonts", "@nuxt/icon", "@nuxt/eslint", "@vueuse/nuxt", "@nuxt/ui", "@nuxtjs/mdc", "@nuxtjs/i18n", "nuxt-security"],
+  modules: ["@nuxt/fonts", "@nuxt/icon", "@nuxt/eslint", "@vueuse/nuxt", "@nuxt/ui", "@nuxtjs/mdc", "@nuxtjs/i18n", "nuxt-security", "@nuxtjs/sitemap"],
+  // Canonical links, og:url, og:image and the sitemap resolve against this URL.
+  site: {
+    url: "https://bastienbartys.com",
+    name: "Bastien Bartys",
+  },
+  // One sitemap per locale, listed in /sitemap_index.xml (public/robots.txt points there).
+  // Static pages are found automatically; case studies come from projects.ts.
+  sitemap: {
+    urls: projects
+      .filter((p) => p.ctaLink?.startsWith("/projects/"))
+      .map((p) => ({ loc: p.ctaLink!, _i18nTransform: true })),
+    zeroRuntime: true,
+  },
   i18n: {
     locales: [
       { code: "en", language: "en-US", file: "en.yml", name: "English" },

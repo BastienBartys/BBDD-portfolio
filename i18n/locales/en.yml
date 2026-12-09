@@ -16,6 +16,7 @@ chat:
   placeholder: "Ask about projects, hobbies..."
 
 case_study:
+  seo_title: "{company} Case Study · {date}"
   coming_soon_title: "Case study coming soon"
   coming_soon_body: "The full write-up is on its way. In the meantime, ask my clone about this project."
 
