@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import gsap from "gsap";
+import { getProject } from "~/settings/projects";
 
 const props = defineProps<{
   slug: string;
 }>();
 
-const project = useProject(props.slug);
+const project = getProject(props.slug);
 
 const title = computed(() => project?.previewTitle ?? project?.title ?? "");
 const company = computed(() => project?.previewClient ?? project?.company ?? "");

@@ -1,14 +1,6 @@
 homepage:
   title: "Bienvenue"
 
-sidebar:
-  name: "Bastien BARTYS"
-  buttons:
-    cv: "cv"
-    email: "email"
-    linkedin: "linkedin"
-    twitter: "twitter"
-
 projects:
   luteria: "Projet · Luteria"
   design_everyday: "Lecture · The Design of Everyday Things"
@@ -21,23 +13,7 @@ projects:
 
 chat:
   title: "Chat"
-  bastien_name: "Bastien"
-  bastien_intro: "Salut, je suis Bastien, designer free-lance à 360°."
-  bastien_master:
-    "J'ai un master en gestion de design produit (peu importe ce que ça signifie) et des certificats d'une des
-    meilleures écoles de commerce du monde."
-  bastien_learning:
-    "J'adore apprendre de nouvelles choses, tester de nouveaux outils, et dernièrement, je m'intéresse au code."
-  bastien_hobbies:
-    "Quand je ne conçois pas, vous me trouverez jouant du violon, esquissant des concepts d'architecture, ou
-    réfléchissant trop à mon prochain coup aux échecs."
-  bastien_opportunities: "Je suis actuellement ouvert à de nouvelles opportunités dans tout ce qui touche au design."
   placeholder: "Demandez sur les projets, hobbies..."
-  thanks_friend_pre: "Merci à mon ami "
-  thanks_friend_post: " qui m'a aidé à construire ça."
-  links:
-    mateo_name: "&#64;Matéo"
-    mateo_url: "https://mateo-siam.com/"
 
 case_study:
   coming_soon_title: "Étude de cas bientôt disponible"
@@ -70,8 +46,4 @@ case_study_chat:
     armoni:
       - "Qu'est-ce qu'ARMoni ?"
       - "Quel problème cela résout-il ?"
-      - "Quel était ton rôle ?"
-    preview:
-      - "Que fait ce projet ?"
-      - "Quel problème as-tu résolu ?"
       - "Quel était ton rôle ?"

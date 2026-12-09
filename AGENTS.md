@@ -20,7 +20,7 @@ The chat needs `NUXT_OPENROUTER_API_KEY` in `.env` (see `.env.example`). Everyth
 
 ## Layout
 
-- `app/pages/`: routes. `index.vue` is the homepage. `projects/<name>.vue` are the case studies. The `*-template.vue` pages are leftovers (issue #26).
+- `app/pages/`: routes. `index.vue` is the homepage. `projects/[slug].vue` renders every case study from `app/settings/projects.ts` (the URL is the end of the project's `ctaLink`). Holoffice's write-up is `CaseStudy-WriteupHoloffice.vue`.
 - `app/components/`: `Section-*` are homepage sections, `Item-*` are smaller pieces, `CaseStudy-*` are case study parts and the chat. Nuxt auto-imports them by name (`Section-Hero.vue` → `<SectionHero>`).
 - `app/composables/`: `useChat` and `useChatSuggestions` drive the chat UI.
 - `app/settings/`: site content as TypeScript data: `projects.ts` (project cards and case study side panel), `testimonials.ts`, `books.ts`.
@@ -32,9 +32,9 @@ The chat needs `NUXT_OPENROUTER_API_KEY` in `.env` (see `.env.example`). Everyth
 
 ## Content lives in several places
 
-A fact about a project (dates, role, title) can appear in `app/settings/projects.ts`, the page in `app/pages/projects/`, the About section, `server/assets/prompts/`, the summaries in `buildSystemPrompt.ts`, and the locale files. **When you change one, search for the others and keep them in sync.** Issue #28 tracks moving to a single source.
+A fact about a project (dates, role, title) can appear in `app/settings/projects.ts`, the Holoffice write-up, the About section, `server/assets/prompts/`, the summaries in `buildSystemPrompt.ts`, and the locale files. **When you change one, search for the others and keep them in sync.** Issue #28 tracks moving to a single source.
 
-Adding a project means: an entry in `projects.ts`, a page in `app/pages/projects/`, a slug in `PROJECT_SLUGS` and its summary, `server/assets/prompts/projects/<slug>.md`, and `case_study_chat.suggestions.<slug>` in both locale files. `tests/content.test.ts` checks these line up.
+Adding a project means: an entry in `projects.ts` (with a `ctaLink` of `/projects/<page>`), a slug in `PROJECT_SLUGS` and its summary, `server/assets/prompts/projects/<slug>.md`, and `case_study_chat.suggestions.<slug>` in both locale files. `tests/content.test.ts` checks these line up.
 
 ## Workflow
 

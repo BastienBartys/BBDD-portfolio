@@ -27,7 +27,7 @@ Server-side config expects `NUXT_OPENROUTER_API_KEY` (see `.env.example`).
 
 ### Frontend (`app/`)
 
-- `**pages/`** — Routes: main landing (`index.vue`), Holoffice case page (`holoffice.vue`), reusable case study layout (`case-study-template.vue`).
+- `**pages/`** — Routes: main landing (`index.vue`) and one case study page for every project (`projects/[slug].vue`, driven by `settings/projects.ts`).
 - `**components/**` — Sections (header, hero, projects, about, testimonials, etc.).
 - `**composables/**` — Shared Vue logic.
 - `**assets/**` — Static assets; global styles live in `**styles/main.css**` (wired in `nuxt.config.ts`).
@@ -47,7 +47,7 @@ All case studies are public. There is no password gate: anything in `app/pages/p
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22+ (CI uses 24, see `.nvmrc`)
 - [pnpm](https://pnpm.io/) (version pinned in `package.json` via `packageManager`)
 
 ### Install
@@ -91,7 +91,7 @@ BBDD-portfolio/
 │   ├── assets/
 │   ├── components/
 │   ├── composables/
-│   ├── pages/           # index, holoffice, case-study-template, …
+│   ├── pages/           # index, projects/[slug]
 │   ├── styles/          # main.css
 │   └── app.vue
 ├── i18n/
