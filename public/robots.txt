@@ -1,2 +1,4 @@
 User-Agent: *
 Disallow:
+
+Sitemap: https://bastienbartys.com/sitemap_index.xml
