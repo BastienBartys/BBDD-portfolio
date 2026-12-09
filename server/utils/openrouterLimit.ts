@@ -43,5 +43,8 @@ export function chatStreamErrorText(error: unknown): string {
     console.warn("[chat] The OpenRouter key's spending limit is reached: telling visitors to come back tomorrow.");
     return JSON.stringify(KEY_LIMIT_ERROR);
   }
+  // Visitors only see a vague message, so the cause has to reach the server logs
+  // (a retired model id took the chat down unnoticed, issue #49).
+  console.error("[chat] The reply failed:", error);
   return "An error occurred.";
 }

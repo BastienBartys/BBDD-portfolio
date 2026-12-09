@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
   const system = await buildSystemPrompt(projectSlug);
 
   const result = streamText({
-    model: openrouter("google/gemini-2.5-flash"),
+    model: openrouter(CHAT_MODEL),
     messages: await convertToModelMessages(messages),
     system,
     // Replies are meant to be short; this caps the cost of any single request.
