@@ -4,7 +4,7 @@ import { CHAT_MESSAGE_MAX_CHARS, chatErrorKind } from "../app/utils/chatError";
 import { CHAT_LIMITS, clientIp, isCrossSiteRequest, parseChatBody } from "../server/utils/chatRequest";
 import { chatStreamErrorText, isKeyLimitError } from "../server/utils/openrouterLimit";
 import { CHAT_RATE_LIMITS, createEndpointLimiter, createRateLimiter } from "../server/utils/rateLimit";
-import { promptSlugs } from "./helpers";
+import { listFiles, promptSlugs, read } from "./helpers";
 
 // Issue #9: the chat endpoints spend money on every call, so they must refuse
 // forged, oversized and malformed requests, and rate-limit everyone.
@@ -216,8 +216,30 @@ describe("OpenRouter spending limit", () => {
 
   it("shows the visitor the 'come back tomorrow' message, and nothing else leaks", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
     expect(chatErrorKind(new Error(chatStreamErrorText(openRouterError(403, "openrouter_key_limit"))))).toBe("daily_budget");
     expect(chatStreamErrorText(openRouterError(500, undefined, "secret details"))).toBe("An error occurred.");
     vi.restoreAllMocks();
+  });
+
+  it("logs other reply failures on the server (issue #49)", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const failure = openRouterError(404, undefined, "No endpoints found for google/gemini-2.5-flash");
+    chatStreamErrorText(failure);
+    expect(error).toHaveBeenCalledWith(expect.stringContaining("[chat]"), failure);
+    vi.restoreAllMocks();
+  });
+});
+
+describe("chat model (server/utils/openrouter.ts)", () => {
+  // One place to change when OpenRouter retires the model (issue #49).
+  it("every endpoint uses CHAT_MODEL instead of a hard-coded model id", () => {
+    const endpoints = listFiles("server/api/chat", /\.ts$/);
+    expect(endpoints.length).toBeGreaterThan(0);
+    for (const file of endpoints) {
+      const source = read(file);
+      expect(source, file).not.toMatch(/openrouter\(\s*["'`]/);
+      if (source.includes("openrouter(")) expect(source, file).toContain("openrouter(CHAT_MODEL)");
+    }
   });
 });

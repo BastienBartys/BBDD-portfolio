@@ -32,7 +32,7 @@ export default defineEventHandler(async (event) => {
 
   try {
     const { object } = await generateObject({
-      model: openrouter("google/gemini-2.5-flash"),
+      model: openrouter(CHAT_MODEL),
       schema: suggestionsSchema,
       system: buildSuggestionsPrompt(locale),
       messages: await convertToModelMessages(messages),
