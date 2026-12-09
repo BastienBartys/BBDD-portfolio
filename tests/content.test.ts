@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { projects } from "../app/settings/projects";
-import { LOCALES, exists, expectOnlyKnown, getKey, listFiles, loadLocale, promptSlugs, read } from "./helpers";
+import { getProjectByPage, projects } from "../app/settings/projects";
+import { LOCALES, exists, expectOnlyKnown, getKey, listFiles, loadLocale, promptSlugs } from "./helpers";
 
 // Known gaps tracked in GitHub issues. When you fix one, remove it here:
 // the test fails until you do, so this list never goes stale.
@@ -45,6 +45,12 @@ describe("projects (app/settings/projects.ts)", () => {
     for (const link of [project.ctaLink, project.previewCaseStudyLink]) {
       if (!link?.startsWith("/")) continue;
       const path = link.split(/[?#]/)[0]!.replace(/\/$/, "");
+      const caseStudy = /^\/projects\/([^/]+)$/.exec(path);
+      if (caseStudy) {
+        // Served by app/pages/projects/[slug].vue, which 404s unless a project claims the page.
+        expect(getProjectByPage(caseStudy[1]!), `${link}: no project has ctaLink "${path}"`).toBeDefined();
+        continue;
+      }
       const candidates = [`app/pages${path}.vue`, `app/pages${path}/index.vue`];
       expect(candidates.some(exists), `${link} → ${candidates.join(" or ")}`).toBe(true);
     }
@@ -63,14 +69,13 @@ describe("projects (app/settings/projects.ts)", () => {
 });
 
 describe("case study pages (app/pages/projects)", () => {
-  const pages = listFiles("app/pages/projects", /\.vue$/);
+  it("are all rendered by [slug].vue", () => {
+    expect(listFiles("app/pages/projects", /\.vue$/)).toEqual(["app/pages/projects/[slug].vue"]);
+  });
 
-  it.each(pages.map((page) => [page]))("%s uses a project slug the chat and settings know", (page) => {
-    const used = [...read(page).matchAll(/project-slug="([^"]+)"/g)].map((m) => m[1]!);
-    expect(used.length, "no <CaseStudyChat project-slug> found").toBeGreaterThan(0);
-    for (const slug of used) {
-      expect(slugs, `${page}: project-slug="${slug}" not in PROJECT_SLUGS`).toContain(slug);
-      expect(projects.map((p) => p.slug), `${page}: "${slug}" not in projects.ts`).toContain(slug);
-    }
+  it.each(projects.map((p) => [p.slug, p] as const))("%s: its case study URL leads back to it", (_slug, project) => {
+    const page = /^\/projects\/([^/]+)$/.exec(project.ctaLink ?? "")?.[1];
+    if (!page) return;
+    expect(getProjectByPage(page)?.slug).toBe(project.slug);
   });
 });

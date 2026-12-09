@@ -9,6 +9,8 @@ export interface EntryProject {
   ctaLink?: string;
   imageSrc: string;
   imageAlt: string;
+  /** Case study video in public/, named after the page (/videos/<page>.mp4). */
+  caseStudyVideo?: string;
   previewTitle?: string;
   previewIntro?: string[];
   previewCaseStudyLink?: string;
@@ -18,28 +20,6 @@ export interface EntryProject {
   previewScope?: string[];
   previewStack?: string[];
 }
-
-export const previewTemplateProject: EntryProject = {
-  slug: "case-study-preview-template",
-  title: "Template project",
-  company: "Client name",
-  date: "20XX–20XX",
-  scopes: "Product Design",
-  description:
-    "Short project summary. Describe the context, the challenge, and the outcome in two or three sentences.",
-  ctaLabel: "Read case study →",
-  imageSrc: "/images/alt.jpg",
-  imageAlt: "Project thumbnail",
-  previewTitle: "Project name",
-  previewIntro: [
-    "Short project summary. Describe the context, the challenge, and the outcome in two or three sentences.",
-  ],
-  previewCaseStudyLink: "/case-study-template",
-  previewTeam: ["1 Product manager", "2 Engineers", "1 Designer (me)"],
-  previewRole: ["Product designer", "UX/UI designer"],
-  previewScope: ["End-to-end product design"],
-  previewStack: ["Figma", "Tool name", "Tool name"],
-};
 
 export const projects: EntryProject[] = [
   {
@@ -52,6 +32,7 @@ export const projects: EntryProject[] = [
       "Holoffice is a virtual workspace designed to recreate\nthe social dynamics of a physical office for remote teams\nthrough shared digital spaces.",
     ctaLabel: "Read case study →",
     ctaLink: "/projects/holoffice",
+    caseStudyVideo: "/videos/holoffice.mp4",
     imageSrc: "/images/projects/holoffice/holoffice-thumbnail.png",
     imageAlt: "Project thumbnail",
 
@@ -120,6 +101,7 @@ export const projects: EntryProject[] = [
       "Sève is a SaaS platform that helps fashion stylists\nmanage the logistical complexity behind their work,\nfrom garment loans to brand contacts and returns.",
     ctaLabel: "Read case study →",
     ctaLink: "/projects/seve",
+    caseStudyVideo: "/videos/seve.mp4",
     imageSrc: "/images/projects/seve/seve-thumbnail.png",
     imageAlt: "Project thumbnail",
 
@@ -174,8 +156,10 @@ export const projects: EntryProject[] = [
 ];
 
 export function getProject(slug: string): EntryProject | undefined {
-  if (slug === "template" || slug === "case-study-preview-template") {
-    return previewTemplateProject;
-  }
   return projects.find((p) => p.slug === slug);
+}
+
+/** The project whose case study lives at /projects/<page> (its `ctaLink`). */
+export function getProjectByPage(page: string): EntryProject | undefined {
+  return projects.find((p) => p.ctaLink === `/projects/${page}`);
 }

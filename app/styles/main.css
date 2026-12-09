@@ -302,3 +302,15 @@ html {
 ::-webkit-scrollbar {
   width: 8px;
 }
+/* Start state for useRevealOnScroll(): hidden until GSAP fades the element in. */
+.content-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

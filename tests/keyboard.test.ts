@@ -13,7 +13,6 @@ import { listFiles, read } from "./helpers";
 // element itself (@keydown on the control) instead, or guard them like the footer does.
 // Files allowed to listen page-wide, and why:
 const ALLOWED: Record<string, string> = {
-  "app/components/ChessFlashScreen.vue": "Escape skips the intro overlay while it covers the page",
   "app/components/Section-Footer.vue": "Space at the bottom of the page goes back to the top (app/utils/backToTop.ts)",
 };
 
@@ -25,12 +24,6 @@ describe("page-wide key listeners", () => {
       (file) => !(file in ALLOWED) && GLOBAL_KEY_LISTENER.test(read(file)),
     );
     expect(offenders, "page-wide keydown/keyup listeners (see issue #13)").toEqual([]);
-  });
-
-  it("the intro screen only handles Escape", () => {
-    const file = "app/components/ChessFlashScreen.vue";
-    const keys = [...read(file).matchAll(/\.key\s*===?\s*["'`]([^"'`]+)["'`]/g)].map((m) => m[1]);
-    expect(keys).toEqual(["Escape"]);
   });
 
   it("the footer goes through the guarded Space shortcut", () => {
