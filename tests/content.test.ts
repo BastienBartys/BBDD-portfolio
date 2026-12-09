@@ -37,6 +37,11 @@ describe("projects (app/settings/projects.ts)", () => {
     expect(all.filter((slug, i) => all.indexOf(slug) !== i)).toEqual([]);
   });
 
+  it("has a unique homeOrder for each project", () => {
+    const all = projects.map((p) => p.homeOrder);
+    expect(all.filter((order, i) => all.indexOf(order) !== i)).toEqual([]);
+  });
+
   it.each(projects.map((p) => [p.slug, p] as const))("%s is known to the AI chat", (slug) => {
     expect(slugs).toContain(slug);
   });

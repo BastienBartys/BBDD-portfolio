@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import gsap from 'gsap'
 
-const LINK_SELECTOR = 'a, .link-sm'
+const LINK_SELECTOR = 'a, .link-sm, button, [role=button]'
+// Text fields keep the native caret (see main.css), so the dot hides over them.
+const TEXT_FIELD_SELECTOR = 'textarea, input'
 
 const cursor = ref<HTMLElement | null>(null)
 const isHovering = ref(false)
@@ -11,11 +13,6 @@ let xTo: gsap.QuickToFunc | null = null
 let yTo: gsap.QuickToFunc | null = null
 let onMove: ((e: MouseEvent) => void) | null = null
 let onLeave: (() => void) | null = null
-
-function isOverLink(x: number, y: number) {
-  const el = document.elementFromPoint(x, y)
-  return !!el?.closest(LINK_SELECTOR)
-}
 
 async function initCursor() {
   const canUseCustomCursor =
@@ -32,10 +29,11 @@ async function initCursor() {
   yTo = gsap.quickTo(cursor.value, 'y', { duration: 0.1, ease: 'power3.out' })
 
   onMove = (e: MouseEvent) => {
-    isVisible.value = true
+    const el = document.elementFromPoint(e.clientX, e.clientY)
+    isVisible.value = !el?.closest(TEXT_FIELD_SELECTOR)
     xTo?.(e.clientX)
     yTo?.(e.clientY)
-    isHovering.value = isOverLink(e.clientX, e.clientY)
+    isHovering.value = !!el?.closest(LINK_SELECTOR)
   }
 
   onLeave = () => {

@@ -9,6 +9,8 @@ export interface EntryProject {
   ctaLink?: string;
   imageSrc: string;
   imageAlt: string;
+  /** Position in Selected Work on the homepage, 1 first. */
+  homeOrder: number;
   /** Case study video in public/, named after the page (/videos/<page>.mp4). */
   caseStudyVideo?: string;
   previewTitle?: string;
@@ -24,6 +26,7 @@ export interface EntryProject {
 export const projects: EntryProject[] = [
   {
     slug: "holoffice",
+    homeOrder: 3,
     title: "Designing Human Remote Collaboration",
     company: "Holoffice",
     date: "2021–2024",
@@ -64,6 +67,7 @@ export const projects: EntryProject[] = [
   },
   {
     slug: "debby-drago",
+    homeOrder: 4,
     title: "Crafting an Artist’s E-Commerce",
     company: "Debby Drago",
     date: "2022–Present",
@@ -93,6 +97,7 @@ export const projects: EntryProject[] = [
   },
   {
     slug: "seve",
+    homeOrder: 2,
     title: "Simplifying Fashion Project Management",
     company: "Sève",
     date: "2021–2023",
@@ -123,6 +128,7 @@ export const projects: EntryProject[] = [
   },
   {
     slug: "armoni",
+    homeOrder: 1,
     title: "Designing Faster Emergency Decisions",
     company: "ARMoni",
     date: "2024–2025",
