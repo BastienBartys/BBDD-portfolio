@@ -314,11 +314,10 @@ onUnmounted(() => {
         <template v-if="chat.messages.length === 0">
           <!-- Suggested starter questions for the empty chat state. -->
           <button
-            v-for="(suggestion, index) in suggestionList"
+            v-for="suggestion in suggestionList"
             :key="suggestion"
             type="button"
             class="chat-reveal flex w-full items-start gap-2 text-left body-sm text-black/75 hover:text-black transition-colors disabled:opacity-50"
-            :class="index < suggestionList.length - 1 ? '' : ''"
             :disabled="isBusy"
             @mousedown.prevent
             @click="sendSuggestion(suggestion)"
@@ -333,7 +332,6 @@ onUnmounted(() => {
       <form
         data-shared="input"
         class="chat-reveal flex items-center gap-2 p-1 pl-4 bg-[#EBEBEB] rounded-sm shadow-button"
-        :class="chat.messages.length === 0 ? '' : ''"
         @submit.prevent="sendMessage"
       >
         <textarea
