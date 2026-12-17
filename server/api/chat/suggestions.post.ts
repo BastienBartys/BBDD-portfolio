@@ -1,4 +1,4 @@
-import { convertToModelMessages, generateObject } from "ai";
+import { convertToModelMessages, generateText, Output } from "ai";
 import { z } from "zod";
 
 const suggestionsSchema = z.object({
@@ -35,16 +35,16 @@ export default defineEventHandler(async (event) => {
   const openrouter = createOpenRouterClient();
 
   try {
-    const { object } = await generateObject({
+    const { output } = await generateText({
       model: openrouter(chatModelId()),
-      schema: suggestionsSchema,
+      output: Output.object({ schema: suggestionsSchema }),
       system: buildSuggestionsPrompt(locale, projectSlug),
       messages: suggestionsMessages(await convertToModelMessages(messages)),
       // Three short questions; this caps the cost of any single request.
       maxOutputTokens: 500,
       abortSignal: requestAbortSignal(event),
     });
-    return { suggestions: object.suggestions };
+    return { suggestions: output.suggestions };
   } catch (error) {
     if (isKeyLimitError(error)) throw createError(KEY_LIMIT_ERROR);
     throw error;

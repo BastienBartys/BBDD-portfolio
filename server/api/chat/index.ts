@@ -1,4 +1,4 @@
-import { streamText, convertToModelMessages } from "ai";
+import { convertToModelMessages, createUIMessageStreamResponse, streamText, toUIMessageStream } from "ai";
 
 const limiter = createEndpointLimiter(CHAT_RATE_LIMITS.chat);
 
@@ -21,5 +21,7 @@ export default defineEventHandler(async (event) => {
   });
 
   // If OpenRouter's spending limit is reached, the visitor sees "come back tomorrow".
-  return result.toUIMessageStreamResponse({ onError: chatStreamErrorText });
+  return createUIMessageStreamResponse({
+    stream: toUIMessageStream({ stream: result.stream, onError: chatStreamErrorText }),
+  });
 });

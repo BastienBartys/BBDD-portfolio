@@ -1,14 +1,18 @@
-import { nextTick, onMounted } from "vue";
-import { Chat } from "@ai-sdk/vue";
+import { nextTick, onMounted, reactive } from "vue";
+import { useChat as useAiChat } from "@ai-sdk/vue";
 import { DefaultChatTransport } from "ai";
 
 export const useChat = (projectSlug?: string) => {
-  const chat = new Chat({
-    transport: new DefaultChatTransport({
-      api: "/api/chat",
-      body: projectSlug ? { projectSlug } : {},
+  // reactive() unwraps the composable's refs, so components read chat.messages and
+  // chat.status as plain values, as they did with the Chat class it replaces (issue #61).
+  const chat = reactive(
+    useAiChat({
+      transport: new DefaultChatTransport({
+        api: "/api/chat",
+        body: projectSlug ? { projectSlug } : {},
+      }),
     }),
-  });
+  );
 
   const messageInput = ref("");
   const messageTextarea = ref();

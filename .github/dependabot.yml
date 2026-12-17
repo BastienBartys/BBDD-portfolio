@@ -6,7 +6,11 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
-      # One PR per week for all minor and patch updates, instead of one per package.
+      # The chat's AI packages only work at matching versions (issue #61): one PR for all of
+      # them, majors included. Listed first, because a package goes to the first group it matches.
+      ai-sdk:
+        patterns: ["ai", "@ai-sdk/*", "@openrouter/ai-sdk-provider"]
+      # One PR per week for all other minor and patch updates, instead of one per package.
       minor-and-patch:
         update-types: [minor, patch]
 
