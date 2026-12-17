@@ -38,3 +38,17 @@ describe("follow-up suggestions", () => {
     expect(read("server/api/chat/suggestions.post.ts")).toMatch(/buildSuggestionsPrompt\(locale, projectSlug\)/);
   });
 });
+
+describe("private life (issue #21, point 3)", () => {
+  it("the clone keeps relationships private", () => {
+    expect(system).toMatch(/PRIVATE LIFE/);
+    expect(system).toMatch(/Never mention Bastien's relationships/);
+  });
+
+  it.each(["app/settings/projects.ts", "server/assets/prompts/projects/debby-drago.md"])(
+    "%s doesn't mention a partner",
+    (file) => {
+      expect(read(file)).not.toMatch(/fianc|girlfriend|wife/i);
+    },
+  );
+});
