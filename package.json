@@ -15,7 +15,7 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {
-    "@ai-sdk/vue": "^3.0.341",
+    "@ai-sdk/vue": "^4.0.195",
     "@nuxt/fonts": "1.2.2",
     "@nuxt/icon": "2.6.5",
     "@nuxt/ui": "^4.13.2",
