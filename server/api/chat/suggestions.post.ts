@@ -12,6 +12,7 @@ function buildSuggestionsPrompt(locale?: string, projectSlug?: string): string {
   return [
     "You generate follow-up questions for a portfolio case study chat.",
     "Given the conversation so far, output exactly 3 short questions a curious visitor would naturally ask next.",
+    `The final message ("${SUGGESTIONS_REQUEST}") comes from the site, not from the visitor.`,
     ...(summary ? [`The visitor is on this case study's page: ${summary}`] : []),
     "Rules:",
     "- Be specific to what was just discussed",
@@ -38,7 +39,7 @@ export default defineEventHandler(async (event) => {
       model: openrouter(chatModelId()),
       schema: suggestionsSchema,
       system: buildSuggestionsPrompt(locale, projectSlug),
-      messages: await convertToModelMessages(messages),
+      messages: suggestionsMessages(await convertToModelMessages(messages)),
       // Three short questions; this caps the cost of any single request.
       maxOutputTokens: 500,
       abortSignal: requestAbortSignal(event),

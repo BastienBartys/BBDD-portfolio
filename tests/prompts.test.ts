@@ -1,4 +1,6 @@
+import type { ModelMessage } from "ai";
 import { describe, expect, it } from "vitest";
+import { SUGGESTIONS_REQUEST, suggestionsMessages } from "../server/utils/suggestionsMessages";
 import { read } from "./helpers";
 
 // The AI clone's rules (issue #21). These are the regressions a prompt edit can bring back.
@@ -51,4 +53,21 @@ describe("private life (issue #21, point 3)", () => {
       expect(read(file)).not.toMatch(/fianc|girlfriend|wife/i);
     },
   );
+});
+
+describe("suggestions request (issue #58)", () => {
+  // Gemini refuses a conversation that ends with the model's own turn.
+  it("ends the conversation with a user turn", () => {
+    const conversation: ModelMessage[] = [
+      { role: "user", content: "What was hard?" },
+      { role: "assistant", content: "Testing with dispatch operators." },
+    ];
+    const sent = suggestionsMessages(conversation);
+    expect(sent.at(-1)).toEqual({ role: "user", content: SUGGESTIONS_REQUEST });
+    expect(sent.slice(0, -1)).toEqual(conversation);
+  });
+
+  it("is what the endpoint sends", () => {
+    expect(read("server/api/chat/suggestions.post.ts")).toMatch(/messages: suggestionsMessages\(/);
+  });
 });
