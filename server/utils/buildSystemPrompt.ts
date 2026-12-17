@@ -1,6 +1,14 @@
 export const PROJECT_SLUGS = ["holoffice", "seve", "debby-drago", "armoni"] as const;
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
 
+/** Each project's name as the site shows it (`company` in app/settings/projects.ts). */
+const PROJECT_NAMES: Record<ProjectSlug, string> = {
+  holoffice: "Holoffice",
+  seve: "Sève",
+  "debby-drago": "Debby Drago",
+  armoni: "ARMoni",
+};
+
 const PROJECT_SUMMARIES: Record<ProjectSlug, string> = {
   holoffice:
     "Holoffice — Remote virtual office product (2021–24). Pivoted from VR to desktop; Bastien handled all user-facing design.",
@@ -68,17 +76,31 @@ function formatOtherProjects(activeSlug: ProjectSlug): string {
   return ["OTHER PROJECTS (brief — use full context only if asked)", ...lines].join("\n");
 }
 
+/**
+ * Tells the clone which case study page the visitor opened the chat on, so "this project"
+ * or a question that names no project is answered about it instead of asking which one.
+ */
+function currentPageContext(slug: ProjectSlug): string {
+  const name = PROJECT_NAMES[slug];
+  return [
+    "CURRENT PAGE",
+    `The visitor is reading the ${name} case study on your portfolio and opened this chat from that page.`,
+    `When they say "this project", "it", "here" or ask about a project without naming it, they mean ${name}: answer about ${name} directly, without asking which project they mean.`,
+    "If they name another project, answer about that one.",
+  ].join("\n");
+}
+
 async function buildProjectSection(projectSlug?: string): Promise<string> {
   if (isProjectSlug(projectSlug)) {
-    const [active, others] = await Promise.all([
-      loadProject(projectSlug),
-      Promise.resolve(formatOtherProjects(projectSlug)),
-    ]);
+    const active = await loadProject(projectSlug);
     return [
-      `CURRENT PROJECT (${projectSlug})`,
+      `CURRENT PROJECT: ${PROJECT_NAMES[projectSlug]} (the page the visitor is on)`,
       active,
       "---",
-      others,
+      formatOtherProjects(projectSlug),
+      // Last, so it's the freshest instruction when the model reads the conversation.
+      "---",
+      currentPageContext(projectSlug),
     ].join("\n\n");
   }
 
