@@ -1,6 +1,7 @@
 import type { ModelMessage } from "ai";
 import { describe, expect, it } from "vitest";
 import { SUGGESTIONS_REQUEST, suggestionsMessages } from "../server/utils/suggestionsMessages";
+import { projects } from "../app/settings/projects";
 import { read } from "./helpers";
 
 // The AI clone's rules (issue #21). These are the regressions a prompt edit can bring back.
@@ -69,5 +70,29 @@ describe("suggestions request (issue #58)", () => {
 
   it("is what the endpoint sends", () => {
     expect(read("server/api/chat/suggestions.post.ts")).toMatch(/messages: suggestionsMessages\(/);
+  });
+});
+
+describe("current page", () => {
+  // On a case study, "what was your scope on this project?" got "which project?" back:
+  // the clone had the project's notes but wasn't told the visitor was on its page.
+  const builder = read("server/utils/buildSystemPrompt.ts");
+
+  it("the chat sends the case study's project with every message", () => {
+    expect(read("app/composables/useChat.ts")).toMatch(/body: projectSlug \? \{ projectSlug \}/);
+    expect(read("app/pages/projects/[slug].vue")).toMatch(/:project-slug="project\.slug"/);
+  });
+
+  it("the system prompt tells the clone which page the visitor is on", () => {
+    expect(builder).toMatch(/currentPageContext\(projectSlug\)/);
+    expect(builder).toMatch(/without asking which project they mean/);
+  });
+
+  it("names each project as the site does", () => {
+    const block = builder.match(/PROJECT_NAMES[^{]*\{([^}]*)\}/)?.[1] ?? "";
+    const names = Object.fromEntries(
+      [...block.matchAll(/["']?([\w-]+)["']?:\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]),
+    );
+    expect(names).toEqual(Object.fromEntries(projects.map((p) => [p.slug, p.company])));
   });
 });
