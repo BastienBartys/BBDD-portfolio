@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@ai-sdk/vue": "^3.0.341",
-    "@nuxt/fonts": "0.14.0",
+    "@nuxt/fonts": "1.2.2",
     "@nuxt/icon": "2.6.5",
     "@nuxt/ui": "^4.13.2",
     "@nuxtjs/i18n": "^10.8.0",
