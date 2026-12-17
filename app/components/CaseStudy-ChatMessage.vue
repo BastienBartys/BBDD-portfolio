@@ -4,6 +4,7 @@ import type { UIMessage } from "ai";
 import type { MDCParserResult } from "@nuxtjs/mdc";
 import { parseMarkdown } from "@nuxtjs/mdc/runtime";
 import { getTextFromMessage } from "@nuxt/ui/utils/ai";
+import { CLONE_LABEL } from "~/settings/copy";
 
 const props = defineProps<{
   message: UIMessage;
@@ -74,7 +75,7 @@ onMounted(() => {
     :class="isUser ? 'items-end' : 'items-start message-enter'"
   >
     <p v-if="!isUser" class="label-sm text-black/50">
-      {{ $t("case_study_chat.clone") }}
+      {{ CLONE_LABEL }}
     </p>
 
     <p

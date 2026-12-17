@@ -16,7 +16,6 @@ Personal portfolio site for **Bastien BARTYS** — freelance 360° visual and pr
 | Framework        | [Nuxt 4](https://nuxt.com/) (SSR, file-based routing, Nitro server)                                |
 | UI               | [Nuxt UI](https://ui.nuxt.com/), [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`) |
 | Content in pages | [Nuxt MDC](https://content.nuxt.com/docs/usage/mdc) for Markdown components where needed           |
-| i18n             | [@nuxtjs/i18n](https://i18n.nuxtjs.org/) — English (default) and French; `prefix_except_default`   |
 | AI               | [Vercel AI SDK](https://sdk.vercel.ai/) + [@openrouter/ai-sdk-provider](https://openrouter.ai/)    |
 | Utilities        | [VueUse](https://vueuse.org/), [Zod](https://zod.dev/)                                             |
 
@@ -92,10 +91,9 @@ BBDD-portfolio/
 │   ├── components/
 │   ├── composables/
 │   ├── pages/           # index, projects/[slug]
+│   ├── settings/        # site content and copy (projects, chat suggestions…)
 │   ├── styles/          # main.css
 │   └── app.vue
-├── i18n/
-│   └── locales/         # en.yml, fr.yml
 ├── server/
 │   ├── api/             # chat, holoffice
 │   ├── assets/prompts/  # AI assistant context (system + per-project markdown)

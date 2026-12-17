@@ -6,33 +6,19 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: false },
   css: ["~/styles/main.css"],
-  modules: ["@nuxt/fonts", "@nuxt/icon", "@nuxt/eslint", "@vueuse/nuxt", "@nuxt/ui", "@nuxtjs/mdc", "@nuxtjs/i18n", "nuxt-security", "@nuxtjs/sitemap"],
+  modules: ["@nuxt/fonts", "@nuxt/icon", "@nuxt/eslint", "@vueuse/nuxt", "@nuxt/ui", "@nuxtjs/mdc", "nuxt-security", "@nuxtjs/sitemap"],
   // Canonical links, og:url, og:image and the sitemap resolve against this URL.
   site: {
     url: "https://bastienbartys.com",
     name: "Bastien Bartys",
   },
-  // One sitemap per locale, listed in /sitemap_index.xml (public/robots.txt points there).
-  // Static pages are found automatically; case studies come from projects.ts.
+  // A single /sitemap.xml (public/robots.txt points there). Static pages are found
+  // automatically; case studies come from projects.ts.
   sitemap: {
     urls: projects
       .filter((p) => p.ctaLink?.startsWith("/projects/"))
-      .map((p) => ({ loc: p.ctaLink!, _i18nTransform: true })),
+      .map((p) => p.ctaLink!),
     zeroRuntime: true,
-  },
-  i18n: {
-    locales: [
-      { code: "en", language: "en-US", file: "en.yml", name: "English" },
-      { code: "fr", language: "fr-FR", file: "fr.yml", name: "Français" },
-    ],
-    defaultLocale: "en",
-    strategy: "prefix_except_default",
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: "i18n_redirected",
-      redirectOn: "root",
-      alwaysRedirect: false,
-    },
   },
   vite: {
     plugins: [tailwindcss()],
@@ -41,25 +27,21 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    // The French version was dropped (issue #22). Old /fr links go to the same English page.
+    "/fr": { redirect: { to: "/", statusCode: 301 } },
+    "/fr/**": { redirect: { to: "/**", statusCode: 301 } },
+    // The sitemap index only existed for the two locales; search consoles may still ask for it.
+    "/sitemap_index.xml": { redirect: { to: "/sitemap.xml", statusCode: 301 } },
     "/holoffice": { redirect: "/projects/holoffice" },
     "/holoffice/**": { redirect: "/projects/holoffice" },
-    "/fr/holoffice": { redirect: "/fr/projects/holoffice" },
-    "/fr/holoffice/**": { redirect: "/fr/projects/holoffice" },
     "/debbydrago": { redirect: "/projects/debbydrago" },
     "/debbydrago/**": { redirect: "/projects/debbydrago" },
-    "/fr/debbydrago": { redirect: "/fr/projects/debbydrago" },
-    "/fr/debbydrago/**": { redirect: "/fr/projects/debbydrago" },
     "/seve": { redirect: "/projects/seve" },
     "/seve/**": { redirect: "/projects/seve" },
     "/seves": { redirect: "/projects/seve" },
-    "/fr/seve": { redirect: "/fr/projects/seve" },
-    "/fr/seve/**": { redirect: "/fr/projects/seve" },
-    "/fr/seves": { redirect: "/fr/projects/seve" },
     // Route rules match case-insensitively (Nuxt ≥ 4.6), so these also cover /ARMoni.
     "/armoni": { redirect: "/projects/armoni" },
     "/armoni/**": { redirect: "/projects/armoni" },
-    "/fr/armoni": { redirect: "/fr/projects/armoni" },
-    "/fr/armoni/**": { redirect: "/fr/projects/armoni" },
   },
   runtimeConfig: {
     openrouterApiKey: "",

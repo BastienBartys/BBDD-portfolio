@@ -58,7 +58,7 @@ onUnmounted(() => {
 <template>
   <div ref="root" class="flex flex-col gap-2">
     <p class="label-sm text-black/50">
-      {{ $t("case_study_chat.follow_up") }}
+      Continue the conversation
     </p>
 
     <template v-if="loading">
