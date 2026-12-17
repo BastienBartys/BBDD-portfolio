@@ -14,10 +14,11 @@ describe("SEO", () => {
     expect(template, "titleTemplate must use the page title").toMatch(/\$\{title\}|%s/);
   });
 
-  it("app.vue sets a canonical link, og:url and a locale-dependent og:locale", () => {
+  it("app.vue sets a canonical link, og:url and og:locale", () => {
     expect(app).toMatch(/rel:\s*'canonical'/);
     expect(app).toMatch(/ogUrl:\s*pageUrl/);
-    expect(app).not.toMatch(/ogLocale:\s*'/);
+    // English only since issue #22.
+    expect(app).toMatch(/ogLocale:\s*'en_GB'/);
   });
 
   it("case studies set their own social card title, description and image", () => {
@@ -36,6 +37,8 @@ describe("SEO", () => {
     expect(config).toMatch(/url:\s*"https:\/\/bastienbartys\.com"/);
     // Case study URLs come from projects.ts, so a new project is listed automatically.
     expect(config).toMatch(/urls:\s*projects/);
-    expect(read("public/robots.txt")).toMatch(/^Sitemap: https:\/\/bastienbartys\.com\/sitemap_index\.xml$/m);
+    // One locale, so one sitemap: /sitemap.xml, not a /sitemap_index.xml of per-locale sitemaps.
+    expect(read("public/robots.txt")).toMatch(/^Sitemap: https:\/\/bastienbartys\.com\/sitemap\.xml$/m);
+    expect(config).not.toMatch(/_i18nTransform/);
   });
 });

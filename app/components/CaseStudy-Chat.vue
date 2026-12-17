@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { getTextFromMessage } from "@nuxt/ui/utils/ai";
 import { useChat } from "~/composables/useChat";
 import { CHAT_MESSAGE_MAX_CHARS, chatErrorKind } from "~/utils/chatError";
+import { CLONE_LABEL } from "~/settings/copy";
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -22,13 +23,11 @@ const props = withDefaults(defineProps<{
   scrollTrigger: false,
 });
 
-const { locale, t } = useI18n();
 const { chat, messageInput, messageTextarea } = useChat(props.projectSlug);
 
 const { suggestionList, isLoadingSuggestions, isBusy } = useChatSuggestions(chat, {
   suggestionsSlug: () => props.suggestionsSlug ?? props.projectSlug,
   projectSlug: () => props.projectSlug,
-  locale: () => locale.value,
 });
 
 const root = ref<HTMLElement | null>(null)
@@ -130,11 +129,11 @@ const hasError = computed(() => chat.status === "error")
 const errorText = computed(() => {
   switch (chatErrorKind(chat.error)) {
     case "rate_limited":
-      return t("case_study_chat.error_rate_limited")
+      return "You've sent a lot of messages in a short time. Please wait a few minutes and try again."
     case "daily_budget":
-      return t("case_study_chat.error_daily_budget")
+      return "The clone has answered all the questions it can for today. Come back tomorrow!"
     default:
-      return t("case_study_chat.error")
+      return "Sorry, I couldn't answer that. Please try again in a moment."
   }
 })
 
@@ -251,7 +250,7 @@ onUnmounted(() => {
           class="flex flex-col gap-1 items-start message-enter"
         >
           <p class="label-sm text-black/50">
-            {{ $t("case_study_chat.clone") }}
+            {{ CLONE_LABEL }}
           </p>
           <div class="flex items-center gap-1.5 py-2 px-1">
             <span class="size-1.5 rounded-full bg-black/30 animate-[bounce_1s_infinite]" />
@@ -267,7 +266,7 @@ onUnmounted(() => {
           class="flex flex-col gap-1 items-start message-enter"
         >
           <p class="label-sm text-black/50">
-            {{ $t("case_study_chat.clone") }}
+            {{ CLONE_LABEL }}
           </p>
           <p class="body-sm text-black/75">
             {{ errorText }}
@@ -278,7 +277,7 @@ onUnmounted(() => {
             @mousedown.prevent
             @click="retry"
           >
-            {{ $t("case_study_chat.retry") }}
+            Try again
           </button>
         </div>
 
@@ -340,7 +339,7 @@ onUnmounted(() => {
           v-model="messageInput"
           rows="1"
           :maxlength="CHAT_MESSAGE_MAX_CHARS"
-          :placeholder="$t('chat.placeholder')"
+          placeholder="Ask about projects, hobbies..."
           class="resize-none my-1 flex-1 bg-transparent body-sm text-black/75 placeholder:text-black/40 focus:outline-none"
           @keydown.enter.exact.prevent="sendMessage"
           @focus="onInputFocus"
@@ -351,7 +350,7 @@ onUnmounted(() => {
           type="submit"
           class="flex items-center justify-center aspect-square w-10 mt-auto disabled:opacity-30 transition-colors"
           :disabled="!messageInput.trim() || isBusy"
-          :aria-label="$t('case_study_chat.send')"
+          aria-label="Send message"
           @mousedown.prevent
         >
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="size-5 resize-none text-black/50" stroke="currentColor" stroke-width="2">

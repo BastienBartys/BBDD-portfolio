@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { chatSuggestions } from "../app/settings/copy";
 import { getProjectByPage, projects } from "../app/settings/projects";
-import { LOCALES, exists, expectOnlyKnown, getKey, listFiles, loadLocale, promptSlugs } from "./helpers";
+import { exists, expectOnlyKnown, listFiles, promptSlugs } from "./helpers";
 
 // Known gaps tracked in GitHub issues. When you fix one, remove it here:
 // the test fails until you do, so this list never goes stale.
@@ -65,11 +66,15 @@ describe("projects (app/settings/projects.ts)", () => {
     expect(exists(`public${project.imageSrc}`), `public${project.imageSrc}`).toBe(true);
   });
 
-  it.each(projects.map((p) => [p.slug] as const))("%s has starter chat suggestions in every locale", (slug) => {
-    for (const code of LOCALES) {
-      const items = getKey(loadLocale(code), `case_study_chat.suggestions.${slug}`);
-      expect(Array.isArray(items) && items.length > 0, `${code}: case_study_chat.suggestions.${slug}`).toBe(true);
-    }
+  it.each(projects.map((p) => [p.slug] as const))("%s has starter chat suggestions", (slug) => {
+    const items = chatSuggestions[slug] ?? [];
+    expect(items.length, `chatSuggestions["${slug}"] in app/settings/copy.ts`).toBeGreaterThan(0);
+    expect(items.filter((item) => !item.trim()), `empty suggestion for ${slug}`).toEqual([]);
+  });
+
+  it("has no chat suggestions for a project that doesn't exist", () => {
+    const known = projects.map((p) => p.slug);
+    expect(Object.keys(chatSuggestions).filter((slug) => !known.includes(slug))).toEqual([]);
   });
 });
 

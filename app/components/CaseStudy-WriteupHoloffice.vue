@@ -1,5 +1,4 @@
-<!-- Holoffice case study write-up, shown on /projects/holoffice.
-     English only for now: whether it moves to the locale files depends on #22. -->
+<!-- Holoffice case study write-up, shown on /projects/holoffice. -->
 <template>
   <div class="flex flex-col gap-8 pt-4">
     <section class="content-reveal flex flex-col gap-2">

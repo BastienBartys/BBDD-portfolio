@@ -3,7 +3,6 @@
 // (app/pages/projects/[slug].vue). The site URL comes from `site.url` in nuxt.config.ts.
 const site = useSiteConfig()
 const route = useRoute()
-const { locale, locales } = useI18n()
 
 const siteName = 'Bastien Bartys'
 const homeTitle = 'Bastien Bartys · Design & build solutions that matter.'
@@ -13,10 +12,6 @@ const color = `#363430`
 
 // The page's own address, without query or hash: canonical link and og:url.
 const pageUrl = computed(() => new URL(route.path, site.url).href)
-// "en-US" → "en_US"
-const ogLocale = computed(() =>
-  (locales.value.find((l) => l.code === locale.value)?.language ?? 'en-US').replace('-', '_'),
-)
 
 useHead({
   link: [{ rel: 'canonical', href: pageUrl }],
@@ -30,7 +25,7 @@ useSeoMeta({
   description,
 
   //Open graph
-  ogLocale,
+  ogLocale: 'en_GB',
   ogType: 'website',
   ogSiteName: siteName,
   ogUrl: pageUrl,

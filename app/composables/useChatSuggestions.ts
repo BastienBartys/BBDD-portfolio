@@ -1,4 +1,5 @@
 import type { UIMessage } from "ai";
+import { chatSuggestions } from "~/settings/copy";
 
 type ChatLike = {
   messages: UIMessage[];
@@ -11,24 +12,15 @@ export function useChatSuggestions(
     suggestionsSlug: MaybeRefOrGetter<string | undefined>;
     /** The case study the chat is on, so follow-ups stay about that project. */
     projectSlug?: MaybeRefOrGetter<string | undefined>;
-    locale?: MaybeRefOrGetter<string>;
   },
 ) {
-  const { tm, rt } = useI18n();
-
   const dynamicSuggestions = ref<string[]>([]);
   const isLoadingSuggestions = ref(false);
   let abortController: AbortController | null = null;
 
-  const locale = computed(() => toValue(options.locale) ?? "en");
-
   const initialSuggestions = computed(() => {
     const slug = toValue(options.suggestionsSlug);
-    if (!slug) return [];
-
-    const items = tm(`case_study_chat.suggestions.${slug}`) as unknown;
-    if (!Array.isArray(items)) return [];
-    return items.map((item) => rt(item as Parameters<typeof rt>[0]));
+    return slug ? [...(chatSuggestions[slug] ?? [])] : [];
   });
 
   const suggestionList = computed(() => {
@@ -55,7 +47,6 @@ export function useChatSuggestions(
         body: {
           messages: chat.messages,
           projectSlug: toValue(options.projectSlug),
-          locale: locale.value,
         },
         signal: abortController.signal,
       });
