@@ -81,7 +81,7 @@ export const projects: EntryProject[] = [
 
     previewIntro: [
       "Debby Drago is an independent artist creating handmade dragons, jewelry, and collectible pieces for an international audience.",
-      "Working closely with the artist (my fiancee), we developed the brand identity, e-commerce presence, and product presentation to transform a long-time hobby into a structured business.",
+      "Working closely with the artist, I developed the brand identity, the online store and the product presentation that turned a long-time hobby into a structured business.",
     ],
     previewCaseStudyLink: "/projects/debbydrago",
     previewTeam: [

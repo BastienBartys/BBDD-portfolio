@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import { read } from "./helpers";
+
+// The AI clone's rules (issue #21). These are the regressions a prompt edit can bring back.
+const system = read("server/assets/prompts/system.md");
+
+describe("AI clone prompt (server/assets/prompts/system.md)", () => {
+  it("allows the light markdown the chat renders, and doesn't also forbid it", () => {
+    expect(system).toMatch(/light markdown/i);
+    expect(system).not.toMatch(/no markdown/i);
+  });
+
+  it("forbids inventing facts and points binding questions to the real Bastien", () => {
+    expect(system).toMatch(/Never invent/);
+    expect(system).toMatch(/AI clone/);
+    expect(system).toMatch(/email/i);
+  });
+
+  it("answers in the visitor's language instead of guessing French", () => {
+    expect(system).toMatch(/language the visitor writes in/);
+    expect(system).not.toMatch(/Prefer French/);
+  });
+});
+
+describe("Holoffice wording", () => {
+  // Blaming an investor in a public chatbot is a reputational risk (issue #21, point 2).
+  it.each(["server/assets/prompts/projects/holoffice.md", "app/components/CaseStudy-WriteupHoloffice.vue"])(
+    "%s doesn't blame the investor",
+    (file) => {
+      expect(read(file)).not.toMatch(/investor/i);
+    },
+  );
+});
+
+describe("follow-up suggestions", () => {
+  it("send the case study's project so follow-ups stay on it", () => {
+    expect(read("app/composables/useChatSuggestions.ts")).toMatch(/projectSlug: toValue\(options\.projectSlug\)/);
+    expect(read("server/api/chat/suggestions.post.ts")).toMatch(/buildSuggestionsPrompt\(locale, projectSlug\)/);
+  });
+});
+
+describe("private life (issue #21, point 3)", () => {
+  it("the clone keeps relationships private", () => {
+    expect(system).toMatch(/PRIVATE LIFE/);
+    expect(system).toMatch(/Never mention Bastien's relationships/);
+  });
+
+  it.each(["app/settings/projects.ts", "server/assets/prompts/projects/debby-drago.md"])(
+    "%s doesn't mention a partner",
+    (file) => {
+      expect(read(file)).not.toMatch(/fianc|girlfriend|wife/i);
+    },
+  );
+});

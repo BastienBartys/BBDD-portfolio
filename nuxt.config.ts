@@ -63,6 +63,8 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     openrouterApiKey: "",
+    // NUXT_CHAT_MODEL overrides the chat's default model (CHAT_MODEL in server/utils/openrouter.ts).
+    chatModel: "",
   },
   // Security headers (issue #11). Everything the site loads is same-origin: scripts, fonts
   // (@nuxt/fonts self-hosts them), images, videos and the chat stream. Nuxt's inline config

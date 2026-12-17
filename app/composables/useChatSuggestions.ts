@@ -9,6 +9,8 @@ export function useChatSuggestions(
   chat: ChatLike,
   options: {
     suggestionsSlug: MaybeRefOrGetter<string | undefined>;
+    /** The case study the chat is on, so follow-ups stay about that project. */
+    projectSlug?: MaybeRefOrGetter<string | undefined>;
     locale?: MaybeRefOrGetter<string>;
   },
 ) {
@@ -52,6 +54,7 @@ export function useChatSuggestions(
         method: "POST",
         body: {
           messages: chat.messages,
+          projectSlug: toValue(options.projectSlug),
           locale: locale.value,
         },
         signal: abortController.signal,

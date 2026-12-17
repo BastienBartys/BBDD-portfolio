@@ -56,6 +56,11 @@ async function loadProject(slug: ProjectSlug): Promise<string> {
   }
 }
 
+/** The one-line summary of a project, for prompts that don't need its full context. */
+export function projectSummary(projectSlug?: string): string | undefined {
+  return isProjectSlug(projectSlug) ? PROJECT_SUMMARIES[projectSlug] : undefined;
+}
+
 function formatOtherProjects(activeSlug: ProjectSlug): string {
   const lines = PROJECT_SLUGS.filter((slug) => slug !== activeSlug).map(
     (slug) => `- ${PROJECT_SUMMARIES[slug]}`,

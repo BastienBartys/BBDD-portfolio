@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
   const system = await buildSystemPrompt(projectSlug);
 
   const result = streamText({
-    model: openrouter(CHAT_MODEL),
+    model: openrouter(chatModelId()),
     messages: await convertToModelMessages(messages),
     system,
     // Replies are meant to be short; this caps the cost of any single request.

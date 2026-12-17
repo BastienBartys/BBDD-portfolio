@@ -232,14 +232,15 @@ describe("OpenRouter spending limit", () => {
 });
 
 describe("chat model (server/utils/openrouter.ts)", () => {
-  // One place to change when OpenRouter retires the model (issue #49).
-  it("every endpoint uses CHAT_MODEL instead of a hard-coded model id", () => {
+  // One place to change when OpenRouter retires the model (issue #49), overridable
+  // with NUXT_CHAT_MODEL (issue #21).
+  it("every endpoint uses chatModelId() instead of a hard-coded model id", () => {
     const endpoints = listFiles("server/api/chat", /\.ts$/);
     expect(endpoints.length).toBeGreaterThan(0);
     for (const file of endpoints) {
       const source = read(file);
       expect(source, file).not.toMatch(/openrouter\(\s*["'`]/);
-      if (source.includes("openrouter(")) expect(source, file).toContain("openrouter(CHAT_MODEL)");
+      if (source.includes("openrouter(")) expect(source, file).toContain("openrouter(chatModelId())");
     }
   });
 });

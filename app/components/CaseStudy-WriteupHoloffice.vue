@@ -52,13 +52,13 @@
         Good product ≠ Sellable product
       </p>
       <p class="body-md text-black/75">
-        The lack of sales channels and constant opposition between the founder's and investor's visions drove what could have been an amazing product into the ground.
+        We built a product with a clear purpose, but we sold it only to businesses and never built a real sales channel. Good design doesn't sell a product on its own.
       </p>
       <p class="body-md font-medium text-black mt-2">
         Measure, Document, Leverage
       </p>
       <p class="body-md text-black/75">
-        My biggest mistake while working on this project has been to not measure and document my work enough.
+        My biggest mistake was not measuring and documenting my work enough. Today I set success metrics at the start of a project and keep a record of design decisions.
       </p>
     </section>
   </div>
