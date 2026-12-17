@@ -27,6 +27,7 @@ const { chat, messageInput, messageTextarea } = useChat(props.projectSlug);
 
 const { suggestionList, isLoadingSuggestions, isBusy } = useChatSuggestions(chat, {
   suggestionsSlug: () => props.suggestionsSlug ?? props.projectSlug,
+  projectSlug: () => props.projectSlug,
   locale: () => locale.value,
 });
 
