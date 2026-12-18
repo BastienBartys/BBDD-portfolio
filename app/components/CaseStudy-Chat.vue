@@ -261,7 +261,7 @@ onUnmounted(() => {
         v-if="isExpanded"
         type="button"
         class="chat-done"
-        aria-label="Close the chat"
+        aria-label="Done, close the chat"
         @click="onInputEscape"
       >
         Done
@@ -573,6 +573,12 @@ onUnmounted(() => {
 
 .chat-input:focus-within {
   box-shadow: 0 0 0 1px var(--cs-green, #378137), 0 0 0 4px rgba(55, 129, 55, 0.12);
+}
+
+/* The field's ring is drawn by .chat-input:focus-within; the global :focus-visible outline
+   (unlayered, so it beats Tailwind's focus:outline-none) would draw a second one inside it. */
+.chat-input textarea:focus-visible {
+  outline: none;
 }
 
 .chat-input textarea {

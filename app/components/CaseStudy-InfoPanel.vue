@@ -56,7 +56,7 @@ onMounted(async () => {
     } else {
       revealed.value = true;
     }
-  }, panelRef);
+  }, panelRef.value ?? undefined);
 });
 
 onUnmounted(() => {

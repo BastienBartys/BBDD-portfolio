@@ -157,3 +157,19 @@ The clone now has context for all eight projects (`server/assets/prompts/project
 - [ ] Should `More Work` have `id="more-work"` added to the header nav? (Currently the header only links to `#work`.)
 - [ ] Should the generated placeholder SVGs be replaced before this branch is merged, or is it okay to merge the layout now and swap art later?
 - [ ] I couldn't run `pnpm` in this environment (the shim is broken); I used the local Nuxt/Vitest/ESLint entry points. Is that an environment issue you already know about?
+
+---
+
+## 7. White-card redesign: new UI strings and a known limitation (QA pass, 2026-12-18)
+
+New interface text introduced by the redesign. Please confirm the wording, or give replacements:
+
+- [ ] Chat card: "Ask my clone" (title, also the button on "coming soon" pages), "Answers about <project> and my work" (subtitle), "Typing…", "Try asking" (label above the starter questions), "Done" (closes the mobile full-screen chat; screen readers hear "Done, close the chat").
+- [ ] Case study header: "All work" (back pill), "Case study / <project>" (breadcrumb), "Case study" eyebrow and "Close ×" on the info panel.
+- [ ] Bottom navigation: "Back to — All work" and "Next case study — <project>".
+- [ ] "Coming soon" card: "In progress" stamp, "Case study coming soon", "The full write-up is on its way. In the meantime, ask my clone about this project."
+- [ ] Homepage: "Skip to content" (keyboard-only link), "Four case studies. Each page has an AI clone of me you can ask about the work.", "Local time", "Read case study", "Preview case study".
+
+Known layout limitation:
+
+- [ ] On desktop, Holoffice's info panel scrolls away with the page while only the chat card stays pinned (sticky). On long write-ups the project facts are out of view after the first screen. Keep as is, or should the whole left column (info panel + chat) stick?
