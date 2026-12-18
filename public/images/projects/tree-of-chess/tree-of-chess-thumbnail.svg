@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Abstract 3D chess tree placeholder">
+  <defs>
+    <radialGradient id="tc-bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#2B2318"/>
+      <stop offset="0.55" stop-color="#17130E"/>
+      <stop offset="1" stop-color="#0E0C09"/>
+    </radialGradient>
+    <radialGradient id="tc-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#D9B778" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#D9B778" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="tc-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#tc-bg)"/>
+  <circle cx="600" cy="360" r="330" fill="url(#tc-glow)"/>
+
+  <g fill="none" stroke="#D9B778" opacity="0.10">
+    <circle cx="600" cy="360" r="140"/>
+    <circle cx="600" cy="360" r="230"/>
+    <circle cx="600" cy="360" r="320"/>
+    <ellipse cx="600" cy="360" rx="420" ry="160"/>
+    <ellipse cx="600" cy="360" rx="540" ry="220"/>
+  </g>
+
+  <g fill="none" stroke="#D9B778" stroke-linecap="round">
+    <!-- root to level 1 -->
+    <path d="M600 610L600 492" stroke-width="6" opacity="0.85"/>
+    <!-- level 1 to level 2 -->
+    <path d="M600 492L430 372" stroke-width="5" opacity="0.8"/>
+    <path d="M600 492L770 372" stroke-width="5" opacity="0.8"/>
+    <path d="M600 492L600 356" stroke-width="4" opacity="0.45"/>
+    <!-- level 2 to level 3 -->
+    <path d="M430 372L286 272" stroke-width="4" opacity="0.75"/>
+    <path d="M430 372L500 250" stroke-width="4" opacity="0.7"/>
+    <path d="M770 372L700 250" stroke-width="4" opacity="0.7"/>
+    <path d="M770 372L914 272" stroke-width="4" opacity="0.75"/>
+    <!-- level 3 to level 4 -->
+    <path d="M286 272L190 190" stroke-width="3" opacity="0.7"/>
+    <path d="M286 272L346 158" stroke-width="3" opacity="0.6"/>
+    <path d="M500 250L438 140" stroke-width="3" opacity="0.6"/>
+    <path d="M500 250L566 120" stroke-width="3" opacity="0.7"/>
+    <path d="M700 250L634 120" stroke-width="3" opacity="0.7"/>
+    <path d="M700 250L762 140" stroke-width="3" opacity="0.6"/>
+    <path d="M914 272L854 158" stroke-width="3" opacity="0.6"/>
+    <path d="M914 272L1010 190" stroke-width="3" opacity="0.7"/>
+    <!-- level 4 to level 5 -->
+    <path d="M190 190L132 128" stroke-width="2.5" opacity="0.6"/>
+    <path d="M190 190L238 96" stroke-width="2.5" opacity="0.5"/>
+    <path d="M346 158L316 78" stroke-width="2.5" opacity="0.55"/>
+    <path d="M438 140L468 68" stroke-width="2.5" opacity="0.5"/>
+    <path d="M566 120L536 52" stroke-width="2.5" opacity="0.6"/>
+    <path d="M634 120L664 52" stroke-width="2.5" opacity="0.6"/>
+    <path d="M762 140L794 78" stroke-width="2.5" opacity="0.55"/>
+    <path d="M854 158L884 78" stroke-width="2.5" opacity="0.5"/>
+    <path d="M1010 190L968 96" stroke-width="2.5" opacity="0.5"/>
+    <path d="M1010 190L1068 128" stroke-width="2.5" opacity="0.6"/>
+  </g>
+
+  <g>
+    <circle cx="600" cy="610" r="18" fill="#241D13" stroke="#D9B778" stroke-width="4"/>
+    <circle cx="600" cy="492" r="22" fill="#D9B778"/>
+    <circle cx="430" cy="372" r="18" fill="#241D13" stroke="#D9B778" stroke-width="4"/>
+    <circle cx="770" cy="372" r="18" fill="#241D13" stroke="#D9B778" stroke-width="4"/>
+    <circle cx="600" cy="356" r="9" fill="#D9B778" opacity="0.55"/>
+
+    <circle cx="286" cy="272" r="14" fill="#241D13" stroke="#D9B778" stroke-width="3.5"/>
+    <circle cx="500" cy="250" r="14" fill="#241D13" stroke="#D9B778" stroke-width="3.5"/>
+    <circle cx="700" cy="250" r="14" fill="#241D13" stroke="#D9B778" stroke-width="3.5"/>
+    <circle cx="914" cy="272" r="14" fill="#241D13" stroke="#D9B778" stroke-width="3.5"/>
+
+    <!-- highlighted node -->
+    <circle cx="700" cy="250" r="44" fill="#F4E8D2" opacity="0.12" filter="url(#tc-soft)"/>
+    <circle cx="700" cy="250" r="20" fill="#F4E8D2" stroke="#D9B778" stroke-width="3"/>
+
+    <g fill="#D9B778">
+      <circle cx="190" cy="190" r="10"/>
+      <circle cx="346" cy="158" r="8"/>
+      <circle cx="438" cy="140" r="8"/>
+      <circle cx="566" cy="120" r="10"/>
+      <circle cx="634" cy="120" r="10"/>
+      <circle cx="762" cy="140" r="8"/>
+      <circle cx="854" cy="158" r="8"/>
+      <circle cx="1010" cy="190" r="10"/>
+    </g>
+    <g fill="#F4E8D2">
+      <circle cx="132" cy="128" r="6"/>
+      <circle cx="238" cy="96" r="6"/>
+      <circle cx="316" cy="78" r="6"/>
+      <circle cx="468" cy="68" r="6"/>
+      <circle cx="536" cy="52" r="6"/>
+      <circle cx="664" cy="52" r="6"/>
+      <circle cx="794" cy="78" r="6"/>
+      <circle cx="884" cy="78" r="6"/>
+      <circle cx="968" cy="96" r="6"/>
+      <circle cx="1068" cy="128" r="6"/>
+    </g>
+  </g>
+
+  <g opacity="0.75">
+    <path d="M72 84h148" stroke="#D9B778" stroke-width="3" stroke-linecap="round"/>
+    <path d="M72 104h96" stroke="#D9B778" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    <path d="M980 590h148" stroke="#D9B778" stroke-width="3" stroke-linecap="round"/>
+    <path d="M1032 610h96" stroke="#D9B778" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  </g>
+</svg>

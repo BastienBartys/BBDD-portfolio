@@ -1,4 +1,13 @@
-export const PROJECT_SLUGS = ["holoffice", "seve", "debby-drago", "armoni"] as const;
+export const PROJECT_SLUGS = [
+  "holoffice",
+  "seve",
+  "debby-drago",
+  "armoni",
+  "nozaiko",
+  "nippit",
+  "tastd",
+  "tree-of-chess",
+] as const;
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
 
 /** Each project's name as the site shows it (`company` in app/settings/projects.ts). */
@@ -7,6 +16,10 @@ const PROJECT_NAMES: Record<ProjectSlug, string> = {
   seve: "Sève",
   "debby-drago": "Debby Drago",
   armoni: "ARMoni",
+  nozaiko: "Nozaiko",
+  nippit: "Nippit",
+  tastd: "TASTd",
+  "tree-of-chess": "Tree of Chess",
 };
 
 const PROJECT_SUMMARIES: Record<ProjectSlug, string> = {
@@ -18,6 +31,14 @@ const PROJECT_SUMMARIES: Record<ProjectSlug, string> = {
     "Debby Drago — Personal project (2025–now). Online shop built from scratch: branding, product listings, order management.",
   armoni:
     "ARMoni — Decision-making platform for emergency dispatch operators (2024–25). Bastien was co-founder and CPO: vision, strategy, and product foundations.",
+  nozaiko:
+    "Nozaiko — Multi-user inventory web app (2026). Solo design and build: items, stock levels, low-stock alerts and an activity trail.",
+  nippit:
+    "Nippit — Desktop music-library tool (2026). Solo project: YouTube downloads, waveform trimming, AI-assisted tags, BPM sorting and playlist export.",
+  tastd:
+    "TASTd — City-exploration app (2026). Solo project: stamp and collect places and build a personal map, on iOS (SwiftUI) and Android (Flutter) with one Supabase backend.",
+  "tree-of-chess":
+    "Tree of Chess — Chess opening-analysis prototype (2026). Solo project: PGN collections rendered as an interactive 3D move tree with per-node statistics.",
 };
 
 const storage = useStorage("assets:server");

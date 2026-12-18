@@ -2,7 +2,10 @@
 import { projects } from "../settings/projects";
 
 // Two per row on desktop, in homeOrder.
-const featured = [...projects].sort((a, b) => a.homeOrder - b.homeOrder).slice(0, 4);
+const featured = [...projects]
+    .filter((project) => !project.isSideProject)
+    .sort((a, b) => a.homeOrder - b.homeOrder)
+    .slice(0, 4);
 </script>
 
 <template>

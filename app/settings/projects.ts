@@ -11,6 +11,8 @@ export interface EntryProject {
   imageAlt: string;
   /** Position in Selected Work on the homepage, 1 first. */
   homeOrder: number;
+  /** Side project shown in the "More Work" gray-card section instead of Selected Work. */
+  isSideProject?: boolean;
   /** Case study video in public/, named after the page (/videos/<page>.mp4). */
   caseStudyVideo?: string;
   previewTitle?: string;
@@ -158,6 +160,106 @@ export const projects: EntryProject[] = [
       "Excel", 
       "Cursor"
     ],
+  },
+  {
+    slug: "nozaiko",
+    homeOrder: 5,
+    isSideProject: true,
+    title: "Making Stock Feel Obvious",
+    company: "Nozaiko",
+    date: "2026",
+    scopes: "Product Design · Development",
+    description:
+      "Nozaiko is a small inventory workspace for teams\nthat need to know what they have, what is running\nlow, and who changed what — without a spreadsheet.",
+    ctaLabel: "Preview case study →",
+    ctaLink: "/projects/nozaiko",
+    imageSrc: "/images/projects/nozaiko/nozaiko-thumbnail.svg",
+    imageAlt: "Nozaiko placeholder visual",
+
+    previewIntro: [
+      "Nozaiko is a multi-user inventory app for small teams: items, quantities, low-stock alerts and an activity trail, designed to work as well on a phone as on a laptop.",
+      "I designed and built the first version end to end — data model, flows, interface and the installable PWA — as a solo side project.",
+    ],
+    previewCaseStudyLink: "/projects/nozaiko",
+    previewTeam: ["Solo project"],
+    previewRole: ["Product designer", "Developer"],
+    previewScope: ["Design and build a multi-user inventory app"],
+    previewStack: ["Next.js", "Supabase", "Tailwind CSS"],
+  },
+  {
+    slug: "nippit",
+    homeOrder: 6,
+    isSideProject: true,
+    title: "A Studio Desk for Digital Music",
+    company: "Nippit",
+    date: "2026",
+    scopes: "Product Design · Development",
+    description:
+      "Nippit is a desktop music library that turns a\nfolder of downloads into a tidy archive: trim,\ntag, sort by tempo, and export playlists.",
+    ctaLabel: "Preview case study →",
+    ctaLink: "/projects/nippit",
+    imageSrc: "/images/projects/nippit/nippit-thumbnail.svg",
+    imageAlt: "Nippit placeholder visual",
+
+    previewIntro: [
+      "Nippit is a single-user desktop app for collecting music from YouTube, trimming intros and outros, fixing tags with AI help, measuring BPM and building tempo-ordered playlists.",
+      "It is a personal tool built around a keyboard-heavy workflow: bulk downloads, a waveform trimmer, and plain JSON data that stays next to the music.",
+    ],
+    previewCaseStudyLink: "/projects/nippit",
+    previewTeam: ["Solo project"],
+    previewRole: ["Product designer", "Developer"],
+    previewScope: ["Design and build a personal music library tool"],
+    previewStack: ["HTML", "CSS", "JavaScript", "yt-dlp", "FFmpeg"],
+  },
+  {
+    slug: "tastd",
+    homeOrder: 7,
+    isSideProject: true,
+    title: "A City Kept Like a Stamp Collection",
+    company: "TASTd",
+    date: "2026",
+    scopes: "Product Design · Mobile Development",
+    description:
+      "TASTd is a city-exploration app: stamp the places\nyou love, build a personal map, and see what your\ncircle is discovering.",
+    ctaLabel: "Preview case study →",
+    ctaLink: "/projects/tastd",
+    imageSrc: "/images/projects/tastd/tastd-thumbnail.svg",
+    imageAlt: "TASTd placeholder visual",
+
+    previewIntro: [
+      "TASTd is a personal map of the places you have been: save and stamp them, group them into themed collections, and follow what friends are finding.",
+      "It ships as an iOS app in SwiftUI and an Android app in Flutter, sharing one Supabase backend and localized in five languages.",
+    ],
+    previewCaseStudyLink: "/projects/tastd",
+    previewTeam: ["Solo project"],
+    previewRole: ["Product designer", "Mobile developer"],
+    previewScope: ["Design and build a cross-platform city-exploration app"],
+    previewStack: ["SwiftUI", "Flutter", "Supabase", "Mapbox"],
+  },
+  {
+    slug: "tree-of-chess",
+    homeOrder: 8,
+    isSideProject: true,
+    title: "Seeing Chess Openings as a Tree",
+    company: "Tree of Chess",
+    date: "2026",
+    scopes: "Data Visualization · Product Design",
+    description:
+      "Tree of Chess turns PGN collections into a\nnavigable 3D map of openings, with the games\nand stats behind every move.",
+    ctaLabel: "Preview case study →",
+    ctaLink: "/projects/tree-of-chess",
+    imageSrc: "/images/projects/tree-of-chess/tree-of-chess-thumbnail.svg",
+    imageAlt: "Tree of Chess placeholder visual",
+
+    previewIntro: [
+      "Tree of Chess turns a collection of PGN games into an interactive 3D tree: each move is a node, each branch an opening, and every node carries the games and statistics behind it.",
+      "Built as a prototype to explore how chess players read opening data — a three-dimensional graph, filters, and a dashboard for the selected move.",
+    ],
+    previewCaseStudyLink: "/projects/tree-of-chess",
+    previewTeam: ["Solo project"],
+    previewRole: ["Product designer", "Developer"],
+    previewScope: ["Design and build an opening-analysis prototype"],
+    previewStack: ["Nuxt 4", "Three.js", "chess.js", "PostgreSQL"],
   },
 ];
 

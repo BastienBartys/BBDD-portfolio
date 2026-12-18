@@ -201,6 +201,37 @@ h3 {
   color: #378137;
 }
 
+/* "Gray card" (design/gray-card): the almost-white surface used for side projects
+   in More Work. It reads slightly lighter than the #F0F0F0 grid while keeping the
+   same hairline border language. */
+.gray-card {
+  position: relative;
+  background: linear-gradient(180deg, #FCFCFB 0%, #F5F5F3 100%);
+  box-shadow:
+    inset 0 0 0 0.5px #E6E6E3,
+    0 0 0 0.5px #E6E6E3,
+    0 10px 24px -18px rgba(0, 0, 0, 0.28);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.gray-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 0.5px #DCDCD8,
+    0 0 0 0.5px #DCDCD8,
+    0 18px 36px -22px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gray-card {
+    transition: none;
+  }
+
+  .gray-card:hover {
+    transform: none;
+  }
+}
+
 /* Variables for shadows */
 .shadow-project-grid {
   box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
