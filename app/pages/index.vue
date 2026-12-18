@@ -14,7 +14,7 @@ useHead({
       name: 'Bastien Bartys',
       url: site.url,
       image: `${site.url}/images/profile_pic.png`,
-      sameAs: ['https://www.linkedin.com/in/bb-dd'],
+      sameAs: ['https://www.linkedin.com/in/bb-dd', 'https://github.com/BastienBartys'],
     }),
   }],
 })

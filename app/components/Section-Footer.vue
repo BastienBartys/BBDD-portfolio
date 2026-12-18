@@ -89,6 +89,12 @@ function scrollToTop(event: Event) {
             </a>
           </li>
           <li>
+            <a href="https://github.com/BastienBartys" target="_blank" rel="noopener noreferrer" class="btn btn-paper">
+              <img src="/icons/github.svg" alt="" width="16" height="16" class="size-4 opacity-70" />
+              github
+            </a>
+          </li>
+          <li>
             <a href="/CV-BARTYS-BASTIEN-fr.pdf" download="CV-BARTYS-BASTIEN.pdf" class="btn btn-paper">
               <img src="/icons/cv.svg" alt="" width="16" height="16" class="size-4 opacity-70" />
               download my cv
