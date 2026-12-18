@@ -1,30 +1,34 @@
 <script setup lang="ts">
 import { testimonials } from "../settings/testimonials";
 
-// One row of three on desktop.
+// One row of three on desktop; the middle card sits a little lower for rhythm (translate, so the row keeps one height).
 const shownTestimonials = testimonials.slice(0, 3);
 </script>
 
 <template>
-    <div class="flex flex-col">
-        <div class="flex flex-col gap-2 px-8 py-4 items-start md:flex-row md:items-center">
-            <p class="text-[21px] leading-[24px] text-black/75 mr-auto">Words from Colleagues and Freelance Clients</p>
+    <section id="testimonials" aria-labelledby="testimonials-title" class="flex flex-col gap-10 lg:gap-14">
+        <ItemSectionHeading
+            index="03"
+            eyebrow="Testimonials"
+            title="Words from Colleagues and Freelance Clients"
+            heading-id="testimonials-title"
+        >
             <a
                 href="https://www.linkedin.com/in/bb-dd/details/recommendations/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="link-sm w-fit"
-            >View reviews on LinkedIn</a>
-        </div>
-        <div class="box-parent flex flex-col md:grid md:grid-cols-[32px_repeat(6,1fr)_32px]">
-            <ItemGrid />
-            <ItemTestimonials
-                v-for="testimonial in shownTestimonials"
+                class="group btn btn-paper"
+            >View reviews on LinkedIn <span class="arrow-nudge" aria-hidden="true">↗</span></a>
+        </ItemSectionHeading>
+
+        <ul class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5 lg:gap-6">
+            <li
+                v-for="(testimonial, index) in shownTestimonials"
                 :key="testimonial.name"
-                :project="testimonial"
-                class="col-span-2"
-            />
-            <ItemGrid />
-        </div>
-    </div>
+                :class="index === 1 ? 'lg:translate-y-12' : undefined"
+            >
+                <ItemTestimonials :testimonial="testimonial" />
+            </li>
+        </ul>
+    </section>
 </template>

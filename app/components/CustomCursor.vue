@@ -70,28 +70,35 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* A small ink-green dot that opens into a soft ring over links and buttons, in the
+   same hairline-and-paper language as the cards. */
 .custom-cursor {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 2147483647;
-  width: 16px;
-  height: 16px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: #378137;
+  box-shadow: 0 0 0 0 rgb(55 129 55 / 0);
   pointer-events: none;
   opacity: 1;
   transition:
-    width 0.25s ease,
-    height 0.25s ease,
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
     opacity 0.25s ease;
   will-change: transform, width, height, opacity;
 }
 
 .custom-cursor--hover {
-  width: 40px;
-  height: 40px;
-  opacity: 0.25;
+  width: 44px;
+  height: 44px;
+  background: rgb(55 129 55 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(55 129 55 / 0.55);
+  backdrop-filter: blur(1px);
 }
 
 .custom-cursor--hidden {

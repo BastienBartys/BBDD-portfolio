@@ -49,6 +49,8 @@ onUnmounted(() => {
   window.removeEventListener('keydown', onKeydown)
 })
 
+const year = new Date().getFullYear()
+
 function scrollToTop(event: Event) {
   const target = event.currentTarget as HTMLElement | null
   const scrollContainer = target?.closest('[data-scroll-container="true"]') as HTMLElement | null
@@ -63,36 +65,62 @@ function scrollToTop(event: Event) {
 </script>
 
 <template>
-    <div class="grid grid-cols-8 h-auto w-full">
-        <!-- logo div -->
-      <div class="col-span-6 md:col-span-3">
-        <NuxtLink to="/" class="box-child-md flex justify-start items-center">
-          <img src="/icons/logo.svg" class="size-[24px] opacity-75 hover:opacity-100"/>
-          <p class="text-[18px] leading-[24px] text-black/75">BARTYS Bastien</p>
-          <p class="hidden md:block body-sm select-none text-black/25">|</p>
-          <p class="hidden md:block body-sm text-black/75">Product Owner</p>
-        </NuxtLink>
+  <footer id="contact" aria-labelledby="contact-title" class="w-full">
+    <div class="paper-card-raised flex flex-col gap-12 p-6 sm:p-10 lg:gap-16 lg:p-14">
+      <!-- Contact -->
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div class="flex flex-col gap-4">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title" class="display-xl max-w-[12ch] text-balance">
+            Let’s build something <span class="italic text-accent">that matters.</span>
+          </h2>
+        </div>
+        <ul class="flex flex-wrap gap-2.5">
+          <li>
+            <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <img src="/icons/email.svg" alt="" width="16" height="16" class="size-4 invert" />
+              e-mail
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com/in/bb-dd" target="_blank" rel="noopener noreferrer" class="btn btn-paper">
+              <img src="/icons/linkedin.svg" alt="" width="16" height="16" class="size-4 opacity-70" />
+              linkedin
+            </a>
+          </li>
+          <li>
+            <a href="/CV-BARTYS-BASTIEN-fr.pdf" download="CV-BARTYS-BASTIEN.pdf" class="btn btn-paper">
+              <img src="/icons/cv.svg" alt="" width="16" height="16" class="size-4 opacity-70" />
+              download my cv
+            </a>
+          </li>
+        </ul>
       </div>
 
-        <!-- to top div -->
-        <div class="col-span-2 flex items-center justify-center md:col-span-2">
-            <button
-              id="back-to-top"
-              type="button"
-              class="flex rounded-sm gap-1 p-2 bg-button shadow-button"
-              @click="scrollToTop"
-            >
-                <p class="label-sm text-black/75">back to top</p>
-                <p class="hidden md:block label-sm text-black/75" aria-hidden="true">␣</p>
-            </button>
+      <!-- Signature row -->
+      <div class="hairline-t flex flex-col gap-5 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <NuxtLink to="/" class="group flex min-h-11 items-center gap-3 self-start rounded-full pr-2 sm:self-auto">
+          <span class="grid size-9 place-items-center rounded-full bg-paper card-hairline">
+            <img src="/icons/logo.svg" alt="" width="20" height="20" class="size-5 opacity-75 transition-opacity group-hover:opacity-100" />
+          </span>
+          <span class="font-serif text-[19px] leading-none text-ink">BARTYS Bastien</span>
+          <span class="h-4 w-px bg-hairline-strong" aria-hidden="true" />
+          <span class="font-sans text-[14px] text-ink/55">Product Owner</span>
+        </NuxtLink>
+
+        <div class="flex items-center justify-between gap-4 sm:justify-end">
+          <p class="text-meta">© {{ year }}</p>
+          <button
+            id="back-to-top"
+            type="button"
+            class="btn btn-paper"
+            @click="scrollToTop"
+          >
+            back to top
+            <span class="keycap hidden md:inline-flex" aria-hidden="true">␣</span>
+          </button>
         </div>
-        <!-- contact div -->
-        <div class="col-span-8 row-start-1 flex items-center align-end justify-center p-4 gap-2 md:col-span-3 md:row-start-auto md:justify-end">
-            <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer" class="link-sm">e-mail</a>
-            <p class="label-sm select-none text-black/25">|</p>
-            <a href="https://linkedin.com/in/bb-dd" target="_blank" rel="noopener noreferrer" class="link-sm">linkedin</a>
-            <p class="label-sm select-none text-black/25">|</p>
-            <a href="/CV-BARTYS-BASTIEN-fr.pdf" download="CV-BARTYS-BASTIEN.pdf" class="link-sm">download my cv</a>
-        </div>
+      </div>
     </div>
+  </footer>
 </template>

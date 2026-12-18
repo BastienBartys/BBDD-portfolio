@@ -8,7 +8,8 @@ const siteName = 'Bastien Bartys'
 const homeTitle = 'Bastien Bartys · Design & build solutions that matter.'
 const description = 'Product Owner Product Owner turning needs into clear priorities.'
 const image = `${site.url}/images/og-image.jpg`
-const color = `#363430`
+// Matches the warm canvas behind the white cards (main.css --color-canvas).
+const color = `#F3F2EE`
 
 // The page's own address, without query or hash: canonical link and og:url.
 const pageUrl = computed(() => new URL(route.path, site.url).href)
@@ -60,8 +61,8 @@ html,
   margin: 0;
   padding: 0;
   height: 100%;
-  font-family: "Instrument Serif";
-  color: black;
+  font-family: "Instrument Serif", ui-serif, Georgia, serif;
+  color: #161614;
   background-color: transparent;
 }
 </style>

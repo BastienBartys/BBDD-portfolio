@@ -62,6 +62,7 @@ onUnmounted(() => {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  border-radius: inherit;
   background: radial-gradient(
     ellipse 250% 100% at 50% 100%,
     #e5664d 0%,

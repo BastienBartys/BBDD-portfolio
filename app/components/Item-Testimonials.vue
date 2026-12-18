@@ -1,18 +1,39 @@
 <script setup lang="ts">
 import type { EntryTestimonial } from "../settings/testimonials";
 
-defineProps<{
-  project: EntryTestimonial;
+const props = defineProps<{
+  testimonial: EntryTestimonial;
 }>();
+
+// "Julia S." → "JS", for the monogram.
+const initials = computed(() =>
+  props.testimonial.name
+    .split(/\s+/)
+    .map((part) => part.charAt(0))
+    .join("")
+    .slice(0, 2)
+    .toUpperCase(),
+);
 </script>
 
 <template>
-    <div class="flex flex-col p-8 gap-2 shadow-child">
-        <div class="flex flex-col">
-            <p class="text-[21px] leading-[24px] text-black/75">{{ project.name }}</p>
-            <p class="label-sm text-black/25">{{ project.companyAndRole }}</p>
-        </div>
-        <p class="body-sm italic text-black/75">{{ project.quote }}</p>
-        <p class="label-sm text-black/50">{{ project.origin }}</p>
-    </div>
+    <figure data-reveal class="paper-card flex h-full flex-col justify-between gap-10 overflow-hidden p-6 lg:p-8">
+
+        <blockquote class="relative">
+            <p class="font-serif text-[23px] italic leading-[1.22] tracking-[-0.012em] text-ink/85 text-pretty lg:text-[26px]">
+                {{ testimonial.quote }}
+            </p>
+        </blockquote>
+
+        <figcaption class="hairline-t flex items-center gap-3 pt-5">
+            <span
+                class="grid size-11 shrink-0 place-items-center rounded-full bg-accent-soft font-sans text-[13px] font-medium tracking-[0.02em] text-accent"
+                aria-hidden="true"
+            >{{ initials }}</span>
+            <span class="flex min-w-0 flex-col gap-0.5">
+                <span class="font-sans text-[15px] font-medium tracking-[-0.01em] text-ink">{{ testimonial.name }}</span>
+                <span class="text-meta">{{ testimonial.companyAndRole }} · {{ testimonial.origin }}</span>
+            </span>
+        </figcaption>
+    </figure>
 </template>

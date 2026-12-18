@@ -1,8 +1,83 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+/* ==========================================================================
+   White-card design system
+   --------------------------------------------------------------------------
+   Almost-white paper cards (#FCFCFB → #F8F8F5) with hairline borders and soft,
+   layered shadows, sitting on a warm off-white canvas. Instrument Serif for
+   display, Instrument Sans for everything else, green accent #378137.
+
+   1. Tokens (@theme: also exposed as Tailwind utilities, e.g. bg-paper, text-ink)
+   2. Base elements
+   3. Primitives (@layer components, so Tailwind utilities can override them)
+   4. Type scale
+   5. Motion
+   6. Legacy classes still used by the case study pages, remapped to the new look
+   ========================================================================== */
+
+/* 1. Tokens --------------------------------------------------------------- */
 @theme {
-  --font-sans: "Instrument Sans", sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --color-canvas: #F3F2EE;
+  --color-canvas-deep: #ECEBE6;
+  --color-paper: #FCFCFB;
+  --color-paper-2: #F8F8F5;
+  --color-well: #F1F0EC;
+  --color-hairline: #E6E4DE;
+  --color-hairline-strong: #D9D6CE;
+  --color-ink: #161614;
+  --color-accent: #378137;
+  --color-accent-soft: #E7EFE6;
+
+  --radius-card: 24px;
+  --radius-card-sm: 16px;
+  --radius-frame: 14px;
+
+  --shadow-hairline: 0 0 0 1px rgb(22 22 20 / 0.06);
+  --shadow-card:
+    0 0 0 1px rgb(22 22 20 / 0.05),
+    0 1px 1px rgb(22 22 20 / 0.03),
+    0 2px 4px -1px rgb(22 22 20 / 0.04),
+    0 12px 28px -14px rgb(22 22 20 / 0.12);
+  --shadow-card-raised:
+    0 0 0 1px rgb(22 22 20 / 0.05),
+    0 1px 2px rgb(22 22 20 / 0.04),
+    0 6px 12px -4px rgb(22 22 20 / 0.05),
+    0 28px 56px -24px rgb(22 22 20 / 0.20);
+  --shadow-card-hover:
+    0 0 0 1px rgb(22 22 20 / 0.07),
+    0 2px 4px rgb(22 22 20 / 0.04),
+    0 12px 24px -8px rgb(22 22 20 / 0.08),
+    0 36px 64px -28px rgb(22 22 20 / 0.26);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 2. Base elements -------------------------------------------------------- */
+html {
+  background-color: var(--color-canvas);
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% -10%, #FAF9F6 0%, rgb(250 249 246 / 0) 70%),
+    var(--color-canvas);
+  color: var(--color-ink);
 }
 
 /* Custom cursor (desktop pointer only) */
@@ -17,19 +92,14 @@ html.custom-cursor-active input {
   cursor: text !important;
 }
 
-/* Variables for quality of life */
-html {
-  background: radial-gradient(ellipse 100vw 100vh at 50% 15%, #f5f5f5 0%, #EBEBEB 100%);
-}
-
 a,
 button {
   transition: opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 ::selection {
-  background: #E7EBE7;
-  color: #378137;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
 }
 
 button, img, svg {
@@ -37,23 +107,459 @@ button, img, svg {
   -webkit-user-drag: none; /* prevents dragging images */
 }
 
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  background: radial-gradient(ellipse 100vw 100vh at 50% 15%, #f5f5f5 0%, #EBEBEB 100%);
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* Variables for divs */
+/* Chromium/Safari */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+@layer base {
+  /* Headings: serif, regular weight. The homepage sizes them with the display-*
+     classes below; these defaults still serve the case study pages. In @layer base
+     so classes and utilities on a heading win over them. */
+  h1 {
+    font-family: var(--font-serif);
+    font-size: 38px;
+    line-height: 48px;
+    color: var(--color-ink);
+    font-weight: 400;
+  }
+
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: 48px;
+      line-height: 56px;
+    }
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-size: 31px;
+    line-height: 40px;
+    color: var(--color-ink);
+    font-weight: 400;
+  }
+
+  h3 {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    line-height: 32px;
+    color: rgb(22 22 20 / 0.85);
+    font-weight: 400;
+  }
+}
+
+/* 3. Primitives ----------------------------------------------------------- */
+@layer components {
+  /* The page background. */
+  .canvas {
+    background:
+      radial-gradient(ellipse 120% 60% at 50% -10%, #FAF9F6 0%, rgb(250 249 246 / 0) 70%),
+      var(--color-canvas);
+  }
+
+  /* Paper card: the base surface. A top-down paper gradient, a hairline ring
+     and a soft shadow stack; the inset highlight gives the top edge some light. */
+  .paper-card {
+    position: relative;
+    background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-2) 100%);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  }
+
+  /* Same surface, lifted further off the canvas (hero, footer). */
+  .paper-card-raised {
+    position: relative;
+    background: linear-gradient(180deg, #FDFDFC 0%, var(--color-paper-2) 100%);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card-raised), inset 0 1px 0 rgb(255 255 255 / 0.95);
+  }
+
+  /* Add to a paper card that is a link: it lifts on hover and focus. */
+  .paper-card-interactive {
+    transition:
+      transform 0.5s var(--ease-out-soft),
+      box-shadow 0.5s var(--ease-out-soft);
+  }
+
+  .paper-card-interactive:hover,
+  .paper-card-interactive:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover), inset 0 1px 0 rgb(255 255 255 / 0.95);
+  }
+
+  .paper-card-interactive:focus-visible {
+    outline-offset: 4px;
+    border-radius: var(--radius-card);
+  }
+
+  /* Card whose title link covers the whole card: the link's ::after stretches over
+     it, and the card shows the focus ring instead of the (small) link text. */
+  .stretched-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: var(--radius-card);
+  }
+
+  .stretched-link:focus-visible {
+    outline: none;
+  }
+
+  .paper-card-interactive:has(.stretched-link:focus-visible) {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover), inset 0 1px 0 rgb(255 255 255 / 0.95);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  /* A recessed tray in the canvas, for groups of cards (More Work). */
+  .paper-well {
+    position: relative;
+    background: var(--color-canvas-deep);
+    border-radius: calc(var(--radius-card) + 8px);
+    box-shadow:
+      inset 0 0 0 1px rgb(22 22 20 / 0.04),
+      inset 0 2px 6px rgb(22 22 20 / 0.05);
+  }
+
+  /* Picture frame inside a card: a slightly darker mat with a hairline. */
+  .paper-frame {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--color-well);
+    border-radius: var(--radius-frame);
+    box-shadow: inset 0 0 0 1px rgb(22 22 20 / 0.06);
+  }
+
+  /* The hairline drawn over the frame's content (images cover the inset shadow). */
+  .paper-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(22 22 20 / 0.07);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Hairline border and divider. */
+  .card-hairline {
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+  }
+
+  .hairline-t {
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  /* Small pill used for scopes and skills. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--color-paper);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.005em;
+    color: rgb(22 22 20 / 0.7);
+    white-space: nowrap;
+  }
+
+  /* Buttons. Primary is ink, secondary is paper. Both are at least 44px tall. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition:
+      transform 0.3s var(--ease-out-soft),
+      box-shadow 0.3s var(--ease-out-soft),
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: linear-gradient(180deg, #2A2A27 0%, #161614 100%);
+    color: #FCFCFB;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 0 0 1px #161614,
+      0 6px 14px -6px rgb(22 22 20 / 0.45);
+  }
+
+  .btn-primary:hover {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      0 0 0 1px #161614,
+      0 10px 20px -8px rgb(22 22 20 / 0.5);
+  }
+
+  .btn-paper {
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--color-paper-2) 100%);
+    color: rgb(22 22 20 / 0.85);
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      0 0 0 1px var(--color-hairline-strong),
+      0 2px 4px -2px rgb(22 22 20 / 0.12);
+  }
+
+  .btn-paper:hover {
+    color: var(--color-ink);
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      0 0 0 1px #C9C6BD,
+      0 6px 12px -6px rgb(22 22 20 / 0.18);
+  }
+
+  /* Keyboard key glyph inside a button (back to top: ␣). */
+  .keycap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 5px;
+    background: var(--color-well);
+    box-shadow: inset 0 -1px 0 rgb(22 22 20 / 0.12), 0 0 0 1px var(--color-hairline);
+    font-size: 11px;
+    color: rgb(22 22 20 / 0.55);
+  }
+
+  /* Text link with an underline that grows in from the left. */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease-out-soft), color 0.2s ease;
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Arrow that nudges right when its group is hovered. */
+  .arrow-nudge {
+    display: inline-block;
+    transition: transform 0.35s var(--ease-out-soft);
+  }
+
+  .group:hover .arrow-nudge,
+  .group:focus-visible .arrow-nudge,
+  .group:has(:focus-visible) .arrow-nudge {
+    transform: translateX(4px);
+  }
+
+  /* Image that slowly zooms when its card is hovered. */
+  .zoom-on-hover {
+    transition: transform 0.9s var(--ease-out-soft);
+  }
+
+  .group:hover .zoom-on-hover,
+  .group:has(:focus-visible) .zoom-on-hover {
+    transform: scale(1.035);
+  }
+}
+
+/* 4. Type scale ----------------------------------------------------------- */
+@layer components {
+  .display-2xl {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(56px, 11vw, 132px);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+    color: var(--color-ink);
+  }
+
+  .display-xl {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+  }
+
+  .display-lg {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    color: var(--color-ink);
+  }
+
+  .display-md {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(24px, 2.2vw, 30px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+  }
+
+  .display-sm {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  .text-lead {
+    font-family: var(--font-sans);
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+    color: rgb(22 22 20 / 0.72);
+  }
+
+  .text-body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: -0.006em;
+    color: rgb(22 22 20 / 0.72);
+  }
+
+  .text-meta {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    color: rgb(22 22 20 / 0.5);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Small caps label above headings and inside cards. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(22 22 20 / 0.45);
+  }
+
+  /* Project and section numbers. */
+  .index-numeral {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 5. Motion --------------------------------------------------------------- */
+
+/* Start state for useRevealOnScroll() (case study pages): hidden until GSAP fades
+   the element in. The homepage reveals [data-reveal] elements from pages/index.vue,
+   which only hides what is below the fold, so nothing flashes on load. */
+.content-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .paper-card-interactive,
+  .zoom-on-hover,
+  .arrow-nudge,
+  .btn {
+    transition: none;
+  }
+
+  .paper-card-interactive:hover,
+  .paper-card-interactive:focus-visible,
+  .paper-card-interactive:has(.stretched-link:focus-visible),
+  .group:hover .zoom-on-hover,
+  .group:has(:focus-visible) .zoom-on-hover,
+  .group:hover .arrow-nudge,
+  .group:focus-visible .arrow-nudge,
+  .group:has(:focus-visible) .arrow-nudge {
+    transform: none;
+  }
+}
+
+/* Watchface (Item-PastPresentFuture): a paper bezel around the dial. */
+.box-watchface {
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(160deg, #FFFFFF 0%, #ECEAE4 100%);
+  box-shadow:
+    0 0 0 1px rgb(22 22 20 / 0.08),
+    inset 0 1px 0 #FFFFFF,
+    inset -3px 3px 6px rgb(22 22 20 / 0.10),
+    0 8px 16px -8px rgb(22 22 20 / 0.25);
+  pointer-events: none;
+}
+
+/* Watchface glass reflection */
+.box-watchface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(-55deg, #737373 10%, #FFFFFFBF 30%, #FFFFFFE6 35%, #737373 45%, #FFFFFFBF 60%, #FFFFFF 65%, #737373 100%);
+  mix-blend-mode: color-dodge;
+  opacity: 15%;
+  z-index: 10;
+}
+
+/* 6. Legacy classes --------------------------------------------------------
+   The flat #F0F0F0 grid is gone from the homepage. The case study pages still use
+   some of these names, so they now resolve to the white-card surface and hairlines
+   instead of being removed. Prefer the primitives above in new code. */
+
+/** @deprecated use .paper-card */
 .box-parent {
   position: relative;
   width: 100%;
-  background: #F0F0F0;
+  background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-2) 100%);
 }
 
 .box-parent::after {
   content: "";
-  box-shadow: inset 0 0 0 0.5px #CCCCCC, 0 0 0 0.5px #CCCCCC;
+  box-shadow: inset 0 0 0 1px var(--color-hairline);
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -70,284 +576,106 @@ body {
   padding: 32px;
 }
 
+/** @deprecated used by Item-Grid only */
 .box-grid {
   position: relative;
   width: 100%;
-  /* It's a copy of Shadow child */
-  box-shadow: inset 0 0 0 0.5px #E0E0E0, 0 0 0 0.5px #E0E0E0; 
+  box-shadow: inset 0 0 0 0.5px var(--color-hairline), 0 0 0 0.5px var(--color-hairline);
 }
 
-/* Variables for colors */
-.bg-local-gradient {
-  background: radial-gradient(ellipse 250% 100% at 50% 100%, #E5664D 0%, #F6AA5E 20%, #FBD051 40%, #A4BBE4 65%, #454DEF 100%);
-}
-
-.bg-local-gradient-night {
-  background: linear-gradient(180deg, #191970 0%, #002 100%);
+/** @deprecated use .card-hairline */
+.shadow-child {
+  box-shadow: inset 0 0 0 0.5px var(--color-hairline), 0 0 0 0.5px var(--color-hairline);
 }
 
 .bg-body {
-  background: radial-gradient(ellipse 100vw 100vh at 50% 15%, #f5f5f5 0%, #EBEBEB 100%);
-  
-}
-
-.bg-active-nav {
-  background: radial-gradient(ellipse 125% 100% at 50% 100%, #F5D9A3 0%, #C5A159 100%);
-  
+  background:
+    radial-gradient(ellipse 120% 60% at 50% -10%, #FAF9F6 0%, rgb(250 249 246 / 0) 70%),
+    var(--color-canvas);
 }
 
 .bg-bg {
-  background: #F0F0F0;
+  background: var(--color-paper-2);
 }
 
+/** @deprecated use .btn.btn-paper */
 .bg-button {
-  background: radial-gradient(ellipse 150% 100% at 50% 10%, #F5F5F5 0%, #EBEBEB 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--color-paper-2) 100%);
 }
 
-.bg-pill {
-  background: linear-gradient(180deg, #1F1F1F 0%, #292929 100%);
+/** @deprecated use .btn.btn-paper */
+.shadow-button {
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 0 0 1px var(--color-hairline-strong),
+    0 2px 4px -2px rgb(22 22 20 / 0.12);
 }
 
-.bg-star-glow {
-  background: radial-gradient(circle, #F7E1B6 8%, #F7E1B600 100%);
+.shadow-book {
+  box-shadow:
+    0 1px 2px rgb(22 22 20 / 0.10),
+    0 10px 20px -8px rgb(22 22 20 / 0.28),
+    inset -2px 0 2px 0 rgb(255 255 255 / 0.5);
 }
 
 .text-primary {
-  color: #378137;
-}
-
-/* Variables for texts */
-h1 {
-  font-family: "Instrument Serif", serif;
-  font-size: 38px;
-  line-height: 48px;
-  color: #000;
-  font-weight: 400;
-}
-
-@media (min-width: 1024px) {
-  h1 {
-    font-size: 48px;
-    line-height: 56px;
-  }
-}
-
-h2 {
-  font-family: "Instrument Serif", serif;
-  font-size: 31px;
-  line-height: 40px;
-  color: #000;
-  font-weight: 400;
-}
-
-h3 {
-  font-family: "Instrument Serif", serif;
-  font-size: 25px;
-  line-height: 32px;
-  color: #000000BF;
-  font-weight: 400;
+  color: var(--color-accent);
 }
 
 .title-lg {
-  font-family: "Instrument Serif", serif;
+  font-family: var(--font-serif);
   font-size: 25px;
   line-height: 32px;
-  color: #000000BF;
+  color: rgb(22 22 20 / 0.85);
   font-weight: 400;
 }
 
 .title-md {
-  font-family: "Instrument Serif", serif;
+  font-family: var(--font-serif);
   font-size: 19px;
   line-height: 24px;
 }
 
-
 .body-md {
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   line-height: 24px;
 }
 
 .body-sm {
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   line-height: 16px;
 }
 
 .label-sm {
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   line-height: 16px;
   letter-spacing: -0.015em;
 }
 
 .label-lg {
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 31px;
   line-height: 32px;
 }
 
 .link-sm {
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   line-height: 16px;
   letter-spacing: -0.015em;
   text-decoration: underline;
+  text-underline-offset: 3px;
   color: #378137BF;
 }
 
 .link-sm:hover {
-  color: #378137;
+  color: var(--color-accent);
 }
 
-/* "Gray card" (design/gray-card): the almost-white surface used for side projects
-   in More Work. It reads slightly lighter than the #F0F0F0 grid while keeping the
-   same hairline border language. */
-.gray-card {
-  position: relative;
-  background: linear-gradient(180deg, #FCFCFB 0%, #F5F5F3 100%);
-  box-shadow:
-    inset 0 0 0 0.5px #E6E6E3,
-    0 0 0 0.5px #E6E6E3,
-    0 10px 24px -18px rgba(0, 0, 0, 0.28);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.gray-card:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 0 0 0.5px #DCDCD8,
-    0 0 0 0.5px #DCDCD8,
-    0 18px 36px -22px rgba(0, 0, 0, 0.35);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gray-card {
-    transition: none;
-  }
-
-  .gray-card:hover {
-    transform: none;
-  }
-}
-
-/* Variables for shadows */
-.shadow-project-grid {
-  box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
-}
-
-.shadow-child {
-  box-shadow: inset 0 0 0 0.5px #E0E0E0, 0 0 0 0.5px #E0E0E0;
-}
-
-.shadow-button {
-  box-shadow:
-  inset 0 1px 2px rgba(255,255,255,0.08),
-  1px 0 0 0 rgba(0,0,0,0.3),
-  -1px 0 0 0 rgba(0,0,0,0.3),
-  0 1px 0 0 rgba(0,0,0,0.3),
-  0 -1px 0 0 rgba(0,0,0,0.3),
-  -1px 1px 2px 0 rgba(0,0,0,0.3),
-  inset 0 0 0 1px #378137BF;
-}
-
-.shadow-book {
-  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1), inset -2px 0px 2px 0px rgba(255, 255, 255, 0.5);
-}
-
-.shadow-password {
-  box-shadow: inset 0 -1px 0 0px #378137;
-}
-
-/* Variables for watchfaces */
-.box-watchface {
-  overflow: hidden;
-  position: relative;
-  background-color: #F0F0F0;
-  border: 1px solid #E0E0E0;
-  box-shadow: inset -4px 4px 4px 0 #00000026;
-  pointer-events: none;
-}
-
-/* Watchface overlay */
-.box-watchface::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(-55deg, #737373 10%, #FFFFFFBF 30%, #FFFFFFE6 35%, #737373 45%, #FFFFFFBF 60%, #FFFFFF 65%, #737373 100%);
-  mix-blend-mode: color-dodge;
-  opacity: 15%;
-  z-index: 10;
-}
-
-@keyframes books-marquee {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.books-marquee-viewport {
-  overflow: hidden;
-  padding: 0 16px 24px;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 12%,
-    black 88%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 12%,
-    black 88%,
-    transparent
-  );
-}
-
-.books-marquee-track {
-  display: flex;
-  width: max-content;
-  align-items: flex-end;
-  animation: books-marquee 70s linear infinite;
-  will-change: transform;
-}
-
-.books-marquee-group {
-  display: flex;
-  flex-shrink: 0;
-  align-items: flex-end;
-  gap: 16px;
-  padding-right: 16px;
-}
-
-/* Variables for scrollbar*/
-
-@media (prefers-reduced-motion: reduce) {
-  .books-marquee-track {
-    animation: none;
-  }
-}
-
-/* Firefox */
-html {
-  scrollbar-width: thin;
-}
-
-/* Chromium/Safari */
-::-webkit-scrollbar {
-  width: 8px;
-}
-/* Start state for useRevealOnScroll(): hidden until GSAP fades the element in. */
-.content-reveal {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .content-reveal {
-    opacity: 1;
-    transform: none;
-  }
+/* Item-Star glow */
+.bg-star-glow {
+  background: radial-gradient(circle, #F7E1B6 8%, #F7E1B600 100%);
 }

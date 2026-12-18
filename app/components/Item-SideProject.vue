@@ -1,46 +1,51 @@
 <script setup lang="ts">
 import type { EntryProject } from "../settings/projects";
 
-defineProps<{
+const props = defineProps<{
   project: EntryProject;
   index: number;
 }>();
+
+const number = computed(() => String(props.index + 1).padStart(2, "0"));
+const ctaText = computed(() => props.project.ctaLabel.replace(/\s*→\s*$/, ""));
 </script>
 
 <template>
-    <NuxtLink
+    <article
         v-if="project.ctaLink"
-        :to="project.ctaLink"
-        class="gray-card group relative flex flex-col gap-4 p-6"
+        data-reveal
+        class="group paper-card paper-card-interactive flex flex-col gap-5 p-2.5 sm:p-3"
     >
-        <!-- Corner hover elements, same language as the Selected Work cards -->
-        <img src="/corner_tr.svg" alt="" class="pointer-events-none absolute top-0 right-0 opacity-0 transition-opacity duration-500 ease group-hover:opacity-100" aria-hidden="true" />
-        <img src="/corner_bl.svg" alt="" class="pointer-events-none absolute bottom-0 left-0 opacity-0 transition-opacity duration-500 ease group-hover:opacity-100" aria-hidden="true" />
-
-        <!-- Index + date -->
-        <div class="flex items-center justify-between">
-            <span class="label-sm text-black/25">{{ String(index + 1).padStart(2, "0") }}</span>
-            <span class="label-sm text-black/25">{{ project.date }}</span>
+        <div class="paper-frame aspect-[16/10]">
+            <img
+                :src="project.imageSrc"
+                :alt="project.imageAlt"
+                width="1600"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+                class="zoom-on-hover absolute inset-0 size-full object-cover"
+            />
         </div>
 
-        <!-- Thumbnail -->
-        <img
-            :src="project.imageSrc"
-            :alt="project.imageAlt"
-            class="aspect-video w-full object-cover shadow-child"
-            loading="lazy"
-        />
-
-        <!-- Content -->
-        <div class="flex flex-col gap-2">
-            <h3>{{ project.title }}</h3>
-            <div class="flex items-center gap-2">
-                <p class="body-sm text-black/75">{{ project.company }}</p>
-                <p class="label-sm text-black/25">|</p>
-                <p class="label-sm text-black/25">{{ project.scopes }}</p>
+        <div class="flex flex-1 flex-col gap-3 px-2.5 pb-3 sm:px-4 sm:pb-4">
+            <div class="flex items-center justify-between gap-4">
+                <span class="flex items-center gap-2">
+                    <span class="index-numeral text-[20px]" aria-hidden="true">{{ number }}</span>
+                    <span class="eyebrow">{{ project.company }}</span>
+                </span>
+                <span class="text-meta">{{ project.date }}</span>
             </div>
-            <p class="body-sm text-black/75 lg:whitespace-pre-line">{{ project.description }}</p>
-            <span class="link-sm w-fit">{{ project.ctaLabel }}</span>
+
+            <h3 class="display-md text-balance">
+                <NuxtLink :to="project.ctaLink" class="stretched-link">{{ project.title }}</NuxtLink>
+            </h3>
+            <p class="text-meta">{{ project.scopes }}</p>
+            <p class="text-body text-pretty">{{ project.description }}</p>
+
+            <span class="mt-auto flex items-center gap-1.5 pt-2 font-sans text-[14px] font-medium tracking-[-0.01em] text-accent">
+                {{ ctaText }} <span class="arrow-nudge" aria-hidden="true">→</span>
+            </span>
         </div>
-    </NuxtLink>
+    </article>
 </template>

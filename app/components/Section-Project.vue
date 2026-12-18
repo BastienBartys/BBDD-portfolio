@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { projects } from "../settings/projects";
 
-// Two per row on desktop, in homeOrder.
+// The four case studies, in homeOrder. Side projects are in Section-SideProjects.
 const featured = [...projects]
     .filter((project) => !project.isSideProject)
     .sort((a, b) => a.homeOrder - b.homeOrder)
@@ -9,15 +9,20 @@ const featured = [...projects]
 </script>
 
 <template>
-    <div id="work">
-        <div class="flex px-8 py-4 text-[21px] leading-[24px] text-black/75">Selected Work</div>
-        <div class="box-parent grid grid-cols-[32px_repeat(6,1fr)_32px] auto-rows-auto">
-            <template v-for="(project, index) in featured" :key="project.slug">
-                <!-- Grid cells frame each row of two projects -->
-                <ItemGrid v-if="index % 2 === 0" class="hidden md:block"/>
-                <ItemProject :project="project" />
-                <ItemGrid v-if="index % 2 === 1 || index === featured.length - 1" class="hidden md:block"/>
-            </template>
+    <section id="work" aria-labelledby="work-title" class="flex flex-col gap-10 lg:gap-14">
+        <ItemSectionHeading index="01" eyebrow="Case studies" title="Selected Work" heading-id="work-title">
+            <p class="text-body">
+                Four case studies. Each page has an AI clone of me you can ask about the work.
+            </p>
+        </ItemSectionHeading>
+
+        <div class="flex flex-col gap-4 sm:gap-6 lg:gap-8">
+            <ItemProject
+                v-for="(project, index) in featured"
+                :key="project.slug"
+                :project="project"
+                :index="index"
+            />
         </div>
-    </div>
+    </section>
 </template>
