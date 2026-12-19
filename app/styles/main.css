@@ -486,6 +486,217 @@ button, img, svg {
   }
 }
 
+/* Homepage header (Section-Header.vue) ---------------------------------------
+   One bar in two states. "strip": the top strip of the hero card, laid over the
+   space .hero-card leaves free. "pill": pinned to the top of the viewport as a
+   paper pill, once the strip has scrolled up to it. The switch is a class flip;
+   these transitions morph the chrome and GSAP glides the position (FLIP). */
+.home-shell {
+  --main-pt: 12px;          /* main's top padding */
+  --hero-pad: 10px;         /* hero card padding */
+  --hero-header-h: 68px;    /* strip height */
+  --strip-pl: 12px;         /* strip left inset: lines the portrait up with the h1 */
+  --header-pill-top: 12px;  /* gap above the pill: PILL_TOP in utils/heroHeader.ts */
+  --header-pill-h: 56px;
+  --avatar: 44px;
+}
+
+@media (min-width: 640px) {
+  .home-shell {
+    --main-pt: 20px;
+    --hero-pad: 12px;
+    --hero-header-h: 80px;
+    --strip-pl: 24px;
+    --header-pill-top: 16px;
+    --avatar: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-shell {
+    --hero-pad: 16px;
+    --hero-header-h: 88px;
+    --strip-pl: 40px;
+  }
+}
+
+/* Anchor jumps land below the pill (the pill's bottom edge plus some air). */
+html:has(.home-shell) {
+  scroll-padding-top: 0;
+}
+
+.home-shell :is(section, footer)[id] {
+  scroll-margin-top: calc(var(--header-pill-top) + var(--header-pill-h) + 20px);
+}
+
+.hero-card {
+  padding: var(--hero-pad);
+  padding-top: calc(var(--hero-pad) * 2 + var(--hero-header-h));
+}
+
+.hero-header {
+  position: relative;
+  z-index: 40;
+  align-self: start;
+  height: var(--hero-header-h);
+  margin-top: calc(var(--main-pt) + var(--hero-pad));
+  margin-inline: var(--hero-pad);
+}
+
+.hero-header__bar {
+  --morph: 0.45s var(--ease-out-soft);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--hero-header-h);
+  padding: 0 4px 0 var(--strip-pl);
+  border-radius: 18px;
+  background-color: rgb(252 252 251 / 0);
+  box-shadow:
+    0 0 0 1px rgb(22 22 20 / 0),
+    0 1px 1px rgb(22 22 20 / 0),
+    0 2px 4px -1px rgb(22 22 20 / 0),
+    0 12px 28px -14px rgb(22 22 20 / 0);
+  -webkit-backdrop-filter: blur(0) saturate(1);
+  backdrop-filter: blur(0) saturate(1);
+}
+
+/* The strip's divider, between the identity row and the hero content. */
+.hero-header__bar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: var(--color-hairline);
+  pointer-events: none;
+}
+
+.hero-header[data-state="pill"] .hero-header__bar {
+  position: fixed;
+  top: var(--header-pill-top);
+  left: var(--bar-x, 12px);
+  width: var(--bar-w, calc(100% - 24px));
+  height: var(--header-pill-h);
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: rgb(252 252 251 / 0.8);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
+  --avatar: 40px;
+}
+
+.hero-header[data-state="pill"] .hero-header__bar::after {
+  opacity: 0;
+}
+
+.hero-header__brand {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  border-radius: 999px;
+  padding-right: 12px;
+}
+
+.hero-header__avatar {
+  flex-shrink: 0;
+  width: var(--avatar);
+  height: var(--avatar);
+  border-radius: 999px;
+}
+
+/* Strip and pill identities share one grid cell and cross-fade. */
+.hero-header__identity {
+  display: none;
+  grid-template-areas: "stack";
+  align-items: center;
+}
+
+@media (min-width: 420px) {
+  .hero-header__identity {
+    display: grid;
+  }
+}
+
+.hero-header__identity > * {
+  grid-area: stack;
+}
+
+.hero-header__identity-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-header__identity-pill {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.hero-header[data-state="pill"] .hero-header__identity-strip {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.hero-header[data-state="pill"] .hero-header__identity-pill {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-header__link {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 999px;
+  padding-inline: 10px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: rgb(22 22 20 / 0.65);
+}
+
+.hero-header__link:hover {
+  background-color: var(--color-well);
+  color: var(--color-ink);
+}
+
+.hero-header a:focus-visible {
+  border-radius: 999px;
+}
+
+@media (min-width: 640px) {
+  .hero-header__link {
+    padding-inline: 16px;
+  }
+}
+
+/* Morph only once the first state is known (data-animated), and never for
+   reduced-motion visitors: they get an instant switch. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-header[data-animated] .hero-header__bar {
+    transition:
+      height var(--morph),
+      padding var(--morph),
+      border-radius var(--morph),
+      background-color var(--morph),
+      box-shadow var(--morph),
+      -webkit-backdrop-filter var(--morph),
+      backdrop-filter var(--morph);
+  }
+
+  .hero-header[data-animated] .hero-header__bar::after,
+  .hero-header[data-animated] .hero-header__identity > * {
+    transition: opacity 0.3s ease, transform var(--morph);
+  }
+
+  .hero-header[data-animated] .hero-header__avatar {
+    transition: width var(--morph), height var(--morph);
+  }
+}
+
 /* 5. Motion --------------------------------------------------------------- */
 
 /* Start state for useRevealOnScroll() (case study pages): hidden until GSAP fades

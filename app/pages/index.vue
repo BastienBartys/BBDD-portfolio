@@ -65,16 +65,20 @@ onUnmounted(() => {
       class="btn btn-paper fixed left-3 top-3 z-50 -translate-y-24 focus-visible:translate-y-0"
     >Skip to content</a>
 
-    <div class="mx-auto flex w-full max-w-[1280px] flex-col px-3 pb-3 sm:px-5 sm:pb-5 lg:px-8 lg:pb-8">
-      <SectionHeader />
+    <div class="home-shell mx-auto flex w-full max-w-[1280px] flex-col px-3 pb-3 sm:px-5 sm:pb-5 lg:px-8 lg:pb-8">
+      <!-- The header comes before <main> (so the skip link skips the nav) but sits in
+           the same grid cell, over the top strip the hero card keeps free for it. -->
+      <div class="grid grid-cols-[minmax(0,1fr)]">
+        <SectionHeader class="col-start-1 row-start-1" />
 
-      <main id="main" class="flex flex-col gap-24 pt-3 sm:gap-28 sm:pt-5 lg:gap-36">
-        <SectionHero />
-        <SectionProject />
-        <SectionSideProjects />
-        <SectionTestimonials />
-        <SectionAbout />
-      </main>
+        <main id="main" class="col-start-1 row-start-1 flex flex-col gap-24 pt-(--main-pt) sm:gap-28 lg:gap-36">
+          <SectionHero />
+          <SectionProject />
+          <SectionSideProjects />
+          <SectionTestimonials />
+          <SectionAbout />
+        </main>
+      </div>
 
       <SectionFooter class="mt-24 sm:mt-28 lg:mt-36" />
     </div>
