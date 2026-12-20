@@ -488,21 +488,22 @@ button, img, svg {
 
 /* Homepage header (Section-Header.vue) ---------------------------------------
    One bar in two states. "strip": the head of the hero's left column (portrait
-   and identity, nav on the same row; phones keep the nav hidden until the pill),
-   laid over the space .hero-intro leaves free. "pill": pinned to the top of the
+   and identity, nav on the same row, no chrome; phones keep the nav hidden until
+   the pill), laid over the space .hero-intro leaves free. "pill": pinned to the top of the
    viewport as a paper pill, once the strip has scrolled up to it. The switch is
    an attribute flip: GSAP Flip animates the geometry (position, size, the nav
    following the bar's edge) and these transitions morph the paper. */
 .home-shell {
   --main-pt: 12px;          /* main's top padding */
   --hero-pad: 10px;         /* hero card padding */
-  --strip-pt: 20px;         /* strip insets: the same as the left column's */
+  --strip-pt: 12px;         /* strip insets: kept small so pinning barely moves it;
+                               the left inset matches the column's (portrait over h1) */
   --strip-px: 12px;
-  --strip-pb: 18px;         /* row → hairline */
+  --strip-pb: 4px;
   --link-px: 10px;
   --avatar: 44px;
-  --hero-header-h: 82px;    /* strip height: insets + the 44px/48px row */
-  --intro-gap: 28px;        /* strip → h1 */
+  --hero-header-h: 60px;    /* strip height: insets + the 44px/48px row */
+  --intro-gap: 24px;        /* strip → h1 */
   --header-pill-top: 12px;  /* gap above the pill: PILL_TOP in utils/heroHeader.ts */
   --header-pill-h: 56px;
 }
@@ -511,13 +512,13 @@ button, img, svg {
   .home-shell {
     --main-pt: 20px;
     --hero-pad: 12px;
-    --strip-pt: 28px;
+    --strip-pt: 16px;
     --strip-px: 24px;
-    --strip-pb: 20px;
+    --strip-pb: 4px;
     --link-px: 16px;
     --avatar: 48px;
-    --hero-header-h: 96px;
-    --intro-gap: 32px;
+    --hero-header-h: 68px;
+    --intro-gap: 28px;
     --header-pill-top: 16px;
   }
 }
@@ -525,11 +526,11 @@ button, img, svg {
 @media (min-width: 1024px) {
   .home-shell {
     --hero-pad: 16px;
-    --strip-pt: 40px;
+    --strip-pt: 20px;
     --strip-px: 40px;
-    --strip-pb: 22px;
-    --hero-header-h: 110px;
-    --intro-gap: 36px;
+    --strip-pb: 4px;
+    --hero-header-h: 72px;
+    --intro-gap: 32px;
     /* The hero's left column: 7 of 12 columns with 16px gaps (Section-Hero.vue). */
     --strip-w: calc((100% - 11 * 16px) * 7 / 12 + 6 * 16px);
   }
@@ -652,21 +653,6 @@ html:has(.home-shell) {
   transform: none;
 }
 
-/* The strip's hairline, under the row, from the portrait to the last label. */
-.hero-header__bar::after {
-  content: "";
-  position: absolute;
-  inset: auto var(--strip-px) 0 var(--strip-px);
-  height: 1px;
-  background: var(--color-hairline);
-  pointer-events: none;
-}
-
-.hero-header[data-state="pill"] .hero-header__bar::after,
-.hero-header[data-morphing] .hero-header__bar::after {
-  opacity: 0;
-}
-
 /* In the strip, the last label lines up with the column's edge. */
 .hero-header__nav ul {
   margin-right: calc(var(--link-px) * -1);
@@ -722,16 +708,6 @@ html:has(.home-shell) {
 
   .hero-header[data-animated] .hero-header__identity > * {
     transition: opacity 0.3s ease, transform 0.45s var(--ease-out-soft);
-  }
-
-  /* The hairline leaves at once and fades back once the bar has landed. */
-  .hero-header[data-animated] .hero-header__bar::after {
-    transition: opacity 0.35s ease;
-  }
-
-  .hero-header[data-animated][data-state="pill"] .hero-header__bar::after,
-  .hero-header[data-morphing] .hero-header__bar::after {
-    transition: none;
   }
 
   .hero-header[data-animated] .hero-header__nav {

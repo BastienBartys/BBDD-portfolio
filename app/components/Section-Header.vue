@@ -24,8 +24,6 @@ const condensed = ref(false)
 // Off until the first observation, so a page loaded mid-scroll starts condensed
 // without playing the morph.
 const animated = ref(false)
-// True while Flip moves things around: the strip's hairline waits for the bar to land.
-const morphing = ref(false)
 
 let observer: IntersectionObserver | null = null
 let resizeObserver: ResizeObserver | null = null
@@ -58,7 +56,6 @@ async function setCondensed(next: boolean, firstRun: boolean) {
   flip?.kill()
   gsap.killTweensOf(targets)
   gsap.set(targets, { clearProps: FLIP_PROPS })
-  morphing.value = false
 
   condensed.value = next
   await nextTick()
@@ -69,16 +66,12 @@ async function setCondensed(next: boolean, firstRun: boolean) {
   if (move.kind === 'slide') {
     // FLIP: everything starts where it was and travels to its new place (the bar
     // resizes, the nav follows its right edge) while CSS morphs the paper.
-    morphing.value = true
     flip = Flip.from(state, {
       targets,
       nested: true,
       duration: 0.55,
       ease: 'power3.inOut',
-      onComplete: () => {
-        gsap.set(targets, { clearProps: FLIP_PROPS })
-        morphing.value = false
-      },
+      onComplete: () => gsap.set(targets, { clearProps: FLIP_PROPS }),
     })
   } else if (next) {
     gsap.fromTo(el, { y: -(to + el.offsetHeight + 8) }, { y: 0, duration: 0.55, ease: 'power3.out', clearProps: 'transform' })
@@ -134,7 +127,6 @@ onUnmounted(() => {
     class="hero-header"
     :data-state="condensed ? 'pill' : 'strip'"
     :data-animated="animated || undefined"
-    :data-morphing="morphing || undefined"
   >
     <div ref="bar" class="hero-header__bar">
       <a href="#hero" class="hero-header__brand" aria-label="Bastien Bartys, Product Owner portfolio: back to top">
