@@ -31,15 +31,13 @@ onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
-  <!-- The top strip of this card (portrait, identity, nav) is <SectionHeader>: index.vue
-       lays it over the space reserved here by .hero-card (main.css). -->
-  <section id="hero" aria-labelledby="hero-title" class="paper-card-raised hero-card">
+  <section id="hero" aria-labelledby="hero-title" class="paper-card-raised p-2.5 sm:p-3 lg:p-4">
     <div class="grid gap-2.5 sm:gap-3 lg:grid-cols-12 lg:gap-4">
-      <!-- Identity and positioning -->
-      <div class="flex flex-col gap-10 px-3 pb-5 pt-5 sm:px-6 sm:pb-8 sm:pt-7 lg:col-span-7 lg:min-h-[560px] lg:justify-between lg:p-10 lg:pt-8">
+      <!-- Identity and positioning. Its head (portrait, "Portfolio / Product Owner",
+           nav) is <SectionHeader>: index.vue lays it over the space .hero-intro
+           leaves free at the top (main.css). -->
+      <div class="hero-intro flex flex-col gap-10 px-3 pb-5 sm:px-6 sm:pb-8 lg:col-span-7 lg:min-h-[600px] lg:justify-between lg:px-10 lg:pb-10">
         <div class="flex flex-col gap-7">
-          <!-- On narrow phones the header strip has room only for the portrait and nav. -->
-          <p class="eyebrow -mb-3 min-[420px]:hidden">Portfolio · Product Owner</p>
           <h1 id="hero-title" class="display-2xl">
             Bastien<br><span class="italic text-ink/80">Bartys</span>
           </h1>
