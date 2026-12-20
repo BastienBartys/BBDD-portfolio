@@ -487,21 +487,21 @@ button, img, svg {
 }
 
 /* Homepage header (Section-Header.vue) ---------------------------------------
-   One bar in two states. "strip": the head of the hero's left column (identity,
-   then the nav under it), laid over the space .hero-intro leaves free. "pill":
-   pinned to the top of the viewport as a one-row paper pill, once the strip has
-   scrolled up to it. The switch is an attribute flip: GSAP Flip animates the
-   geometry (position, size, the nav moving up beside the name) and these
-   transitions morph the paper. */
+   One bar in two states. "strip": the head of the hero's left column (portrait
+   and identity, nav on the same row; phones keep the nav hidden until the pill),
+   laid over the space .hero-intro leaves free. "pill": pinned to the top of the
+   viewport as a paper pill, once the strip has scrolled up to it. The switch is
+   an attribute flip: GSAP Flip animates the geometry (position, size, the nav
+   following the bar's edge) and these transitions morph the paper. */
 .home-shell {
   --main-pt: 12px;          /* main's top padding */
   --hero-pad: 10px;         /* hero card padding */
   --strip-pt: 20px;         /* strip insets: the same as the left column's */
   --strip-px: 12px;
-  --strip-gap: 14px;        /* identity row → nav row */
+  --strip-pb: 18px;         /* row → hairline */
   --link-px: 10px;
   --avatar: 44px;
-  --hero-header-h: 130px;   /* strip height, top inset included */
+  --hero-header-h: 82px;    /* strip height: insets + the 44px/48px row */
   --intro-gap: 28px;        /* strip → h1 */
   --header-pill-top: 12px;  /* gap above the pill: PILL_TOP in utils/heroHeader.ts */
   --header-pill-h: 56px;
@@ -513,10 +513,10 @@ button, img, svg {
     --hero-pad: 12px;
     --strip-pt: 28px;
     --strip-px: 24px;
-    --strip-gap: 18px;
+    --strip-pb: 20px;
     --link-px: 16px;
     --avatar: 48px;
-    --hero-header-h: 146px;
+    --hero-header-h: 96px;
     --intro-gap: 32px;
     --header-pill-top: 16px;
   }
@@ -527,8 +527,8 @@ button, img, svg {
     --hero-pad: 16px;
     --strip-pt: 40px;
     --strip-px: 40px;
-    --strip-gap: 22px;
-    --hero-header-h: 162px;
+    --strip-pb: 22px;
+    --hero-header-h: 110px;
     --intro-gap: 36px;
     /* The hero's left column: 7 of 12 columns with 16px gaps (Section-Hero.vue). */
     --strip-w: calc((100% - 11 * 16px) * 7 / 12 + 6 * 16px);
@@ -564,12 +564,12 @@ html:has(.home-shell) {
 .hero-header__bar {
   position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--strip-gap);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   width: var(--strip-w, 100%);
   height: var(--hero-header-h);
-  padding: var(--strip-pt) var(--strip-px) 0;
+  padding: var(--strip-pt) var(--strip-px) var(--strip-pb);
   border-radius: 18px;
   pointer-events: auto;
   background-color: rgb(252 252 251 / 0);
@@ -588,10 +588,6 @@ html:has(.home-shell) {
   left: var(--bar-x, 12px);
   width: var(--bar-w, calc(100% - 24px));
   height: var(--header-pill-h);
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   padding: 0 6px;
   border-radius: 999px;
   background-color: rgb(252 252 251 / 0.8);
@@ -603,16 +599,11 @@ html:has(.home-shell) {
 
 .hero-header__brand {
   display: flex;
-  align-self: flex-start;
   min-height: 44px;
   align-items: center;
   gap: 12px;
   border-radius: 999px;
   padding-right: 12px;
-}
-
-.hero-header[data-state="pill"] .hero-header__brand {
-  align-self: center;
 }
 
 .hero-header__avatar {
@@ -661,37 +652,39 @@ html:has(.home-shell) {
   transform: none;
 }
 
-/* In the strip, the nav is a row of its own under a hairline, its first label
-   lined up with the portrait and the h1. */
-.hero-header__nav {
-  position: relative;
-  padding-top: 6px;
-}
-
-.hero-header__nav::before {
+/* The strip's hairline, under the row, from the portrait to the last label. */
+.hero-header__bar::after {
   content: "";
   position: absolute;
-  inset: 0 0 auto 0;
+  inset: auto var(--strip-px) 0 var(--strip-px);
   height: 1px;
   background: var(--color-hairline);
   pointer-events: none;
 }
 
-.hero-header__nav ul {
-  margin-left: calc(var(--link-px) * -1);
-}
-
-.hero-header[data-state="pill"] .hero-header__nav {
-  padding-top: 0;
-}
-
-.hero-header[data-state="pill"] .hero-header__nav::before,
-.hero-header[data-morphing] .hero-header__nav::before {
+.hero-header[data-state="pill"] .hero-header__bar::after,
+.hero-header[data-morphing] .hero-header__bar::after {
   opacity: 0;
 }
 
+/* In the strip, the last label lines up with the column's edge. */
+.hero-header__nav ul {
+  margin-right: calc(var(--link-px) * -1);
+}
+
 .hero-header[data-state="pill"] .hero-header__nav ul {
-  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Phones: the strip shows the identity only; the nav waits for the pill. It
+   stays in place (hidden, out of the flow) so Flip can bring it in from there. */
+@media (max-width: 639.98px) {
+  .hero-header[data-state="strip"] .hero-header__nav {
+    position: absolute;
+    right: var(--strip-px);
+    visibility: hidden;
+    opacity: 0;
+  }
 }
 
 .hero-header__link {
@@ -732,13 +725,17 @@ html:has(.home-shell) {
   }
 
   /* The hairline leaves at once and fades back once the bar has landed. */
-  .hero-header[data-animated] .hero-header__nav::before {
+  .hero-header[data-animated] .hero-header__bar::after {
     transition: opacity 0.35s ease;
   }
 
-  .hero-header[data-animated][data-state="pill"] .hero-header__nav::before,
-  .hero-header[data-morphing] .hero-header__nav::before {
+  .hero-header[data-animated][data-state="pill"] .hero-header__bar::after,
+  .hero-header[data-morphing] .hero-header__bar::after {
     transition: none;
+  }
+
+  .hero-header[data-animated] .hero-header__nav {
+    transition: opacity 0.3s ease, visibility 0.3s;
   }
 }
 

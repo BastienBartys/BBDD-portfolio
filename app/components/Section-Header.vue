@@ -4,10 +4,10 @@ import { Flip } from 'gsap/Flip'
 import { handoff, PILL_TOP, shouldCondense } from '~/utils/heroHeader'
 
 // The homepage header. At the top of the page it is the head of the hero's left
-// column: portrait and "Portfolio / Product Owner", with the nav on a row below;
-// index.vue lays it over the hero card. Once it reaches the top of the viewport, the
-// same bar is pinned there and condenses into a one-row paper pill (the nav moves up
-// beside the name), and it unpins on the way back up. There is only ever
+// column: portrait and "Portfolio / Product Owner", with the nav on the same row
+// (phones show the nav only once the pill is out); index.vue lays it over the hero
+// card. Once it reaches the top of the viewport, the same bar is pinned there and
+// condenses into a paper pill, and it unpins on the way back up. There is only ever
 // one nav, so keyboard and screen reader users never meet duplicate links.
 //
 // The page is server-rendered in the strip state, so without JS the header simply
@@ -68,7 +68,7 @@ async function setCondensed(next: boolean, firstRun: boolean) {
   const move = handoff(from, to, Math.min(el.offsetHeight, state.elementStates[0]?.height ?? Infinity))
   if (move.kind === 'slide') {
     // FLIP: everything starts where it was and travels to its new place (the bar
-    // resizes, the nav slides up beside the name) while CSS morphs the paper.
+    // resizes, the nav follows its right edge) while CSS morphs the paper.
     morphing.value = true
     flip = Flip.from(state, {
       targets,

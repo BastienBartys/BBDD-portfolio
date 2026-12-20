@@ -153,7 +153,13 @@ useSeoMeta({
  * (only used on this page) share these tokens and surfaces. Everything is prefixed `cs-`
  * so it never collides with app/styles/main.css. In the components layer so Tailwind
  * utilities (md:sticky, padding, ...) still win over these defaults.
+ *
+ * The first @layer a page meets fixes the layers' order. In dev this file can load
+ * before main.css: restate Tailwind's order here, or `components` would rank below
+ * `base` and the reset would wipe .btn and .chip padding site-wide.
  */
+@layer theme, base, components, utilities;
+
 @layer components {
   .cs-page {
     font-family: "Instrument Sans", sans-serif;
