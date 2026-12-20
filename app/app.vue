@@ -5,8 +5,8 @@ const site = useSiteConfig()
 const route = useRoute()
 
 const siteName = 'Bastien Bartys'
-const homeTitle = 'Bastien Bartys · Design & build solutions that matter.'
-const description = 'Product Owner Product Owner turning needs into clear priorities.'
+const homeTitle = 'Bastien Bartys · From user needs to valuable products'
+const description = 'Product Owner turning user needs into valuable products: research, prioritization, specifications and prototypes.'
 const image = `${site.url}/images/og-image.jpg`
 // Matches the warm canvas behind the white cards (main.css --color-canvas).
 const color = `#F3F2EE`
