@@ -33,16 +33,16 @@ onUnmounted(() => clearInterval(timer))
 <template>
   <section id="hero" aria-labelledby="hero-title" class="paper-card-raised p-2.5 sm:p-3 lg:p-4">
     <div class="grid gap-2.5 sm:gap-3 lg:grid-cols-12 lg:gap-4">
-      <!-- Identity and positioning. Its head (portrait, "Portfolio / Product Owner",
+      <!-- Identity and positioning. Its head (portrait, "Bastien Bartys / Product Owner",
            nav) is <SectionHeader>: index.vue lays it over the space .hero-intro
            leaves free at the top (main.css). -->
       <div class="hero-intro flex flex-col gap-10 px-3 pb-5 sm:px-6 sm:pb-8 lg:col-span-7 lg:min-h-[600px] lg:justify-between lg:px-10 lg:pb-10">
         <div class="flex flex-col gap-7">
-          <h1 id="hero-title" class="display-2xl">
-            Bastien<br><span class="italic text-ink/80">Bartys</span>
+          <h1 id="hero-title" class="display-2xl max-w-[13ch] text-[clamp(44px,6.4vw,88px)] leading-[0.95] text-balance">
+            From user needs to <span class="italic text-accent">valuable products.</span>
           </h1>
-          <p class="text-lead max-w-[34ch] text-pretty">
-            I transform user needs into delivered products: research, prioritization, specifications, and prototypes.
+          <p class="text-lead max-w-[36ch] text-pretty">
+            Research, prioritization, specifications and prototypes: I turn what users need into products teams can ship.
           </p>
           <ul class="flex flex-wrap gap-1.5" aria-label="Skills">
             <li v-for="skill in skills" :key="skill" class="chip">{{ skill }}</li>

@@ -4,7 +4,7 @@ import { Flip } from 'gsap/Flip'
 import { handoff, PILL_TOP, shouldCondense } from '~/utils/heroHeader'
 
 // The homepage header. At the top of the page it is the head of the hero's left
-// column: portrait and "Portfolio / Product Owner", with the nav on the same row
+// column: portrait and "Bastien Bartys / Product Owner", with the nav on the same row
 // (phones show the nav only once the pill is out); index.vue lays it over the hero
 // card. Once it reaches the top of the viewport, the same bar is pinned there and
 // condenses into a paper pill, and it unpins on the way back up. There is only ever
@@ -141,8 +141,8 @@ onUnmounted(() => {
         </span>
         <span class="hero-header__identity" aria-hidden="true">
           <span class="hero-header__identity-strip">
-            <span class="eyebrow">Portfolio</span>
-            <span class="font-sans text-[14px] leading-tight tracking-[-0.01em] text-ink/75">Product Owner</span>
+            <span class="font-serif text-[20px] leading-none tracking-[-0.01em] text-ink">Bastien Bartys</span>
+            <span class="font-sans text-[14px] leading-tight tracking-[-0.01em] text-ink/55">Product Owner</span>
           </span>
           <span class="hero-header__identity-pill font-serif text-[19px] leading-none tracking-[-0.01em] text-ink">Bastien Bartys</span>
         </span>
