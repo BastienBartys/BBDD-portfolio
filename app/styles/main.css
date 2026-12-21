@@ -491,8 +491,8 @@ button, img, svg {
    (portrait and identity on the left, nav on the right, no chrome of its own; phones
    keep the nav hidden until the pill), laid over the space .hero-card leaves free.
    "pill": detached from the card, a compact paper pill centred at the top of the
-   viewport. The switch is an attribute flip: GSAP Flip animates the geometry and
-   these transitions morph the paper. Values: the Figma hero frame. */
+   viewport. The switch is an attribute flip; GSAP slides the pill in from above and
+   out again (Section-Header.vue), nothing morphs. Values: the Figma hero frame. */
 .home-shell {
   --main-pt: 12px;          /* main's top padding */
   --hero-pad: 0px;          /* hero card padding: none, the gradient runs to its edges */
@@ -503,7 +503,7 @@ button, img, svg {
   --link-px: 10px;
   --avatar: 44px;
   --hero-header-h: 68px;    /* strip height: insets + the 44px/48px row */
-  --header-pill-top: 12px;  /* gap above the pill: PILL_TOP in utils/heroHeader.ts */
+  --header-pill-top: 12px;  /* gap above the pill */
   --header-pill-h: 60px;
   --pill-gap: 8px;          /* identity → nav, in the pill */
 }
@@ -690,27 +690,6 @@ html:has(.home-shell) {
 
 .hero-header a:focus-visible {
   border-radius: 999px;
-}
-
-/* Morph only once the first state is known (data-animated), and never for
-   reduced-motion visitors: they get an instant switch. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-header[data-animated] .hero-header__bar {
-    transition:
-      border-radius 0.45s var(--ease-out-soft),
-      background-color 0.45s var(--ease-out-soft),
-      box-shadow 0.45s var(--ease-out-soft),
-      -webkit-backdrop-filter 0.45s var(--ease-out-soft),
-      backdrop-filter 0.45s var(--ease-out-soft);
-  }
-
-  .hero-header[data-animated] .hero-header__identity > * {
-    transition: opacity 0.3s ease, transform 0.45s var(--ease-out-soft);
-  }
-
-  .hero-header[data-animated] .hero-header__nav {
-    transition: opacity 0.3s ease, visibility 0.3s;
-  }
 }
 
 /* 5. Motion --------------------------------------------------------------- */
