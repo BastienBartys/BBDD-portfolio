@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import gsap from 'gsap'
-import { heroVisibility, stripGone, stripLeftGoingDown } from '~/utils/heroHeader'
+import { heroVisibility } from '~/utils/heroHeader'
 
 // The homepage header. At the top of the page it is the top strip of the hero card:
 // portrait and "Bastien BARTYS / Product Owner" on the left, the nav on the right
 // (phones show the nav only in the pill); index.vue lays it over the hero card.
-// Scrolling down, the strip scrolls away with the card; once it is gone, the same bar
-// drops in from above as a compact paper pill centred at the top. Scrolling back up,
-// the pill slides up and out as soon as the hero's bottom edge is back in view, and
-// the strip scrolls back in with the card. The same simple motion both ways, nothing
-// changes shape on screen (utils/heroHeader.ts holds the rules). There is only ever
+// The strip scrolls away with the card. Once the whole hero has left the viewport,
+// the same bar drops in from above as a compact paper pill centred at the top; as soon
+// as the hero's bottom edge is back in view, the pill slides up and out and the strip
+// scrolls back in with the card. One rule both ways, nothing changes shape on screen
+// (utils/heroHeader.ts). There is only ever
 // one nav, so keyboard and screen reader users never meet duplicate links.
 //
 // The page is server-rendered in the strip state, so without JS the header simply
@@ -20,11 +20,9 @@ const links = [
   { href: '#contact', label: 'Contact' },
 ]
 
-const root = ref<HTMLElement | null>(null)
 const bar = ref<HTMLElement | null>(null)
 const condensed = ref(false)
 
-let stripObserver: IntersectionObserver | null = null
 let heroObserver: IntersectionObserver | null = null
 let tween: gsap.core.Tween | null = null
 let reducedMotion: MediaQueryList | null = null
@@ -72,33 +70,18 @@ async function setCondensed(next: boolean, instant: boolean) {
   })
 }
 
-// Two observers instead of a scroll listener. The strip's slot: leaving the top of the
-// viewport going down brings the pill; back in view docks it (a short scroll down and
-// up again). The hero card: back in view docks the pill, gone above brings it.
+// An observer on the hero card instead of a scroll listener: it reports only when the
+// card enters or leaves the viewport.
 function observe() {
-  if (!root.value) return
-  let prevBottom: number | null = null
-  let stripFirstRun = true
-  stripObserver = new IntersectionObserver(([entry]) => {
-    if (!entry) return
-    const bottom = entry.boundingClientRect.bottom
-    if (!stripGone(bottom)) setCondensed(false, stripFirstRun)
-    else if (stripLeftGoingDown(prevBottom, bottom)) setCondensed(true, stripFirstRun)
-    prevBottom = bottom
-    stripFirstRun = false
-  })
-  stripObserver.observe(root.value)
-
   const hero = document.getElementById('hero')
   if (!hero) return
-  let heroFirstRun = true
+  let firstRun = true
   heroObserver = new IntersectionObserver(([entry]) => {
     if (!entry) return
     const action = heroVisibility(entry.isIntersecting, entry.boundingClientRect.bottom)
-    // On load, an in-view hero leaves the decision to the strip observer.
-    if (action === 'condense') setCondensed(true, heroFirstRun)
-    else if (action === 'dock' && !heroFirstRun) setCondensed(false, false)
-    heroFirstRun = false
+    // The first report (page loaded mid-scroll) switches without animating.
+    if (action) setCondensed(action === 'condense', firstRun)
+    firstRun = false
   })
   heroObserver.observe(hero)
 }
@@ -109,7 +92,6 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  stripObserver?.disconnect()
   heroObserver?.disconnect()
   tween?.kill()
 })
@@ -117,7 +99,6 @@ onUnmounted(() => {
 
 <template>
   <header
-    ref="root"
     class="hero-header"
     :data-state="condensed ? 'pill' : 'strip'"
   >
