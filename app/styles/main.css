@@ -496,13 +496,14 @@ button, img, svg {
 .home-shell {
   --main-pt: 12px;          /* main's top padding */
   --hero-pad: 0px;          /* hero card padding: none, the gradient runs to its edges */
-  --strip-pt: 12px;         /* strip insets: the row sits centred above the hairline */
-  --strip-pb: 12px;
-  --strip-pl: 12px;
+  --strip-pt: 16px;         /* strip insets: the row sits centred above the hairline */
+  --strip-pb: 16px;
+  --strip-pl: 16px;
   --strip-pr: 20px;         /* to the last link's text (the link box overhangs it) */
   --link-px: 10px;
-  --avatar: 44px;
-  --hero-header-h: 68px;    /* strip height: insets + the 44px/48px row */
+  --avatar: 48px;
+  --brand-gap: 8px;         /* portrait → name */
+  --hero-header-h: 80px;    /* strip height: insets + the 48px row */
   --header-pill-top: 12px;  /* gap above the pill */
   --header-pill-h: 60px;
   --pill-gap: 8px;          /* identity → nav, in the pill */
@@ -511,13 +512,9 @@ button, img, svg {
 @media (min-width: 640px) {
   .home-shell {
     --main-pt: 20px;
-    --strip-pt: 16px;
-    --strip-pb: 16px;
-    --strip-pl: 16px;
     --strip-pr: 32px;
     --link-px: 16px;
-    --avatar: 48px;
-    --hero-header-h: 80px;
+    --brand-gap: 16px;
     --header-pill-top: 16px;
     --header-pill-h: 64px;
     --pill-gap: 52px;       /* 80px between the name and "Work", minus their paddings */
@@ -536,6 +533,70 @@ html:has(.home-shell) {
 /* The hero card keeps its top strip free for the header. */
 .hero-card {
   padding-top: var(--hero-header-h);
+}
+
+/* Hero skills (Section-Hero.vue): an endless marquee on phones and tablets, two
+   copies of the list sliding left by one copy's width; a wrapping list on wide
+   screens. Reduced motion: no animation, the row scrolls by hand instead. */
+@keyframes hero-skills-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-skills {
+  overflow: hidden;
+}
+
+.hero-skills__track {
+  display: flex;
+  width: max-content;
+  animation: hero-skills-marquee 24s linear infinite;
+}
+
+.hero-skills__group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+  padding-right: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-skills {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hero-skills__track {
+    animation: none;
+    padding-inline: 32px;
+  }
+
+  .hero-skills__group + .hero-skills__group {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-skills {
+    overflow: visible;
+  }
+
+  .hero-skills__track {
+    width: auto;
+    padding-inline: 0;
+    animation: none;
+  }
+
+  .hero-skills__group {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-right: 0;
+  }
+
+  .hero-skills__group + .hero-skills__group {
+    display: none;
+  }
 }
 
 .hero-header {
@@ -599,7 +660,7 @@ html:has(.home-shell) {
   display: flex;
   min-height: 44px;
   align-items: center;
-  gap: 16px;
+  gap: var(--brand-gap);
   border-radius: 999px;
   padding-right: 12px;
 }
