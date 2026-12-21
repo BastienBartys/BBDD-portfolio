@@ -31,13 +31,13 @@ onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
-  <section id="hero" aria-labelledby="hero-title" class="paper-card-raised p-2.5 sm:p-3 lg:p-4">
-    <div class="grid gap-2.5 sm:gap-3 lg:grid-cols-12 lg:gap-4">
+  <section id="hero" aria-labelledby="hero-title" class="paper-card-raised overflow-hidden">
+    <div class="grid lg:grid-cols-12">
       <!-- Identity and positioning. Its head (portrait, "Bastien Bartys / Product Owner",
            nav) is <SectionHeader>: index.vue lays it over the space .hero-intro
-           leaves free at the top (main.css). -->
-      <div class="hero-intro flex flex-col gap-10 px-3 pb-5 sm:px-6 sm:pb-8 lg:col-span-7 lg:min-h-[600px] lg:justify-between lg:px-10 lg:pb-10">
-        <div class="flex flex-col gap-7">
+           leaves free at the top, above the hairline (main.css). -->
+      <div class="hero-intro flex flex-col lg:col-span-7 lg:min-h-[640px]">
+        <div class="hairline-t flex flex-1 flex-col justify-center gap-7 px-5 pb-10 pt-(--intro-gap) sm:px-8 sm:pb-12 lg:px-10">
           <h1 id="hero-title" class="display-2xl max-w-[13ch] text-[clamp(44px,6.4vw,88px)] leading-[0.95] text-balance">
             From user needs to <span class="italic text-accent">valuable products.</span>
           </h1>
@@ -49,7 +49,7 @@ onUnmounted(() => clearInterval(timer))
           </ul>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="hairline-t flex flex-wrap items-center gap-2.5 px-5 py-4 sm:px-8 sm:py-5 lg:px-10">
           <a href="#work" class="group btn btn-primary">
             Selected work <span class="arrow-nudge rotate-90" aria-hidden="true">→</span>
           </a>
@@ -57,8 +57,9 @@ onUnmounted(() => clearInterval(timer))
         </div>
       </div>
 
-      <!-- Framed visual: live gradient, stats and local time -->
-      <div class="paper-frame relative aspect-[4/5] w-full min-[480px]:aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:min-h-full">
+      <!-- Live gradient, edge to edge: the card's rounded corners clip it. Stats and
+           local time float over it. -->
+      <div class="relative aspect-[4/5] w-full min-[480px]:aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:min-h-full">
         <HeroGradient />
         <div class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/35 via-black/0 to-black/0" aria-hidden="true" />
 

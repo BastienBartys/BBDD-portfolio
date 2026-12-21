@@ -495,15 +495,15 @@ button, img, svg {
    following the bar's edge) and these transitions morph the paper. */
 .home-shell {
   --main-pt: 12px;          /* main's top padding */
-  --hero-pad: 10px;         /* hero card padding */
-  --strip-pt: 12px;         /* strip insets: kept small so pinning barely moves it;
+  --hero-pad: 0px;          /* hero card padding: none, the gradient runs to its edges */
+  --strip-pt: 12px;         /* strip insets: the row sits centred above the hairline;
                                the left inset matches the column's (portrait over h1) */
-  --strip-px: 12px;
-  --strip-pb: 4px;
+  --strip-px: 20px;
+  --strip-pb: 12px;
   --link-px: 10px;
   --avatar: 44px;
-  --hero-header-h: 60px;    /* strip height: insets + the 44px/48px row */
-  --intro-gap: 24px;        /* strip → h1 */
+  --hero-header-h: 68px;    /* strip height: insets + the 44px/48px row */
+  --intro-gap: 40px;        /* hairline → h1 */
   --header-pill-top: 12px;  /* gap above the pill: PILL_TOP in utils/heroHeader.ts */
   --header-pill-h: 56px;
 }
@@ -511,28 +511,23 @@ button, img, svg {
 @media (min-width: 640px) {
   .home-shell {
     --main-pt: 20px;
-    --hero-pad: 12px;
     --strip-pt: 16px;
-    --strip-px: 24px;
-    --strip-pb: 4px;
+    --strip-px: 32px;
+    --strip-pb: 16px;
     --link-px: 16px;
     --avatar: 48px;
-    --hero-header-h: 68px;
-    --intro-gap: 28px;
+    --hero-header-h: 80px;
+    --intro-gap: 48px;
     --header-pill-top: 16px;
   }
 }
 
 @media (min-width: 1024px) {
   .home-shell {
-    --hero-pad: 16px;
-    --strip-pt: 20px;
     --strip-px: 40px;
-    --strip-pb: 4px;
-    --hero-header-h: 72px;
-    --intro-gap: 32px;
-    /* The hero's left column: 7 of 12 columns with 16px gaps (Section-Hero.vue). */
-    --strip-w: calc((100% - 11 * 16px) * 7 / 12 + 6 * 16px);
+    --intro-gap: 56px;
+    /* The hero's left column: 7 of 12 columns, no gaps (Section-Hero.vue). */
+    --strip-w: calc(100% * 7 / 12);
   }
 }
 
@@ -545,9 +540,9 @@ html:has(.home-shell) {
   scroll-margin-top: calc(var(--header-pill-top) + var(--header-pill-h) + 20px);
 }
 
-/* The hero's left column starts below the strip. */
+/* The hero's left column starts below the strip; its hairline runs under it. */
 .hero-intro {
-  padding-top: calc(var(--hero-header-h) + var(--intro-gap));
+  padding-top: var(--hero-header-h);
 }
 
 .hero-header {
