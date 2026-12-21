@@ -61,7 +61,7 @@ async function setCondensed(next: boolean, firstRun: boolean) {
     exitTween = gsap.to(el, {
       y: -(el.getBoundingClientRect().bottom + 8),
       opacity: 0,
-      duration: 0.35,
+      duration: 0.15,
       ease: 'power2.in',
       onComplete: () => {
         exitTween = null
@@ -91,14 +91,15 @@ async function setCondensed(next: boolean, firstRun: boolean) {
     flip = Flip.from(state, {
       targets,
       nested: true,
-      duration: 0.55,
-      ease: 'power3.inOut',
+      // Docking (scrolling back up) is quick, so the bar keeps up with the page.
+      duration: next ? 0.55 : 0.25,
+      ease: next ? 'power3.inOut' : 'power3.out',
       onComplete: () => gsap.set(targets, { clearProps: FLIP_PROPS }),
     })
   } else if (next) {
     gsap.fromTo(el, { y: -(to + el.offsetHeight + 8) }, { y: 0, duration: 0.55, ease: 'power3.out', clearProps: 'transform' })
   } else {
-    gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.out', clearProps: 'opacity' })
+    gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: 'power1.out', clearProps: 'opacity' })
   }
 }
 
