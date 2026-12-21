@@ -3,11 +3,11 @@ import gsap from 'gsap'
 import { Flip } from 'gsap/Flip'
 import { handoff, PILL_TOP, shouldCondense } from '~/utils/heroHeader'
 
-// The homepage header. At the top of the page it is the head of the hero's left
-// column: portrait and "Bastien Bartys / Product Owner", with the nav on the same row
+// The homepage header. At the top of the page it is the top strip of the hero card:
+// portrait and "Bastien BARTYS / Product Owner" on the left, the nav on the right
 // (phones show the nav only once the pill is out); index.vue lays it over the hero
-// card. Once it reaches the top of the viewport, the same bar is pinned there and
-// condenses into a paper pill, and it unpins on the way back up. There is only ever
+// card. Once it reaches the top of the viewport, the same bar detaches into a compact
+// paper pill centred at the top, and it docks back on the way up. There is only ever
 // one nav, so keyboard and screen reader users never meet duplicate links.
 //
 // The page is server-rendered in the strip state, so without JS the header simply
@@ -26,7 +26,6 @@ const condensed = ref(false)
 const animated = ref(false)
 
 let observer: IntersectionObserver | null = null
-let resizeObserver: ResizeObserver | null = null
 let wide: MediaQueryList | null = null
 let reducedMotion: MediaQueryList | null = null
 let flip: gsap.core.Timeline | null = null
@@ -37,14 +36,6 @@ const flipTargets = (el: HTMLElement) =>
 const FLIP_PROPS = 'transform,translate,width,height,opacity'
 
 const pillTop = () => (wide?.matches ? PILL_TOP.sm : PILL_TOP.base)
-
-// The pinned bar keeps the strip's horizontal box, so pinning never moves it sideways.
-function measure() {
-  if (!root.value || !bar.value) return
-  const { left, width } = root.value.getBoundingClientRect()
-  bar.value.style.setProperty('--bar-x', `${left}px`)
-  bar.value.style.setProperty('--bar-w', `${width}px`)
-}
 
 async function setCondensed(next: boolean, firstRun: boolean) {
   const el = bar.value
@@ -103,19 +94,13 @@ onMounted(() => {
   gsap.registerPlugin(Flip)
   wide = window.matchMedia('(min-width: 640px)')
   reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  measure()
   observe()
   wide.addEventListener('change', observe)
-  window.addEventListener('resize', measure, { passive: true })
-  resizeObserver = new ResizeObserver(measure)
-  if (root.value) resizeObserver.observe(root.value)
 })
 
 onUnmounted(() => {
   observer?.disconnect()
-  resizeObserver?.disconnect()
   wide?.removeEventListener('change', observe)
-  window.removeEventListener('resize', measure)
   flip?.kill()
   if (bar.value) gsap.killTweensOf(flipTargets(bar.value))
 })
@@ -141,15 +126,15 @@ onUnmounted(() => {
         </span>
         <span class="hero-header__identity" aria-hidden="true">
           <span class="hero-header__identity-strip">
-            <span class="font-serif text-[20px] leading-none tracking-[-0.01em] text-ink">Bastien Bartys</span>
-            <span class="font-sans text-[14px] leading-tight tracking-[-0.01em] text-ink/55">Product Owner</span>
+            <span class="font-serif text-[18px] leading-6 text-ink/90">Bastien BARTYS</span>
+            <span class="font-sans text-[11px] font-medium uppercase leading-4 tracking-[0.08em] text-ink/45">Product Owner</span>
           </span>
-          <span class="hero-header__identity-pill font-serif text-[19px] leading-none tracking-[-0.01em] text-ink">Bastien Bartys</span>
+          <span class="hero-header__identity-pill font-serif text-[18px] leading-6 text-ink/90">Bastien BARTYS</span>
         </span>
       </a>
 
       <nav aria-label="Main" class="hero-header__nav">
-        <ul class="flex items-center gap-0.5">
+        <ul class="flex items-center">
           <li v-for="link in links" :key="link.href">
             <a :href="link.href" class="hero-header__link">{{ link.label }}</a>
           </li>
