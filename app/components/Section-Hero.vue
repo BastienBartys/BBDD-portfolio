@@ -40,7 +40,7 @@ onUnmounted(() => clearInterval(timer))
     <div class="hairline-t grid grid-cols-1 lg:min-h-[650px] lg:grid-cols-12 lg:grid-rows-[1fr_auto]">
       <!-- Positioning -->
       <div class="flex min-w-0 flex-col justify-center gap-8 p-8 lg:col-span-7 lg:row-start-1 lg:py-4">
-        <h1 id="hero-title" class="font-serif text-[clamp(32px,10vw,48px)] font-normal leading-none text-ink lg:text-[clamp(48px,6.2vw,80px)]">
+        <h1 id="hero-title" class="font-serif text-[clamp(32px,calc((100vw-88px)/7.6),48px)] font-normal leading-none text-ink lg:text-[clamp(48px,6.2vw,80px)]">
           From user needs<br>
           to <span class="italic text-accent">valuable products.</span>
         </h1>
@@ -58,9 +58,9 @@ onUnmounted(() => clearInterval(timer))
               </ul>
             </div>
           </div>
-          <p class="font-sans text-[20px] leading-[30px] tracking-[-0.012em] text-ink/70 lg:max-w-[420px]">
-            I transform user needs into delivered products:<br class="hidden lg:inline">
-            research, prioritization, specifications,<br class="hidden lg:inline">
+          <p class="font-sans text-[16px] leading-[1.5] tracking-[-0.01em] text-ink/72 lg:max-w-[420px] lg:text-[20px] lg:leading-[30px] lg:tracking-[-0.012em] lg:text-ink/70">
+            I transform user needs into delivered products:<br class="hidden min-[440px]:inline">
+            research, prioritization, specifications,<br class="hidden min-[440px]:inline">
             and prototypes.
           </p>
         </div>
@@ -71,13 +71,13 @@ onUnmounted(() => clearInterval(timer))
       <div class="relative flex h-[345px] flex-col justify-between gap-4 p-4 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:h-auto">
         <HeroGradient />
 
-        <div class="relative z-[1] flex items-center gap-3 self-end rounded-[16px] bg-paper/95 py-2 pl-2 pr-4 shadow-card backdrop-blur-md">
+        <div class="relative z-[1] flex items-center gap-2 self-end rounded-[16px] lg:gap-3 bg-paper/95 py-2 pl-2 pr-4 shadow-card backdrop-blur-md">
           <div class="w-14 shrink-0">
             <ItemPastPresentFuture />
           </div>
-          <div class="flex flex-col">
-            <span class="font-sans text-[11px] font-medium uppercase leading-4 tracking-[0.08em] text-ink/45">Local time</span>
-            <span class="font-sans text-[15px] font-medium leading-[22px] tabular-nums text-ink">
+          <div class="flex flex-col gap-1 lg:gap-0">
+            <span class="font-sans text-[12px] font-medium uppercase leading-none tracking-[0.08em] text-ink/45 lg:text-[11px] lg:leading-4">Local time</span>
+            <span class="font-sans text-[14px] font-medium leading-none tracking-[-0.01em] tabular-nums text-ink lg:text-[15px] lg:leading-[22px] lg:tracking-normal">
               <time>{{ localTime }}</time>
               <span class="font-normal text-ink/45"> · Paris</span>
             </span>
@@ -88,15 +88,16 @@ onUnmounted(() => clearInterval(timer))
           <div
             v-for="stat in stats"
             :key="stat.label"
-            class="flex flex-col-reverse gap-2 rounded-[16px] bg-white/14 p-4 text-white ring-1 ring-white/30 ring-inset backdrop-blur-[12px] lg:gap-1"
+            class="flex flex-col-reverse gap-1 rounded-[16px] bg-white/14 p-4 text-white ring-1 ring-white/30 ring-inset backdrop-blur-[12px]"
           >
-            <dt class="font-sans text-[13px] leading-[16.25px] tracking-[-0.005em] text-white/85">{{ stat.label }}</dt>
-            <dd class="font-serif text-[60px] leading-[54px] tracking-[0.05em]">{{ stat.value }}</dd>
+            <dt class="font-sans text-[12px] leading-none tracking-[-0.01em] text-white/85 lg:text-[13px] lg:leading-[16.25px] lg:tracking-[-0.005em]">{{ stat.label }}</dt>
+            <dd class="font-serif text-[60px] leading-none tracking-[0.05em] lg:leading-[54px]">{{ stat.value }}</dd>
           </div>
         </dl>
       </div>
 
-      <div class="hairline-t flex flex-wrap items-center gap-2 p-4 lg:col-span-7 lg:row-start-2 lg:gap-2.5 lg:pr-8">
+      <!-- Phones: no button row (the Figma mobile frame); "Get in touch" sits in the header strip. -->
+      <div class="hairline-t hidden flex-wrap items-center gap-2 p-4 sm:flex lg:col-span-7 lg:row-start-2 lg:gap-2.5 lg:pr-8">
         <a href="#work" class="group btn btn-primary">
           Selected work <span class="arrow-nudge rotate-90" aria-hidden="true">→</span>
         </a>

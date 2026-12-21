@@ -115,8 +115,8 @@ onUnmounted(() => {
         </span>
         <span class="hero-header__identity" aria-hidden="true">
           <span class="hero-header__identity-strip">
-            <span class="font-serif text-[18px] leading-6 text-ink/90">Bastien BARTYS</span>
-            <span class="font-sans text-[11px] font-medium uppercase leading-4 tracking-[0.08em] text-ink/45">Product Owner</span>
+            <span class="font-serif text-[20px] leading-none text-ink/90 sm:text-[18px] sm:leading-6">Bastien BARTYS</span>
+            <span class="font-sans text-[12px] font-medium uppercase leading-none tracking-[0.08em] text-ink/45 sm:text-[11px] sm:leading-4">Product Owner</span>
           </span>
           <span class="hero-header__identity-pill font-serif text-[18px] leading-6 text-ink/90">Bastien BARTYS</span>
         </span>
@@ -129,6 +129,10 @@ onUnmounted(() => {
           </li>
         </ul>
       </nav>
+
+      <!-- Phones, strip only: the nav waits for the pill, so the strip carries the
+           call to action instead (the Figma mobile frame). -->
+      <a href="#contact" class="hero-header__cta btn btn-paper">Get in touch</a>
     </div>
   </header>
 </template>
