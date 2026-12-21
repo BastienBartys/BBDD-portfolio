@@ -43,14 +43,16 @@ onUnmounted(() => clearInterval(timer))
             From user needs<br>
             to <span class="italic text-accent">valuable products.</span>
           </h1>
-          <ul class="flex flex-wrap gap-2" aria-label="Skills">
-            <li v-for="skill in skills" :key="skill" class="chip">{{ skill }}</li>
-          </ul>
-          <p class="max-w-[420px] font-sans text-[18px] leading-[28px] tracking-[-0.012em] text-ink/70 sm:text-[20px] sm:leading-[30px]">
-            I transform user needs into delivered products:<br class="hidden sm:inline">
-            research, prioritization, specifications,<br class="hidden sm:inline">
-            and prototypes.
-          </p>
+          <div class="flex flex-col gap-4">
+            <ul class="flex flex-wrap gap-2" aria-label="Skills">
+              <li v-for="skill in skills" :key="skill" class="chip">{{ skill }}</li>
+            </ul>
+            <p class="max-w-[420px] font-sans text-[18px] leading-[28px] tracking-[-0.012em] text-ink/70 sm:text-[20px] sm:leading-[30px]">
+              I transform user needs into delivered products:<br class="hidden sm:inline">
+              research, prioritization, specifications,<br class="hidden sm:inline">
+              and prototypes.
+            </p>
+          </div>
         </div>
 
         <div class="hairline-t flex flex-wrap items-center gap-2.5 py-4 pl-4 pr-8">
