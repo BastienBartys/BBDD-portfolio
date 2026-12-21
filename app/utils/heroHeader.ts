@@ -20,6 +20,29 @@ export function shouldCondense(stripTop: number, pillTop: number, stripHeight: n
   return stripTop < condenseLine(pillTop, stripHeight) - 0.5;
 }
 
+/**
+ * The strip turns into the pill only when it crosses the line going down: `prevTop`
+ * is its last observed top edge (null before the first observation). On the way back
+ * up the slot reappears from above the line, and that must not bring the pill back:
+ * by then the hero is in view and the bar is already docked (see `heroVisibility`).
+ */
+export function crossedDown(prevTop: number | null, top: number, pillTop: number, stripHeight: number): boolean {
+  return prevTop !== null
+    && !shouldCondense(prevTop, pillTop, stripHeight)
+    && shouldCondense(top, pillTop, stripHeight);
+}
+
+/**
+ * What the hero's visibility says about the bar. Scrolling up, the bar docks as soon
+ * as the hero's bottom edge is back in view (the pill leaves, the strip scrolls in with
+ * the card), rather than morphing at the very top. Scrolling down past the hero, or a
+ * page loaded below it, brings the pill.
+ */
+export function heroVisibility(isIntersecting: boolean, heroBottom: number): 'dock' | 'condense' | null {
+  if (isIntersecting) return 'dock';
+  return heroBottom <= 0 ? 'condense' : null;
+}
+
 export type Handoff =
   /** Slide from `y` px (relative to the new position) to 0: the bar stays where it was. */
   | { kind: 'slide'; y: number }

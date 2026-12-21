@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import gsap from 'gsap'
 import { Flip } from 'gsap/Flip'
-import { condenseLine, handoff, PILL_TOP, shouldCondense } from '~/utils/heroHeader'
+import { condenseLine, crossedDown, handoff, heroVisibility, PILL_TOP, shouldCondense } from '~/utils/heroHeader'
 
 // The homepage header. At the top of the page it is the top strip of the hero card:
 // portrait and "Bastien BARTYS / Product Owner" on the left, the nav on the right
 // (phones show the nav only once the pill is out); index.vue lays it over the hero
-// card. Once it reaches the top of the viewport, the same bar detaches into a compact
-// paper pill centred at the top, and it docks back on the way up. There is only ever
+// card. Scrolling down, once half the strip has passed the top, the same bar detaches
+// into a compact paper pill centred at the top. Scrolling back up, the pill leaves as
+// soon as the hero's bottom edge is back in view, and the strip simply scrolls in with
+// the card (utils/heroHeader.ts holds these rules). There is only ever
 // one nav, so keyboard and screen reader users never meet duplicate links.
 //
 // The page is server-rendered in the strip state, so without JS the header simply
@@ -26,6 +28,9 @@ const condensed = ref(false)
 const animated = ref(false)
 
 let observer: IntersectionObserver | null = null
+let heroObserver: IntersectionObserver | null = null
+// The pill sliding out before the bar docks into an off-screen slot.
+let exitTween: gsap.core.Tween | null = null
 let wide: MediaQueryList | null = null
 let reducedMotion: MediaQueryList | null = null
 let flip: gsap.core.Timeline | null = null
@@ -39,7 +44,33 @@ const pillTop = () => (wide?.matches ? PILL_TOP.sm : PILL_TOP.base)
 
 async function setCondensed(next: boolean, firstRun: boolean) {
   const el = bar.value
-  if (!el || next === condensed.value) return
+  if (!el) return
+  if (exitTween) {
+    // Already leaving to dock: let it finish, or cancel it if the pill is wanted again.
+    if (!next) return
+    exitTween.kill()
+    exitTween = null
+    gsap.set(el, { clearProps: 'transform,opacity' })
+  }
+  if (next === condensed.value) return
+
+  // Docking while the strip's slot is above the viewport: there is nothing to travel
+  // to, so the pill slides up and out first, then the bar quietly takes its slot.
+  const slot = root.value?.getBoundingClientRect()
+  if (!next && !firstRun && slot && slot.bottom <= 0 && !reducedMotion?.matches) {
+    exitTween = gsap.to(el, {
+      y: -(el.getBoundingClientRect().bottom + 8),
+      opacity: 0,
+      duration: 0.35,
+      ease: 'power2.in',
+      onComplete: () => {
+        exitTween = null
+        condensed.value = false
+        gsap.set(el, { clearProps: 'transform,opacity' })
+      },
+    })
+    return
+  }
   const targets = flipTargets(el)
   const from = el.getBoundingClientRect().top
   // Read where everything is now (mid-animation included), then stop what runs.
@@ -75,22 +106,43 @@ async function setCondensed(next: boolean, firstRun: boolean) {
 // when its top edge crosses the switch line (condenseLine, set as the root's top
 // margin: above the viewport's edge, hence a positive margin) or it leaves the
 // viewport entirely.
+//
+// A second observer watches the hero card itself: back in view docks the bar, gone
+// above the viewport brings the pill.
 function observe() {
   observer?.disconnect()
+  heroObserver?.disconnect()
   if (!root.value) return
   const height = root.value.offsetHeight
   const line = condenseLine(pillTop(), height)
+  let prevTop: number | null = null
   let firstRun = true
   observer = new IntersectionObserver(
     ([entry]) => {
       if (!entry) return
-      setCondensed(shouldCondense(entry.boundingClientRect.top, pillTop(), height), firstRun)
+      const top = entry.boundingClientRect.top
+      if (!shouldCondense(top, pillTop(), height)) setCondensed(false, firstRun)
+      else if (crossedDown(prevTop, top, pillTop(), height)) setCondensed(true, firstRun)
+      prevTop = top
       if (firstRun) requestAnimationFrame(() => (animated.value = true))
       firstRun = false
     },
     { rootMargin: `${-line}px 0px 0px 0px`, threshold: [0, 1] },
   )
   observer.observe(root.value)
+
+  const hero = document.getElementById('hero')
+  if (!hero) return
+  let heroFirstRun = true
+  heroObserver = new IntersectionObserver(([entry]) => {
+    if (!entry) return
+    const action = heroVisibility(entry.isIntersecting, entry.boundingClientRect.bottom)
+    // On load, an in-view hero leaves the decision to the strip observer.
+    if (action === 'condense') setCondensed(true, heroFirstRun)
+    else if (action === 'dock' && !heroFirstRun) setCondensed(false, false)
+    heroFirstRun = false
+  })
+  heroObserver.observe(hero)
 }
 
 onMounted(() => {
@@ -103,7 +155,9 @@ onMounted(() => {
 
 onUnmounted(() => {
   observer?.disconnect()
+  heroObserver?.disconnect()
   wide?.removeEventListener('change', observe)
+  exitTween?.kill()
   flip?.kill()
   if (bar.value) gsap.killTweensOf(flipTargets(bar.value))
 })

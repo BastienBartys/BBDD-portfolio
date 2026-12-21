@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { condenseLine, handoff, PILL_TOP, shouldCondense } from "../app/utils/heroHeader";
+import { condenseLine, crossedDown, handoff, heroVisibility, PILL_TOP, shouldCondense } from "../app/utils/heroHeader";
 import { read } from "./helpers";
 
 // The homepage header morphs from the hero's top strip into a pinned pill
@@ -20,6 +20,19 @@ describe("hero header handoff", () => {
     expect(handoff(condenseLine(16, 80), 16, 64)).toEqual({ kind: "slide", y: -40 });
     // Docking: from the pill back to the strip at the line.
     expect(handoff(16, condenseLine(16, 80), 64)).toEqual({ kind: "slide", y: 40 });
+  });
+
+  it("only turns into the pill when the strip crosses the line going down", () => {
+    expect(crossedDown(10, -30, 16, 80)).toBe(true); // scrolling down past the line
+    expect(crossedDown(-30, -60, 16, 80)).toBe(false); // already past it
+    expect(crossedDown(-500, -60, 16, 80)).toBe(false); // slot coming back on the way up
+    expect(crossedDown(null, -60, 16, 80)).toBe(false); // first observation
+  });
+
+  it("docks as soon as the hero is back in view, and condenses once it is gone above", () => {
+    expect(heroVisibility(true, 40)).toBe("dock");
+    expect(heroVisibility(false, -10)).toBe("condense");
+    expect(heroVisibility(false, 900)).toBe(null); // below the viewport: not a case on this page
   });
 
   it("glides a few px on a normal scroll", () => {
