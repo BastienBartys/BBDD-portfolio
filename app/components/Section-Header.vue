@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import gsap from 'gsap'
 import { Flip } from 'gsap/Flip'
-import { handoff, PILL_TOP, shouldCondense } from '~/utils/heroHeader'
+import { condenseLine, handoff, PILL_TOP, shouldCondense } from '~/utils/heroHeader'
 
 // The homepage header. At the top of the page it is the top strip of the hero card:
 // portrait and "Bastien BARTYS / Product Owner" on the left, the nav on the right
@@ -72,20 +72,23 @@ async function setCondensed(next: boolean, firstRun: boolean) {
 }
 
 // Watch the strip's slot instead of listening to scroll: the observer reports only
-// when its top edge crosses the line where the pill sits (rootMargin) or it leaves
-// the viewport entirely.
+// when its top edge crosses the switch line (condenseLine, set as the root's top
+// margin: above the viewport's edge, hence a positive margin) or it leaves the
+// viewport entirely.
 function observe() {
   observer?.disconnect()
   if (!root.value) return
+  const height = root.value.offsetHeight
+  const line = condenseLine(pillTop(), height)
   let firstRun = true
   observer = new IntersectionObserver(
     ([entry]) => {
       if (!entry) return
-      setCondensed(shouldCondense(entry.boundingClientRect.top, pillTop()), firstRun)
+      setCondensed(shouldCondense(entry.boundingClientRect.top, pillTop(), height), firstRun)
       if (firstRun) requestAnimationFrame(() => (animated.value = true))
       firstRun = false
     },
-    { rootMargin: `-${pillTop()}px 0px 0px 0px`, threshold: [0, 1] },
+    { rootMargin: `${-line}px 0px 0px 0px`, threshold: [0, 1] },
   )
   observer.observe(root.value)
 }

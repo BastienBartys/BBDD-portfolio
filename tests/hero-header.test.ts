@@ -1,15 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { handoff, PILL_TOP, shouldCondense } from "../app/utils/heroHeader";
+import { condenseLine, handoff, PILL_TOP, shouldCondense } from "../app/utils/heroHeader";
 import { read } from "./helpers";
 
 // The homepage header morphs from the hero's top strip into a pinned pill
 // (Section-Header.vue, app/utils/heroHeader.ts).
 describe("hero header handoff", () => {
-  it("condenses once the strip's top passes the pill line", () => {
-    expect(shouldCondense(40, 16)).toBe(false);
-    expect(shouldCondense(16, 16)).toBe(false);
-    expect(shouldCondense(15, 16)).toBe(true);
-    expect(shouldCondense(-300, 12)).toBe(true);
+  it("condenses once half the strip has passed the pill line, and docks at the same point", () => {
+    // 80px strip, pill 16px from the top: the line is at -24px.
+    expect(condenseLine(16, 80)).toBe(-24);
+    expect(shouldCondense(20, 16, 80)).toBe(false); // page at the top
+    expect(shouldCondense(15, 16, 80)).toBe(false); // just started scrolling: still the strip
+    expect(shouldCondense(-24, 16, 80)).toBe(false);
+    expect(shouldCondense(-25, 16, 80)).toBe(true);
+    expect(shouldCondense(-300, 12, 68)).toBe(true);
+  });
+
+  it("only travels half a strip when it switches on a normal scroll", () => {
+    // Condensing: from the strip at the line to the pill.
+    expect(handoff(condenseLine(16, 80), 16, 64)).toEqual({ kind: "slide", y: -40 });
+    // Docking: from the pill back to the strip at the line.
+    expect(handoff(16, condenseLine(16, 80), 64)).toEqual({ kind: "slide", y: 40 });
   });
 
   it("glides a few px on a normal scroll", () => {
