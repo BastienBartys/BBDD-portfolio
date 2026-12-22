@@ -561,8 +561,15 @@ html:has(.home-shell) {
   padding-right: 10px;
 }
 
-/* Phones and tablets: the chips of the Figma mobile frame (24px tall, soft inner
-   shadow instead of the hairline). */
+/* Project cards: the hero's pill everywhere. Phones and tablets: the hero chips
+   too (the Figma mobile frame: 24px tall, soft inner shadow instead of the hairline). */
+.project-chip {
+  padding: 6px 10px;
+  line-height: 12px;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 0 2px rgb(0 0 0 / 0.25);
+}
+
 @media (max-width: 1023.98px) {
   .hero-skills .chip {
     padding: 6px 10px;

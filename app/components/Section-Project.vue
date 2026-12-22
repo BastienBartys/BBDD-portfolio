@@ -18,10 +18,9 @@ const featured = [...projects]
 
         <div class="flex flex-col gap-4 sm:gap-6 lg:gap-8">
             <ItemProject
-                v-for="(project, index) in featured"
+                v-for="project in featured"
                 :key="project.slug"
                 :project="project"
-                :index="index"
             />
         </div>
     </section>
