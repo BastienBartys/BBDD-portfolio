@@ -61,10 +61,10 @@ onUnmounted(() => resizeObserver?.disconnect());
         </div>
 
         <div class="flex flex-col gap-4">
-          <h3 class="text-balance font-serif text-[40px] font-normal leading-[1.25] text-ink">
+          <h3 class="text-balance font-serif text-[36px] font-normal leading-[1.25] text-ink lg:text-[40px]">
             <NuxtLink :to="project.ctaLink" class="stretched-link">{{ project.title }}</NuxtLink>
           </h3>
-          <p class="text-pretty font-sans text-[16px] leading-[1.5] tracking-[-0.01em] text-ink/72">{{ description }}</p>
+          <p class="text-pretty font-sans text-[15px] leading-[1.5] tracking-[-0.01em] text-ink/72 lg:text-[16px]">{{ description }}</p>
 
           <div v-if="marquee" class="hero-skills project-tags -mx-8">
             <div class="hero-skills__track">

@@ -14,7 +14,7 @@ const featured = [...projects]
             <p>Each page has an AI clone<br class="hidden md:inline"> to whom<br class="md:hidden"> you can ask about my work.</p>
         </ItemSectionHeading>
 
-        <div class="flex flex-col gap-8 lg:gap-4">
+        <div class="flex flex-col gap-4 lg:gap-8">
             <ItemProject
                 v-for="(project, index) in featured"
                 :key="project.slug"
