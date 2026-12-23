@@ -570,6 +570,12 @@ html:has(.home-shell) {
   box-shadow: inset 0 0 2px rgb(0 0 0 / 0.25);
 }
 
+/* Project card pills run 16px apart (Figma "Selected Work"). */
+.project-tags .hero-skills__group {
+  gap: 16px;
+  padding-right: 16px;
+}
+
 @media (max-width: 1023.98px) {
   .hero-skills .chip {
     padding: 6px 10px;

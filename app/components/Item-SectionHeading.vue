@@ -1,9 +1,8 @@
 <script setup lang="ts">
-// The heading every homepage section opens with: a numbered eyebrow, a large serif
-// title, and an optional aside (a link, a short note) aligned to the baseline.
+// The heading every homepage section opens with (Figma "Selected Work" frames): a short
+// rule and an eyebrow, a large serif title, and an optional aside (a note, a link)
+// aligned to the bottom on wide screens. No section numbers.
 defineProps<{
-  /** Two-digit section number, e.g. "01". */
-  index: string
   eyebrow: string
   title: string
   /** id of the <h2>, for the section's aria-labelledby. */
@@ -12,16 +11,15 @@ defineProps<{
 </script>
 
 <template>
-  <header data-reveal class="flex flex-col gap-5 px-1 sm:px-2 md:flex-row md:items-end md:justify-between md:gap-10">
-    <div class="flex flex-col gap-4">
-      <p class="flex items-center gap-3">
-        <span class="index-numeral text-[18px]">{{ index }}</span>
-        <span class="h-px w-8 bg-hairline-strong" aria-hidden="true" />
-        <span class="eyebrow">{{ eyebrow }}</span>
+  <header data-reveal class="flex flex-col gap-4 px-2 md:flex-row md:items-end md:justify-between md:gap-10 md:px-0">
+    <div class="flex flex-col gap-2">
+      <p class="flex items-center gap-2">
+        <span class="h-px w-6 bg-ink/45" aria-hidden="true" />
+        <span class="font-sans text-[12px] font-medium uppercase leading-none tracking-[0.08em] text-ink/45">{{ eyebrow }}</span>
       </p>
-      <h2 :id="headingId" class="display-xl max-w-[14ch] text-balance">{{ title }}</h2>
+      <h2 :id="headingId" class="text-balance font-serif text-[48px] font-normal leading-none text-ink lg:text-[80px]">{{ title }}</h2>
     </div>
-    <div v-if="$slots.default" class="md:max-w-[340px] md:pb-2">
+    <div v-if="$slots.default" class="font-sans text-[16px] leading-[1.5] tracking-[-0.01em] text-ink/72 md:shrink-0 md:text-right lg:text-[20px]">
       <slot />
     </div>
   </header>

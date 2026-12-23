@@ -11,7 +11,7 @@ const sideProjects = [...projects]
 
 <template>
     <section v-if="sideProjects.length" id="more-work" aria-labelledby="more-work-title" class="flex flex-col gap-10 lg:gap-14">
-        <ItemSectionHeading index="02" eyebrow="Side projects & experiments" title="More Work" heading-id="more-work-title" />
+        <ItemSectionHeading eyebrow="Side projects & experiments" title="More Work" heading-id="more-work-title" />
 
         <div class="paper-well grid grid-cols-1 gap-3 p-2.5 sm:grid-cols-2 sm:gap-4 sm:p-4 lg:gap-5 lg:p-5">
             <ItemSideProject

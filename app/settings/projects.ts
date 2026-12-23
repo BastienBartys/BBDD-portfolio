@@ -11,6 +11,8 @@ export interface EntryProject {
   imageAlt: string;
   /** Position in Selected Work on the homepage, 1 first. */
   homeOrder: number;
+  /** Pills on the homepage card (scope and tools). Defaults to the scopes, then the stack. */
+  cardTags?: string[];
   /** Side project shown in the "More Work" gray-card section instead of Selected Work. */
   isSideProject?: boolean;
   /** Case study video in public/, named after the page (/videos/<page>.mp4). */
@@ -29,12 +31,13 @@ export const projects: EntryProject[] = [
   {
     slug: "holoffice",
     homeOrder: 3,
+    cardTags: ["Product Design", "Figma", "After Effect", "3D"],
     title: "Designing Human Remote Collaboration",
     company: "Holoffice",
     date: "2021–2024",
     scopes: "Branding · Product Design",
     description:
-      "Holoffice is a virtual workspace designed to recreate\nthe social dynamics of a physical office for remote teams\nthrough shared digital spaces.",
+      "Holoffice is a virtual workspace that recreates\nthe social dynamics of a physical office for remote teams\nthrough shared digital spaces.",
     ctaLabel: "Read case study →",
     ctaLink: "/projects/holoffice",
     caseStudyVideo: "/videos/holoffice.mp4",
@@ -42,7 +45,7 @@ export const projects: EntryProject[] = [
     imageAlt: "Project thumbnail",
 
     previewIntro: [
-      "Holoffice is a virtual workspace designed to recreate the social dynamics of a physical office for remote teams through shared digital spaces.",
+      "Holoffice is a virtual workspace that recreates the social dynamics of a physical office for remote teams through shared digital spaces.",
       "Partnering with the CEO and engineers, I translated user research into user journeys, product features, and prototypes that emphasized collective awareness and cross-team collaboration.",
     ],
     previewCaseStudyLink: "/projects/holoffice",
@@ -100,12 +103,13 @@ export const projects: EntryProject[] = [
   {
     slug: "seve",
     homeOrder: 2,
+    cardTags: ["Product Design", "Figma"],
     title: "Simplifying Fashion Project Management",
     company: "Sève",
     date: "2021–2023",
     scopes: "Product Design",
     description:
-      "Sève is a SaaS platform that helps fashion stylists\nmanage the logistical complexity behind their work,\nfrom garment loans to brand contacts and returns.",
+      "Sève is a SaaS platform that helps fashion stylists\nmanage the logistics behind their work,\nfrom garment loans to brand contacts and returns.",
     ctaLabel: "Read case study →",
     ctaLink: "/projects/seve",
     caseStudyVideo: "/videos/seve.mp4",
@@ -113,7 +117,7 @@ export const projects: EntryProject[] = [
     imageAlt: "Project thumbnail",
 
     previewIntro: [
-      "Sève is a SaaS platform that helps fashion stylists manage the logistical complexity behind their work, from garment loans to brand contacts and returns.",
+      "Sève is a SaaS platform that helps fashion stylists manage the logistics behind their work, from garment loans to brand contacts and returns.",
       "Working alongside the founders, I translated user research into intuitive workflows, user journeys, wireframes, and interactive prototypes that streamlined day-to-day operations for an early-stage startup.",
     ],
     previewCaseStudyLink: "/projects/seve",
@@ -131,7 +135,8 @@ export const projects: EntryProject[] = [
   {
     slug: "armoni",
     homeOrder: 1,
-    title: "Designing Faster Emergency Decisions",
+    cardTags: ["Product Design", "Business Management", "Figma", "Excel"],
+    title: "Designing for Faster Emergency Decisions",
     company: "ARMoni",
     date: "2024–2025",
     scopes: "Product Design · Business Management",

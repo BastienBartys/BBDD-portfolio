@@ -9,18 +9,17 @@ const featured = [...projects]
 </script>
 
 <template>
-    <section id="work" aria-labelledby="work-title" class="flex flex-col gap-10 lg:gap-14">
-        <ItemSectionHeading index="01" eyebrow="Case studies" title="Selected Work" heading-id="work-title">
-            <p class="text-body">
-                Four case studies. Each page has an AI clone of me you can ask about the work.
-            </p>
+    <section id="work" aria-labelledby="work-title" class="flex flex-col gap-8">
+        <ItemSectionHeading eyebrow="Case studies" title="Selected Work" heading-id="work-title">
+            <p>Each page has an AI clone<br class="hidden md:inline"> to whom<br class="md:hidden"> you can ask about my work.</p>
         </ItemSectionHeading>
 
-        <div class="flex flex-col gap-4 sm:gap-6 lg:gap-8">
+        <div class="flex flex-col gap-8 lg:gap-4">
             <ItemProject
-                v-for="project in featured"
+                v-for="(project, index) in featured"
                 :key="project.slug"
                 :project="project"
+                :flipped="index % 2 === 1"
             />
         </div>
     </section>

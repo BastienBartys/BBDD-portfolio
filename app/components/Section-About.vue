@@ -144,7 +144,7 @@ function ratingValue(rating: string) {
 
 <template>
   <section id="about" aria-labelledby="about-title" class="flex flex-col gap-10 lg:gap-14">
-    <ItemSectionHeading index="04" eyebrow="About" title="Design with intention" heading-id="about-title">
+    <ItemSectionHeading eyebrow="About" title="Design with intention" heading-id="about-title">
       <figure class="flex flex-col gap-2">
         <blockquote class="font-serif text-[22px] italic leading-[1.25] text-ink/80">
           “Life is such as our thoughts make it.”

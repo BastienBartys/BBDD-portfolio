@@ -8,7 +8,6 @@ const shownTestimonials = testimonials.slice(0, 3);
 <template>
     <section id="testimonials" aria-labelledby="testimonials-title" class="flex flex-col gap-10 lg:gap-14">
         <ItemSectionHeading
-            index="03"
             eyebrow="Testimonials"
             title="Words from Colleagues and Freelance Clients"
             heading-id="testimonials-title"
