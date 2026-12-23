@@ -6,8 +6,9 @@ import { heroVisibility } from '~/utils/heroHeader'
 // portrait and "Bastien BARTYS / Product Owner" on the left, the nav on the right
 // (phones show the nav only in the pill); index.vue lays it over the hero card.
 // The strip scrolls away with the card. Once the whole hero has left the viewport,
-// the same bar drops in from above as a compact paper pill centred at the top; as soon
-// as the hero's bottom edge is back in view, the pill slides up and out and the strip
+// the same bar drops in from above as a compact paper pill centred at the top (on
+// phones it rises from below, docked at the bottom); as soon as the hero's bottom
+// edge is back in view, the pill slides back out and the strip
 // scrolls back in with the card. One rule both ways, nothing changes shape on screen
 // (utils/heroHeader.ts). There is only ever
 // one nav, so keyboard and screen reader users never meet duplicate links.
@@ -26,6 +27,13 @@ const condensed = ref(false)
 let heroObserver: IntersectionObserver | null = null
 let tween: gsap.core.Tween | null = null
 let reducedMotion: MediaQueryList | null = null
+
+// How far the pill moves to leave the screen: up past the top edge, or, for the
+// phone pill docked at the bottom, down past the bottom edge.
+function offscreenOffset(el: HTMLElement) {
+  const rect = el.getBoundingClientRect()
+  return rect.top > window.innerHeight / 2 ? window.innerHeight - rect.top + 8 : -(rect.bottom + 8)
+}
 
 // `instant`: the first observation (page loaded mid-scroll) and reduced motion.
 async function setCondensed(next: boolean, instant: boolean) {
@@ -46,7 +54,7 @@ async function setCondensed(next: boolean, instant: boolean) {
     await nextTick()
     tween = gsap.fromTo(
       el,
-      { y: -(el.getBoundingClientRect().bottom + 8) },
+      { y: offscreenOffset(el) },
       { y: 0, duration: 0.3, ease: 'power3.out', clearProps: 'transform', onComplete: () => (tween = null) },
     )
     return
@@ -58,7 +66,7 @@ async function setCondensed(next: boolean, instant: boolean) {
   }
   // Slide up and out, then the bar takes its place back in the card.
   tween = gsap.to(el, {
-    y: -(el.getBoundingClientRect().bottom + 8),
+    y: offscreenOffset(el),
     opacity: 0,
     duration: 0.15,
     ease: 'power2.in',

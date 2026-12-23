@@ -530,6 +530,18 @@ html:has(.home-shell) {
   scroll-margin-top: calc(var(--header-pill-top) + var(--header-pill-h) + 20px);
 }
 
+/* Phones: the pill is at the bottom, so anchors only need a little air on top, and
+   the page ends with room for the pill, so it never hides the end of the footer. */
+@media (max-width: 639.98px) {
+  .home-shell :is(section, footer)[id] {
+    scroll-margin-top: 20px;
+  }
+
+  .home-shell {
+    padding-bottom: calc(var(--header-pill-top) * 2 + var(--header-pill-h) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* The hero card keeps its top strip free for the header. */
 .hero-card {
   padding-top: var(--hero-header-h);
@@ -709,9 +721,26 @@ html:has(.home-shell) {
 }
 
 /* Narrow phones: the pill has room for the portrait and the links only. */
-@media (max-width: 419.98px) {
+/* Phones: the pill sits at the bottom of the screen, within thumb reach, and holds
+   the portrait and the links only (Figma: 32px from the portrait to "Work", 32px
+   between the labels and after "Contact"). */
+@media (max-width: 639.98px) {
+  .hero-header[data-state="pill"] .hero-header__bar {
+    top: auto;
+    bottom: calc(var(--header-pill-top) + env(safe-area-inset-bottom, 0px));
+    gap: 16px;
+  }
+
   .hero-header[data-state="pill"] .hero-header__identity {
     display: none;
+  }
+
+  .hero-header[data-state="pill"] .hero-header__brand {
+    padding-right: 0;
+  }
+
+  .hero-header[data-state="pill"] .hero-header__link {
+    padding-inline: 16px;
   }
 }
 
