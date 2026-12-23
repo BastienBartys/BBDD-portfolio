@@ -225,7 +225,7 @@ export const projects: EntryProject[] = [
     date: "2025",
     scopes: "Data Visualization · Product Design",
     description:
-      "Tree of Chess is an opening visual data analysis tool aiming at spotting strengths and weaknesses of high-level players.",
+      "Tree of Chess is an opening visual data analysis tool aiming at spotting strengths and weaknesses of high level players.",
     ctaLabel: "Preview case study →",
     ctaLink: "/projects/tree-of-chess",
     imageSrc: "/images/projects/tree-of-chess/tree-of-chess-thumbnail.svg",
