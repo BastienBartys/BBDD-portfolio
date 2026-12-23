@@ -217,31 +217,6 @@ export const projects: EntryProject[] = [
     previewStack: ["HTML", "CSS", "JavaScript", "yt-dlp", "FFmpeg"],
   },
   {
-    slug: "tastd",
-    homeOrder: 8,
-    isSideProject: true,
-    title: "A City Kept Like a Stamp Collection",
-    company: "TASTd",
-    date: "2026",
-    scopes: "Product Design · Mobile Development",
-    description:
-      "TASTd is a city-exploration app: stamp the places\nyou love, build a personal map, and see what your\ncircle is discovering.",
-    ctaLabel: "Preview case study →",
-    ctaLink: "/projects/tastd",
-    imageSrc: "/images/projects/tastd/tastd-thumbnail.svg",
-    imageAlt: "TASTd placeholder visual",
-
-    previewIntro: [
-      "TASTd is a personal map of the places you have been: save and stamp them, group them into themed collections, and follow what friends are finding.",
-      "It ships as an iOS app in SwiftUI and an Android app in Flutter, sharing one Supabase backend and localized in five languages.",
-    ],
-    previewCaseStudyLink: "/projects/tastd",
-    previewTeam: ["Solo project"],
-    previewRole: ["Product designer", "Mobile developer"],
-    previewScope: ["Design and build a cross-platform city-exploration app"],
-    previewStack: ["SwiftUI", "Flutter", "Supabase", "Mapbox"],
-  },
-  {
     slug: "tree-of-chess",
     homeOrder: 7,
     isSideProject: true,

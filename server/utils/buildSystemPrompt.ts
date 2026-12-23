@@ -5,7 +5,6 @@ export const PROJECT_SLUGS = [
   "armoni",
   "nozaiko",
   "nippit",
-  "tastd",
   "tree-of-chess",
 ] as const;
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
@@ -18,7 +17,6 @@ const PROJECT_NAMES: Record<ProjectSlug, string> = {
   armoni: "ARMoni",
   nozaiko: "Nozaiko",
   nippit: "Nippit",
-  tastd: "TASTd",
   "tree-of-chess": "Tree of Chess",
 };
 
@@ -35,8 +33,6 @@ const PROJECT_SUMMARIES: Record<ProjectSlug, string> = {
     "Nozaiko — Multi-user inventory web app (2025–2026). Solo design and build: items, stock levels, low-stock alerts and an activity trail.",
   nippit:
     "Nippit — Desktop music-library tool (2026). Solo project: YouTube downloads, waveform trimming, AI-assisted tags, BPM sorting and playlist export.",
-  tastd:
-    "TASTd — City-exploration app (2026). Solo project: stamp and collect places and build a personal map, on iOS (SwiftUI) and Android (Flutter) with one Supabase backend.",
   "tree-of-chess":
     "Tree of Chess — Chess opening-analysis prototype (2025). Solo project: PGN collections rendered as an interactive 3D move tree with per-node statistics.",
 };

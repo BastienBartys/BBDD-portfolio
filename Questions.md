@@ -1,6 +1,6 @@
 # Questions — content pass for the `design/gray-card` branch
 
-This branch adds a near-white **"gray card"** section called **More Work** to the homepage, and gives four side projects (Nozaiko, Nippit, TASTd, Tree of Chess) first-pass entries so the portfolio and the AI clone know about all eight works.
+This branch adds a near-white **"gray card"** section called **More Work** to the homepage, and gives three side projects (Nozaiko, Nippit, Tree of Chess) first-pass entries so the portfolio and the AI clone know about all eight works.
 
 Almost everything below is **filler / first-pass copy** based on what I could find in the project folders and the public site. Answer inline here (replace `[ ]` with `[x]` and write after `→`), or just tell me the answers in chat. I'll then replace the copy, generate the real thumbnails, and tighten the AI-clone prompts.
 
@@ -13,10 +13,10 @@ Almost everything below is **filler / first-pass copy** based on what I could fi
 - [ ] Is the **near-white gray** right? Right now the card is a subtle vertical gradient: `#FCFCFB → #F5F5F3`, with a `#E6E6E3` hairline border and a soft lift on hover (see `.gray-card` in `app/styles/main.css`). The page grid behind it is `#F0F0F0`.
 - [ ] Should the gray card be used **only** for More Work, or should the four Selected Work cards switch to it too?
 - [ ] Is the section title **"More Work"** with the subtitle *"Side projects & experiments"* what you want? Other options: *"Playground"*, *"Experiments"*, *"Side Quests"*, *"Off the clock"*.
-- [ ] The four side projects are **2 × 2 on desktop** and full-width on mobile, after the four Selected Work cards. Should one of them be a wide featured card instead?
+- [x] The side projects are a sideways-scrolling row of cards (Figma "Personal Work" frames), after the Selected Work cards.
 - [ ] Should side-project cards link to a case study page (`/projects/nozaiko`, etc.) with "Case study coming soon", or should they link straight to a live app/demo (once one exists)?
-- [ ] I generated four placeholder SVG thumbnails (one per side project, in each project's own palette). Are they acceptable as temporary covers, or do you want them in the site's green/gray house style instead?
-- [ ] The four side projects are ordered Nozaiko → Nippit → TASTd → Tree of Chess. Is that the order you'd pick, or is another one the strongest?
+- [ ] I generated placeholder SVG thumbnails (one per side project, in each project's own palette). Are they acceptable as temporary covers, or do you want them in the site's green/gray house style instead?
+- [x] The side projects are ordered Nippit → Nozaiko → Tree of Chess (as in the Figma frames).
 
 ---
 
@@ -29,7 +29,7 @@ These are facts that disagree between the live portfolio and the project folders
 - [ ] **Debby Drago status.** The repo's live site is described as password-gated ("coming soon"), while the portfolio says `2022–Present`. Should we say "coming soon" or "live"? What is the public shop URL (Etsy? debby-drago.com?).
 - [ ] **Sève audience.** The portfolio prompt says "fashion stylists"; an internal summary adds "editors". Which word should we use consistently?
 - [ ] **ARMoni company vs. product.** ARMoni is described as a decision-making platform for emergency dispatch operators. Is ARMoni the company name, the product name, or both?
-- [ ] **Debby Drago / Nippit / TASTd / Tree of Chess** — are these personal projects or client work? The AI prompts currently call all four "solo personal projects"; confirm that's how you want them framed publicly.
+- [ ] **Debby Drago / Nippit / Tree of Chess** — are these personal projects or client work? The AI prompts currently call all three "solo personal projects"; confirm that's how you want them framed publicly.
 - [ ] **Build-year labels.** The side projects all use `2026` on the cards. Do you want exact ranges (e.g. `Jun 2026`, `Nov–Dec 2026`) or is the year enough?
 
 ---
@@ -99,18 +99,8 @@ These are facts that disagree between the live portfolio and the project folders
 - [ ] Did you design the "studio tape log" look from scratch? Want that story in the case study?
 - [ ] Any user other than you?
 
-### TASTd (new — first pass)
-**What I know:** city-exploration app; stamp/save places, personal map, themed collections, geo-alerts, city stats, public profile and a "Cercle" social layer. iOS SwiftUI + Android Flutter, shared Supabase backend, Mapbox/Google Places, 5 languages. Dates: Mar–Jun 2026. Pre-release; no store links or screenshots in the repo.
-
-- [ ] Confirm the name styling: **TASTd** or **Tastd** or **tastd**?
-- [ ] What's the one-line pitch in your words?
-- [ ] Is it on TestFlight or a Play internal track? Can we link to it?
-- [ ] Do you have screenshots? The iOS UI is dark map-first; the Android UI is cream/lime. Should the case study show both, or only one?
-- [ ] What is the story behind the app — travel, local discovery, a personal frustration?
-- [ ] Is the "Cercle" social layer live, or roadmap?
-- [ ] Any users / beta feedback yet?
-- [ ] Your role: solo designer and developer on both platforms, correct?
-- [ ] Any privacy/data considerations about showing maps or user locations?
+### TASTd
+Removed from the site (December 2026).
 
 ### Tree of Chess (new — first pass)
 **What I know:** chess opening-analysis prototype; PGN collections rendered as an interactive 3D tree (Three.js); node stats, filters (depth, min games, ECO), transpositions, rating-band results, drag-drop upload. Nuxt 4, Pinia, chess.js, Postgres adapter, CI. Dates: Apr–May 2026, plus Dec 2026 backlog work. Not published; docs list 19 known defects.
@@ -127,7 +117,7 @@ These are facts that disagree between the live portfolio and the project folders
 
 ## 4. Assets checklist
 
-- [ ] Real thumbnails (16:9) for Nozaiko, Nippit, TASTd, Tree of Chess — or approve the generated SVGs as final.
+- [ ] Real thumbnails (16:9) for Nozaiko, Nippit, Tree of Chess — or approve the generated SVGs as final.
 - [ ] Screenshots / short videos for ARMoni (currently only a thumbnail).
 - [ ] 3–5 screenshots for Sève (currently only the video).
 - [ ] Confirm the Holoffice and Sève videos are final cuts.
@@ -141,10 +131,10 @@ These are facts that disagree between the live portfolio and the project folders
 
 The clone now has context for all eight projects (`server/assets/prompts/projects/*.md`) and the summary list in `server/utils/buildSystemPrompt.ts`.
 
-- [ ] Should the clone talk about the four personal side projects on the homepage chat too, or only on their pages?
+- [ ] Should the clone talk about the personal side projects on the homepage chat too, or only on their pages?
 - [ ] What should it never say? (e.g. no invented metrics, no client names, no pricing, no availability dates unless you give them)
 - [ ] Should it answer questions about your availability / rates / contact? Right now it invites people to e-mail you.
-- [ ] Should it be able to say "this is a prototype / not released yet" for Nozaiko, Nippit, TASTd, Tree of Chess? (I wrote it that way.)
+- [ ] Should it be able to say "this is a prototype / not released yet" for Nozaiko, Nippit, Tree of Chess? (I wrote it that way.)
 - [ ] Any topics to refuse or redirect (e.g. "was Holoffice a failure?" — currently it answers honestly; keep or soften)?
 - [ ] Should the clone mention your resume/education (HEC Paris, e-artsup) and where can it point people?
 
@@ -153,7 +143,7 @@ The clone now has context for all eight projects (`server/assets/prompts/project
 ## 6. Small technical things
 
 - [ ] The homepage JSON-LD still has `sameAs` only for LinkedIn. Want to add GitHub, Dribbble, Behance, X?
-- [ ] The four side projects have no public case-study write-up yet, so their pages render the existing "Case study coming soon" placeholder. Is that okay for now?
+- [ ] The side projects have no public case-study write-up yet, so their pages render the existing "Case study coming soon" placeholder. Is that okay for now?
 - [ ] Should `More Work` have `id="more-work"` added to the header nav? (Currently the header only links to `#work`.)
 - [ ] Should the generated placeholder SVGs be replaced before this branch is merged, or is it okay to merge the layout now and swap art later?
 - [ ] I couldn't run `pnpm` in this environment (the shim is broken); I used the local Nuxt/Vitest/ESLint entry points. Is that an environment issue you already know about?

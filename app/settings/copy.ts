@@ -40,11 +40,6 @@ export const chatSuggestions: Record<string, readonly string[]> = {
     "How does the workflow work?",
     "What was your role?",
   ],
-  tastd: [
-    "What is TASTd?",
-    "What can you do in the app?",
-    "What was your role?",
-  ],
   "tree-of-chess": [
     "What is Tree of Chess?",
     "How does the 3D tree work?",
