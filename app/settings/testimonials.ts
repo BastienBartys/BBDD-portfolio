@@ -15,7 +15,7 @@ export interface EntryTestimonial {
     {
       name: 'Maxime L.',
       companyAndRole: 'CTO @KAPTCHER',
-      quote: '““[... ]high-quality work on improving the conversion of a landing page. [...] provided a complete design proposal.”',
+      quote: '“[...] high-quality work on improving the conversion of a landing page. [...] provided a complete design proposal.”',
       origin: 'Freelance client',
     },
     {
