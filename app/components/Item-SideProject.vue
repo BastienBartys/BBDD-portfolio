@@ -1,51 +1,51 @@
 <script setup lang="ts">
 import type { EntryProject } from "../settings/projects";
 
+// A side project card (Figma "Personal Work" frames): company and dates, the title and
+// the description over a hairline, then the thumbnail (16:9) to the bottom edge with a
+// round arrow button in its corner. 500 × 500 on wide screens, 320 wide on phones. The
+// whole card is one link (the title's stretched link); the arrow is its visible cue.
 const props = defineProps<{
   project: EntryProject;
-  index: number;
 }>();
 
-const number = computed(() => String(props.index + 1).padStart(2, "0"));
-const ctaText = computed(() => props.project.ctaLabel.replace(/\s*→\s*$/, ""));
+// The description is written with hard line breaks for an older layout; let it flow.
+const description = computed(() => props.project.description.replace(/\s*\n\s*/g, " "));
 </script>
 
 <template>
-    <article
-        v-if="project.ctaLink"
-        data-reveal
-        class="group paper-card paper-card-interactive flex flex-col gap-5 p-2.5 sm:p-3"
-    >
-        <div class="paper-frame aspect-[16/10]">
-            <img
-                :src="project.imageSrc"
-                :alt="project.imageAlt"
-                width="1600"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-                class="zoom-on-hover absolute inset-0 size-full object-cover"
-            />
-        </div>
+  <article
+    v-if="project.ctaLink"
+    class="group paper-card-raised paper-card-interactive flex w-80 shrink-0 flex-col overflow-hidden border border-hairline-strong lg:h-[500px] lg:w-[500px]"
+  >
+    <div class="flex flex-col gap-4 border-b border-hairline-strong p-8">
+      <div class="flex items-start justify-between gap-4 font-sans text-[12px] uppercase leading-none tracking-[0.08em]">
+        <p class="font-medium text-accent/75">{{ project.company }}</p>
+        <p class="tabular-nums text-ink/45">{{ project.date }}</p>
+      </div>
 
-        <div class="flex flex-1 flex-col gap-3 px-2.5 pb-3 sm:px-4 sm:pb-4">
-            <div class="flex items-center justify-between gap-4">
-                <span class="flex items-center gap-2">
-                    <span class="index-numeral text-[20px]" aria-hidden="true">{{ number }}</span>
-                    <span class="eyebrow">{{ project.company }}</span>
-                </span>
-                <span class="text-meta">{{ project.date }}</span>
-            </div>
+      <div class="flex flex-col gap-4">
+        <h3 class="text-balance font-serif text-[36px] font-normal leading-[1.25] text-ink lg:text-[40px]">
+          <NuxtLink :to="project.ctaLink" class="stretched-link" draggable="false">{{ project.title }}</NuxtLink>
+        </h3>
+        <p class="text-pretty font-sans text-[15px] leading-[1.5] tracking-[-0.01em] text-ink/72 lg:text-[16px]">{{ description }}</p>
+      </div>
+    </div>
 
-            <h3 class="display-md text-balance">
-                <NuxtLink :to="project.ctaLink" class="stretched-link">{{ project.title }}</NuxtLink>
-            </h3>
-            <p class="text-meta">{{ project.scopes }}</p>
-            <p class="text-body text-pretty">{{ project.description }}</p>
+    <!-- Thumbnail, edge to edge; it fills what the text leaves (the card clips it) -->
+    <div class="relative aspect-video shrink-0 grow overflow-hidden">
+      <img
+        :src="project.imageSrc"
+        :alt="project.imageAlt"
+        width="1200"
+        height="675"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+        class="zoom-on-hover absolute inset-0 size-full object-cover"
+      />
+    </div>
 
-            <span class="mt-auto flex items-center gap-1.5 pt-2 font-sans text-[14px] font-medium tracking-[-0.01em] text-accent">
-                {{ ctaText }} <span class="arrow-nudge" aria-hidden="true">→</span>
-            </span>
-        </div>
-    </article>
+    <span class="btn btn-paper absolute bottom-8 right-8 size-11 px-0" aria-hidden="true"><span class="arrow-nudge">→</span></span>
+  </article>
 </template>

@@ -219,14 +219,35 @@ button, img, svg {
     outline-offset: 4px;
   }
 
-  /* A recessed tray in the canvas, for groups of cards (More Work). */
-  .paper-well {
-    position: relative;
-    background: var(--color-canvas-deep);
-    border-radius: calc(var(--radius-card) + 8px);
-    box-shadow:
-      inset 0 0 0 1px rgb(22 22 20 / 0.04),
-      inset 0 2px 6px rgb(22 22 20 / 0.05);
+  /* A row of cards in a tray that scrolls sideways (Personal Work). Cards snap to
+     the tray's padding; the scrollbar is hidden (the next card peeks instead). */
+  .side-rail {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+    background: #F2F1ED;
+    border: 1px solid var(--color-hairline-strong);
+    border-radius: 32px;
+  }
+
+  .side-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .side-rail > * {
+    scroll-snap-align: start;
+  }
+
+  .side-rail.is-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
   }
 
   /* Picture frame inside a card: a slightly darker mat with a hairline. */
