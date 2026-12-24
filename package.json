@@ -15,12 +15,12 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {
-    "@ai-sdk/vue": "^4.0.200",
+    "@ai-sdk/vue": "^4.0.206",
     "@nuxt/fonts": "1.2.2",
     "@nuxt/icon": "2.6.5",
-    "@nuxt/ui": "^4.13.2",
-    "@nuxtjs/mdc": "^0.23.5",
-    "@nuxtjs/sitemap": "^9.4.0",
+    "@nuxt/ui": "^4.13.3",
+    "@nuxtjs/mdc": "^0.23.7",
+    "@nuxtjs/sitemap": "^9.4.1",
     "@openrouter/ai-sdk-provider": "^3.1.0",
     "@paper-design/shaders": "0.0.84",
     "@tailwindcss/vite": "^4.3.5",
@@ -30,8 +30,8 @@
     "nuxt": "^4.7.1",
     "nuxt-security": "^2.7.0",
     "tailwindcss": "^4.3.5",
-    "vue": "^3.5.47",
-    "vue-router": "^5.7.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -39,7 +39,7 @@
     "eslint": "^10.17.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.4"
   },
   "engines": {
     "node": ">=22"
