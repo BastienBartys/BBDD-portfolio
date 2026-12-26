@@ -538,7 +538,7 @@ button, img, svg {
     --brand-gap: 16px;
     --header-pill-top: 16px;
     --header-pill-h: 64px;
-    --pill-gap: 52px;       /* 80px between the name and "Work", minus their paddings */
+    --pill-gap: 16px;       /* 32px between the name and "Work", minus the link padding */
   }
 }
 
@@ -702,7 +702,7 @@ html:has(.home-shell) {
   height: var(--header-pill-h);
   padding: 8px 16px 8px 8px;
   border-radius: 999px;
-  background-color: rgb(253 253 252 / 0.92);
+  background-color: #FDFDFC;
   box-shadow:
     0 0 0 1px #E0E0E0,
     0 1px 1px rgb(22 22 20 / 0.04),
@@ -756,13 +756,15 @@ html:has(.home-shell) {
     display: none;
   }
 
-  .hero-header[data-state="pill"] .hero-header__brand {
-    padding-right: 0;
-  }
-
   .hero-header[data-state="pill"] .hero-header__link {
     padding-inline: 16px;
   }
+}
+
+/* Pill (Figma "on-scroll header"): portrait, name, then the links; 32px from the
+   name to "Work", 32px between the labels and after "Contact". */
+.hero-header[data-state="pill"] .hero-header__brand {
+  padding-right: 0;
 }
 
 .hero-header__identity-strip {

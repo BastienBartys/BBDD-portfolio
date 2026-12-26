@@ -126,7 +126,7 @@ onUnmounted(() => {
             <span class="font-serif text-[20px] leading-none text-ink/90 sm:text-[18px] sm:leading-6">Bastien BARTYS</span>
             <span class="font-sans text-[12px] font-medium uppercase leading-none tracking-[0.08em] text-ink/45 sm:text-[11px] sm:leading-4">Product Owner</span>
           </span>
-          <span class="hero-header__identity-pill font-serif text-[18px] leading-6 text-ink/90">Bastien BARTYS</span>
+          <span class="hero-header__identity-pill font-serif text-[20px] leading-none text-ink/90">Bastien BARTYS</span>
         </span>
       </a>
 
