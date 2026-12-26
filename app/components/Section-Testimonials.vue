@@ -14,7 +14,6 @@ const steps = ["", "lg:-translate-y-10", "lg:-translate-y-20"];
             eyebrow="Testimonials"
             :title="'Words From Colleagues\n& Freelance Clients'"
             heading-id="testimonials-title"
-            size="sm"
         />
 
         <div class="relative flex flex-col gap-8">

@@ -143,15 +143,8 @@ function ratingValue(rating: string) {
 </script>
 
 <template>
-  <section id="about" aria-labelledby="about-title" class="flex flex-col gap-10 lg:gap-14">
-    <ItemSectionHeading eyebrow="About" title="Design with intention" heading-id="about-title">
-      <figure class="flex flex-col gap-2">
-        <blockquote class="font-serif text-[22px] italic leading-[1.25] text-ink/80">
-          “Life is such as our thoughts make it.”
-        </blockquote>
-        <figcaption class="text-meta">— Marcus Aurelius</figcaption>
-      </figure>
-    </ItemSectionHeading>
+  <section id="about" aria-labelledby="about-title" class="flex flex-col gap-8">
+    <ItemSectionHeading eyebrow="About" title="More Information" heading-id="about-title" />
 
     <div data-reveal class="paper-card flex flex-col gap-3 p-2.5 sm:gap-4 sm:p-3 lg:p-4">
       <!-- Tab nav: a segmented control -->

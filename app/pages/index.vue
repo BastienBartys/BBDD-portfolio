@@ -71,16 +71,16 @@ onUnmounted(() => {
       <div class="grid grid-cols-[minmax(0,1fr)]">
         <SectionHeader class="col-start-1 row-start-1" />
 
-        <main id="main" class="col-start-1 row-start-1 flex flex-col gap-24 pt-(--main-pt) sm:gap-28 lg:gap-36">
+        <main id="main" class="col-start-1 row-start-1 flex flex-col gap-16 pt-(--main-pt) sm:gap-20">
           <SectionHero />
           <SectionProject />
-          <SectionSideProjects />
           <SectionTestimonials />
+          <SectionSideProjects />
           <SectionAbout />
         </main>
       </div>
 
-      <SectionFooter class="mt-24 sm:mt-28 lg:mt-36" />
+      <SectionFooter class="mt-16 sm:mt-20" />
     </div>
   </div>
 </template>
