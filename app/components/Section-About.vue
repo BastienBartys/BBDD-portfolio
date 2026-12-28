@@ -99,10 +99,10 @@ const skills = [
 ]
 
 const principles = [
-  'True Beauty Comes From Intention.',
-  'Absorb Complexity. Don’t Expose It.',
-  'Strategy Before Interface.',
-  'Clarity Is A Form Of Care.',
+  { numeral: 'I', title: 'Beauty Comes From Intention.', line: 'Nothing beautiful is there by accident.' },
+  { numeral: 'II', title: 'Start Small, But Start.', line: 'A small step today beats a perfect plan tomorrow.' },
+  { numeral: 'III', title: 'Never Be Cynical.', line: 'Don’t be clever about why things fail. Be the one trying.' },
+  { numeral: 'IV', title: 'Justify the Obvious.', line: 'If it’s obvious, it should be easy to explain.' },
 ]
 
 const readings = [
@@ -146,13 +146,13 @@ function ratingValue(rating: string) {
   <section id="about" aria-labelledby="about-title" class="flex flex-col gap-8">
     <ItemSectionHeading eyebrow="About" title="More Information" heading-id="about-title" />
 
-    <div data-reveal class="paper-card flex flex-col gap-3 p-2.5 sm:gap-4 sm:p-3 lg:p-4">
-      <!-- Tab nav: a segmented control -->
-      <div class="overflow-x-auto rounded-[18px] bg-well p-1 card-hairline [scrollbar-width:none]">
+    <div data-reveal class="paper-card flex flex-col overflow-hidden rounded-[32px] border border-hairline-strong">
+      <!-- Tab nav: a strip across the top of the card, the selected tab a paper pill -->
+      <div class="overflow-x-auto border-b border-hairline-strong bg-well px-1 py-1 sm:px-4 [scrollbar-width:none]">
         <div
           role="tablist"
           aria-label="About Bastien"
-          class="grid min-w-[296px] grid-cols-4 gap-1"
+          class="grid min-w-[296px] grid-cols-4 gap-1 sm:gap-4"
           @keydown="onTabKeydown"
         >
           <button
@@ -165,10 +165,10 @@ function ratingValue(rating: string) {
             :aria-selected="activeTab === tab.id"
             :aria-controls="`about-panel-${tab.id}`"
             :tabindex="activeTab === tab.id ? 0 : -1"
-            class="min-h-11 rounded-[14px] px-2 font-sans text-[13px] sm:px-3 sm:text-[14px] tracking-[-0.01em] transition-[background-color,color,box-shadow] duration-300"
+            class="min-h-11 rounded-full px-2 font-sans text-[13px] font-medium leading-none tracking-[-0.01em] transition-[background-color,color,box-shadow] duration-300 sm:px-4 sm:text-[14px]"
             :class="activeTab === tab.id
-              ? 'bg-paper font-medium text-ink shadow-card'
-              : 'text-ink/55 hover:bg-paper/60 hover:text-ink'"
+              ? 'bg-paper text-ink/85 shadow-[0_0_0_1px_var(--color-hairline-strong)]'
+              : 'text-ink/50 hover:bg-paper/60 hover:text-ink/85'"
             @click="activeTab = tab.id"
           >
             {{ tab.label }}
@@ -184,7 +184,7 @@ function ratingValue(rating: string) {
           role="tabpanel"
           :aria-labelledby="`about-tab-${activeTab}`"
           tabindex="0"
-          class="rounded-[18px] focus-visible:outline-offset-2"
+          class="m-3 rounded-[18px] focus-visible:outline-offset-2 sm:m-4"
         >
           <!-- About -->
           <div v-if="activeTab === 'about'" class="grid gap-3 sm:gap-4 lg:grid-cols-12">
@@ -262,14 +262,20 @@ function ratingValue(rating: string) {
           </div>
 
           <!-- Principles -->
-          <ol v-else-if="activeTab === 'principles'" class="grid gap-3 sm:grid-cols-2 sm:gap-4">
+          <ol v-else-if="activeTab === 'principles'" class="grid gap-3 sm:gap-4 lg:grid-cols-2">
             <li
-              v-for="(principle, index) in principles"
-              :key="principle"
-              class="flex min-h-[180px] flex-col justify-between gap-8 rounded-[18px] bg-paper p-6 card-hairline sm:p-8"
+              v-for="principle in principles"
+              :key="principle.numeral"
+              class="flex overflow-hidden rounded-[16px] border border-hairline-strong bg-paper"
             >
-              <span class="index-numeral text-[28px]" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
-              <p class="display-md text-ink/85">{{ principle }}</p>
+              <span
+                class="flex w-14 shrink-0 items-center justify-center border-r border-hairline-strong bg-well font-serif text-[26px] leading-none tracking-[0.1em] text-accent sm:w-20 sm:text-[32px]"
+                aria-hidden="true"
+              >{{ principle.numeral }}</span>
+              <div class="flex min-w-0 flex-col justify-center gap-1 p-5 sm:p-8">
+                <h3 class="text-pretty font-serif text-[26px] font-normal italic leading-[1.25] text-ink sm:text-[32px]">{{ principle.title }}</h3>
+                <p class="text-pretty font-sans text-[15px] leading-[1.5] tracking-[-0.01em] text-ink/72 sm:text-[16px]">{{ principle.line }}</p>
+              </div>
             </li>
           </ol>
 
