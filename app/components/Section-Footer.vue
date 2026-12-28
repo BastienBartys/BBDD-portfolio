@@ -65,17 +65,34 @@ function scrollToTop(event: Event) {
 </script>
 
 <template>
+  <!-- Figma footer frame: the section heading and "back to top" above a full-width
+       hairline, then the contact links and the company line. -->
   <footer id="contact" aria-labelledby="contact-title" class="w-full">
-    <div class="paper-card-raised flex flex-col gap-12 p-6 sm:p-10 lg:gap-16 lg:p-14">
-      <!-- Contact -->
-      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <div class="flex flex-col gap-4">
-          <p class="eyebrow">Contact</p>
-          <h2 id="contact-title" class="display-xl max-w-[12ch] text-balance">
-            Let’s build something <span class="italic text-accent">that matters.</span>
+    <div class="paper-card-raised overflow-hidden">
+      <div class="flex flex-wrap items-start justify-between gap-6 p-6 sm:p-8">
+        <!-- Same type as <ItemSectionHeading>, without its outside-a-card padding. -->
+        <div class="flex flex-col gap-2">
+          <p class="flex items-center gap-2">
+            <span class="h-px w-6 bg-ink/45" aria-hidden="true" />
+            <span class="font-sans text-[12px] font-medium uppercase leading-none tracking-[0.08em] text-ink/45">Contact</span>
+          </p>
+          <h2 id="contact-title" class="text-balance font-serif text-[32px] font-normal leading-[1.25] text-ink">
+            Let’s Build Something that Matters.
           </h2>
         </div>
-        <ul class="flex flex-wrap gap-2.5">
+        <button
+          id="back-to-top"
+          type="button"
+          class="btn btn-paper"
+          @click="scrollToTop"
+        >
+          back to top
+          <span class="keycap hidden md:inline-flex" aria-hidden="true">␣</span>
+        </button>
+      </div>
+
+      <div class="hairline-t flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <ul class="flex flex-wrap gap-2.5 sm:gap-4">
           <li>
             <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               <img src="/icons/email.svg" alt="" width="16" height="16" class="size-4 invert" />
@@ -101,31 +118,7 @@ function scrollToTop(event: Event) {
             </a>
           </li>
         </ul>
-      </div>
-
-      <!-- Signature row -->
-      <div class="hairline-t flex flex-col gap-5 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <NuxtLink to="/" class="group flex min-h-11 items-center gap-3 self-start rounded-full pr-2 sm:self-auto">
-          <span class="grid size-9 place-items-center rounded-full bg-paper card-hairline">
-            <img src="/icons/logo.svg" alt="" width="20" height="20" class="size-5 opacity-75 transition-opacity group-hover:opacity-100" />
-          </span>
-          <span class="font-serif text-[19px] leading-none text-ink">BARTYS Bastien</span>
-          <span class="h-4 w-px bg-hairline-strong" aria-hidden="true" />
-          <span class="font-sans text-[14px] text-ink/55">Product Owner</span>
-        </NuxtLink>
-
-        <div class="flex items-center justify-between gap-4 sm:justify-end">
-          <p class="text-meta">© {{ year }}</p>
-          <button
-            id="back-to-top"
-            type="button"
-            class="btn btn-paper"
-            @click="scrollToTop"
-          >
-            back to top
-            <span class="keycap hidden md:inline-flex" aria-hidden="true">␣</span>
-          </button>
-        </div>
+        <p class="text-meta">SASU BB-DD (953-362-720) · © {{ year }}</p>
       </div>
     </div>
   </footer>
