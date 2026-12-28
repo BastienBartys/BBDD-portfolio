@@ -184,11 +184,11 @@ function ratingValue(rating: string) {
           role="tabpanel"
           :aria-labelledby="`about-tab-${activeTab}`"
           tabindex="0"
-          class="m-3 rounded-[18px] focus-visible:outline-offset-2 sm:m-4"
+          class="m-3 rounded-[16px] focus-visible:outline-offset-2 sm:m-4"
         >
           <!-- About -->
           <div v-if="activeTab === 'about'" class="grid gap-3 sm:gap-4 lg:grid-cols-12">
-            <div class="flex flex-col justify-between gap-8 rounded-[18px] p-5 sm:p-8 lg:col-span-5">
+            <div class="flex flex-col justify-between gap-8 rounded-[16px] p-5 sm:p-8 lg:col-span-5">
               <p class="eyebrow">In short</p>
               <p class="display-md text-ink/85 text-pretty">
                 I’m a design engineer with a background in <em>art direction and entrepreneurship</em>. I design digital products by combining <em>strategy, UX and visual design</em> to turn complex ideas into clear, meaningful experiences.
@@ -198,7 +198,7 @@ function ratingValue(rating: string) {
               <div
                 v-for="block in aboutBlocks"
                 :key="block.label"
-                class="flex flex-col gap-2 rounded-[18px] bg-paper p-5 card-hairline sm:p-6"
+                class="flex flex-col gap-2 rounded-[16px] border border-hairline-strong bg-paper p-5 sm:p-6"
               >
                 <h3 class="eyebrow">{{ block.label }}</h3>
                 <p class="text-body">
@@ -210,7 +210,7 @@ function ratingValue(rating: string) {
 
           <!-- Resume -->
           <div v-else-if="activeTab === 'resume'" class="grid gap-3 sm:gap-4 lg:grid-cols-12">
-            <div class="flex flex-col gap-4 rounded-[18px] bg-paper p-5 card-hairline sm:p-6 lg:col-span-7">
+            <div class="flex flex-col gap-4 rounded-[16px] border border-hairline-strong bg-paper p-5 sm:p-6 lg:col-span-7">
               <h3 class="eyebrow">Experience</h3>
               <ul class="flex flex-col">
                 <li
@@ -228,7 +228,7 @@ function ratingValue(rating: string) {
             </div>
 
             <div class="flex flex-col gap-3 sm:gap-4 lg:col-span-5">
-              <div class="flex flex-col gap-4 rounded-[18px] bg-paper p-5 card-hairline sm:p-6">
+              <div class="flex flex-col gap-4 rounded-[16px] border border-hairline-strong bg-paper p-5 sm:p-6">
                 <h3 class="eyebrow">Education</h3>
                 <ul class="flex flex-col">
                   <li
@@ -245,7 +245,7 @@ function ratingValue(rating: string) {
                 </ul>
               </div>
 
-              <div class="flex flex-1 flex-col gap-4 rounded-[18px] bg-paper p-5 card-hairline sm:p-6">
+              <div class="flex flex-1 flex-col gap-4 rounded-[16px] border border-hairline-strong bg-paper p-5 sm:p-6">
                 <h3 class="eyebrow">Selected Skills</h3>
                 <ul class="flex flex-wrap gap-1.5">
                   <li v-for="skill in skills" :key="skill" class="chip">{{ skill }}</li>
@@ -284,7 +284,7 @@ function ratingValue(rating: string) {
             <li
               v-for="book in readings"
               :key="book.title"
-              class="flex gap-5 rounded-[18px] bg-paper p-5 card-hairline sm:p-6"
+              class="flex gap-5 rounded-[16px] border border-hairline-strong bg-paper p-5 sm:p-6"
             >
               <ItemBook :book-image="book.image" class="aspect-[0.65] w-[72px] shrink-0 sm:w-[88px]" />
               <div class="flex min-w-0 flex-col gap-2">
