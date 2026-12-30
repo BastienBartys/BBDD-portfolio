@@ -14,6 +14,7 @@ Use pnpm (the version is pinned in `package.json` → `packageManager`). Node 24
 | `pnpm typecheck` | `nuxt typecheck` (vue-tsc) |
 | `pnpm test` | Vitest, tests in `tests/` |
 | `pnpm build` | Production build into `.output/` |
+| `pnpm test:e2e` | Playwright browser smoke tests in `e2e/`, against the last `pnpm build`. First time: `pnpm exec playwright install chromium` |
 | `pnpm check` | lint + typecheck + test. **Run it before every commit.** |
 
 The chat needs `NUXT_OPENROUTER_API_KEY` in `.env` (see `.env.example`). Everything else works without it. The chat endpoints cost money on every call: read their body only through `readGuardedChatBody` (`server/utils/chatGuard.ts`), which validates requests and applies the rate limits and the daily budget (issue #9). The limits in `server/utils/rateLimit.ts` are sized for a $0.10/day OpenRouter spending limit: change both together.
@@ -39,7 +40,8 @@ Adding a project means: an entry in `projects.ts` (with a `ctaLink` of `/project
 ## Workflow
 
 - Work on a branch per GitHub issue and open a pull request that says `Closes #<n>`. Don't push to `main` directly.
-- CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on every pull request. It must pass.
+- CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test, build and the browser smoke tests on every pull request. It must pass.
+- When you change what a visitor sees (layout, navigation, a page, the header, the chat UI), run `pnpm build && pnpm test:e2e` too, and add an `e2e/` test for a behaviour that only a browser shows. The e2e tests never call the chat API (`e2e/fixtures.ts` blocks it) and fail on any browser console error.
 - Some tests keep a short list of **known gaps** (for example `KNOWN_MISSING_PROMPTS`), each linked to an open issue. When you fix a gap, remove its entry: the test fails until you do. Don't add entries to make a failing test pass. Fix the problem, or open an issue and link it.
 - Add a test when you fix a bug that a test could have caught.
 - User-visible text is English. Copy used once goes in its component; copy used in several places, or that is content rather than UI, goes in `app/settings/`.
