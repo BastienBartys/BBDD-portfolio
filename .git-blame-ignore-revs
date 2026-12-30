@@ -1,0 +1,6 @@
+# Commits that only reformat code. `git blame` skips them:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+# GitHub's blame view reads this file automatically.
+
+# Format the whole repo with ESLint's stylistic rules (issue #74)
+7e7a32fcdc455895dae5d6ab9d47b3987ef09fae
