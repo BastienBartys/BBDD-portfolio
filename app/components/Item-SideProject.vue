@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { EntryProject } from "../settings/projects";
+import type { EntryProject } from '../settings/projects'
 
 // A side project card (Figma "Personal Work" frames): company and dates, the title and
 // the description over a hairline, then the thumbnail (16:9) to the bottom edge with a
@@ -8,11 +8,11 @@ import type { EntryProject } from "../settings/projects";
 // the arrow is its visible cue. Without one (issue #70), the card is plain and a
 // "Coming soon" tag takes the arrow's place.
 const props = defineProps<{
-  project: EntryProject;
-}>();
+  project: EntryProject
+}>()
 
 // The description is written with hard line breaks for an older layout; let it flow.
-const description = computed(() => props.project.description.replace(/\s*\n\s*/g, " "));
+const description = computed(() => props.project.description.replace(/\s*\n\s*/g, ' '))
 </script>
 
 <template>

@@ -3,7 +3,7 @@ import { nextTick, ref } from 'vue'
 
 type AboutTab = 'about' | 'resume' | 'principles' | 'reading'
 
-const tabs: { id: AboutTab; label: string }[] = [
+const tabs: { id: AboutTab, label: string }[] = [
   { id: 'about', label: 'About' },
   { id: 'resume', label: 'Resume' },
   { id: 'principles', label: 'Principles' },
@@ -16,7 +16,7 @@ const tabButtons = ref<HTMLButtonElement[]>([])
 // WAI-ARIA tabs: arrow keys, Home and End move between tabs and select them. The
 // listener sits on the tab list itself, not the page (see tests/keyboard.test.ts).
 async function onTabKeydown(event: KeyboardEvent) {
-  const current = tabs.findIndex((tab) => tab.id === activeTab.value)
+  const current = tabs.findIndex(tab => tab.id === activeTab.value)
   const last = tabs.length - 1
   const next = {
     ArrowRight: current === last ? 0 : current + 1,

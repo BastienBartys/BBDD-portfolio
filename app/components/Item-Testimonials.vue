@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { EntryTestimonial } from "../settings/testimonials";
+import type { EntryTestimonial } from '../settings/testimonials'
 
 // A testimonial card (Figma "Testimonials"): who said it (name, role and company), the
 // quote, and where it comes from.
 defineProps<{
-  testimonial: EntryTestimonial;
-}>();
+  testimonial: EntryTestimonial
+}>()
 </script>
 
 <template>

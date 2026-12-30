@@ -10,48 +10,48 @@
 // any key is pressed.) Text fields always count, so typing a space is never affected.
 
 /** How close to the bottom counts as "at the bottom", in px (zoom and sub-pixel rounding). */
-const BOTTOM_TOLERANCE = 2;
+const BOTTOM_TOLERANCE = 2
 
 export function isScrolledToBottom(
   scrollTop: number,
   viewportHeight: number,
   scrollHeight: number,
 ): boolean {
-  return scrollTop + viewportHeight >= scrollHeight - BOTTOM_TOLERANCE;
+  return scrollTop + viewportHeight >= scrollHeight - BOTTOM_TOLERANCE
 }
 
 export interface SpaceShortcutState {
   /** `KeyboardEvent.code` */
-  code: string;
-  altKey: boolean;
-  ctrlKey: boolean;
-  metaKey: boolean;
+  code: string
+  altKey: boolean
+  ctrlKey: boolean
+  metaKey: boolean
   /** Shift+Space scrolls up: leave it to the browser. */
-  shiftKey: boolean;
+  shiftKey: boolean
   /** Another handler already used the key. */
-  defaultPrevented: boolean;
+  defaultPrevented: boolean
   /** Space would act on the focused element (see `isControlFocused`). */
-  controlFocused: boolean;
-  atBottom: boolean;
+  controlFocused: boolean
+  atBottom: boolean
 }
 
 export function shouldSpaceScrollToTop(state: SpaceShortcutState): boolean {
-  if (state.code !== "Space") return false;
-  if (state.altKey || state.ctrlKey || state.metaKey || state.shiftKey) return false;
-  if (state.defaultPrevented) return false;
-  return !state.controlFocused && state.atBottom;
+  if (state.code !== 'Space') return false
+  if (state.altKey || state.ctrlKey || state.metaKey || state.shiftKey) return false
+  if (state.defaultPrevented) return false
+  return !state.controlFocused && state.atBottom
 }
 
-type FocusTarget = Pick<HTMLElement, "tagName" | "isContentEditable"> & { type?: string };
+type FocusTarget = Pick<HTMLElement, 'tagName' | 'isContentEditable'> & { type?: string }
 
-const NON_TEXT_INPUTS = new Set(["button", "submit", "reset", "checkbox", "radio", "range", "color", "file", "image"]);
+const NON_TEXT_INPUTS = new Set(['button', 'submit', 'reset', 'checkbox', 'radio', 'range', 'color', 'file', 'image'])
 
 /** Inputs where Space types a character. */
 export function isTextField(el: FocusTarget): boolean {
-  if (el.isContentEditable) return true;
-  const tag = el.tagName.toUpperCase();
-  if (tag === "TEXTAREA" || tag === "SELECT") return true;
-  return tag === "INPUT" && !NON_TEXT_INPUTS.has((el.type ?? "text").toLowerCase());
+  if (el.isContentEditable) return true
+  const tag = el.tagName.toUpperCase()
+  if (tag === 'TEXTAREA' || tag === 'SELECT') return true
+  return tag === 'INPUT' && !NON_TEXT_INPUTS.has((el.type ?? 'text').toLowerCase())
 }
 
 /**
@@ -64,7 +64,7 @@ export function isControlFocused(
   body: unknown,
   pointerFocused: unknown,
 ): boolean {
-  if (!active || active === body) return false;
-  if (isTextField(active)) return true;
-  return active !== pointerFocused;
+  if (!active || active === body) return false
+  if (isTextField(active)) return true
+  return active !== pointerFocused
 }

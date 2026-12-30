@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { EntryProject } from "../settings/projects";
+import type { EntryProject } from '../settings/projects'
 
 // A case study card (Figma "Selected Work" frames). Wide screens: the image (4:3) on
 // seven columns and the text on five, sides alternating down the list. Phones and
@@ -7,50 +7,50 @@ import type { EntryProject } from "../settings/projects";
 // company and dates, the title, the description and the pills. The whole card is one
 // link (the title's stretched link); the buttons are its visible label.
 const props = defineProps<{
-  project: EntryProject;
+  project: EntryProject
   /** Image on the left (wide screens). */
-  flipped?: boolean;
-}>();
+  flipped?: boolean
+}>()
 
-const ctaText = computed(() => props.project.ctaLabel.replace(/\s*→\s*$/, ""));
+const ctaText = computed(() => props.project.ctaLabel.replace(/\s*→\s*$/, ''))
 // The description is written with hard line breaks for an older layout; let it flow.
-const description = computed(() => props.project.description.replace(/\s*\n\s*/g, " "));
+const description = computed(() => props.project.description.replace(/\s*\n\s*/g, ' '))
 const tags = computed(
   () =>
     props.project.cardTags ?? [
-      ...props.project.scopes.split("·").map((scope) => scope.trim()),
+      ...props.project.scopes.split('·').map(scope => scope.trim()),
       ...(props.project.previewStack ?? []),
     ],
-);
+)
 
 // Under lg the pills sit on one line: when they don't fit, they run as a marquee (as
 // in the hero); when they fit, they stay still. The box around them is always there, so
 // it is what we watch: the static list is replaced by the marquee, and must come back
 // when the card gets wide enough again.
-const tagBox = ref<HTMLElement | null>(null);
-const tagList = ref<HTMLElement | null>(null);
-const marquee = ref(false);
+const tagBox = ref<HTMLElement | null>(null)
+const tagList = ref<HTMLElement | null>(null)
+const marquee = ref(false)
 // Width the pills need on one line, measured while the static list is shown.
-let tagsWidth = 0;
-let resizeObserver: ResizeObserver | null = null;
+let tagsWidth = 0
+let resizeObserver: ResizeObserver | null = null
 
 function measure() {
-  const box = tagBox.value;
-  if (!box) return;
-  if (window.matchMedia("(min-width: 1024px)").matches) {
-    marquee.value = false;
-    return;
+  const box = tagBox.value
+  if (!box) return
+  if (window.matchMedia('(min-width: 1024px)').matches) {
+    marquee.value = false
+    return
   }
-  if (tagList.value) tagsWidth = tagList.value.scrollWidth;
-  marquee.value = tagsWidth > box.clientWidth + 1;
+  if (tagList.value) tagsWidth = tagList.value.scrollWidth
+  marquee.value = tagsWidth > box.clientWidth + 1
 }
 
 onMounted(() => {
-  measure();
-  resizeObserver = new ResizeObserver(measure);
-  if (tagBox.value) resizeObserver.observe(tagBox.value);
-});
-onUnmounted(() => resizeObserver?.disconnect());
+  measure()
+  resizeObserver = new ResizeObserver(measure)
+  if (tagBox.value) resizeObserver.observe(tagBox.value)
+})
+onUnmounted(() => resizeObserver?.disconnect())
 </script>
 
 <template>

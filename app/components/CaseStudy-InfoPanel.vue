@@ -1,67 +1,68 @@
 <script setup lang="ts">
-import gsap from "gsap";
-import { getProject } from "~/settings/projects";
+import gsap from 'gsap'
+import { getProject } from '~/settings/projects'
 
 const props = defineProps<{
-  slug: string;
-}>();
+  slug: string
+}>()
 
-const project = getProject(props.slug);
+const project = getProject(props.slug)
 
-const title = computed(() => project?.previewTitle ?? project?.title ?? "");
-const company = computed(() => project?.previewClient ?? project?.company ?? "");
-const hasPreview = computed(() => Boolean(project?.previewIntro?.length));
+const title = computed(() => project?.previewTitle ?? project?.title ?? '')
+const company = computed(() => project?.previewClient ?? project?.company ?? '')
+const hasPreview = computed(() => Boolean(project?.previewIntro?.length))
 
 // Rows of the facts list; the stack is shown as tags.
 const facts = computed(() => {
-  if (!project) return [];
+  if (!project) return []
   return [
-    { label: "Client", lines: [company.value] },
-    { label: "Timeline", lines: [project.date] },
-    { label: "Team", lines: project.previewTeam ?? [] },
-    { label: "Role", lines: project.previewRole ?? [] },
-    { label: "Scope", lines: project.previewScope ?? [] },
-  ].filter((fact) => fact.lines.length && fact.lines.some(Boolean));
-});
+    { label: 'Client', lines: [company.value] },
+    { label: 'Timeline', lines: [project.date] },
+    { label: 'Team', lines: project.previewTeam ?? [] },
+    { label: 'Role', lines: project.previewRole ?? [] },
+    { label: 'Scope', lines: project.previewScope ?? [] },
+  ].filter(fact => fact.lines.length && fact.lines.some(Boolean))
+})
 
 // While the chat is in mobile focused mode, only the title stays visible.
-const layout = useCaseStudyChatLayout();
-const compact = computed(() => layout?.expanded.value ?? false);
+const layout = useCaseStudyChatLayout()
+const compact = computed(() => layout?.expanded.value ?? false)
 
-const panelRef = ref<HTMLElement | null>(null);
-const revealed = ref(false);
-let ctx: gsap.Context | null = null;
+const panelRef = ref<HTMLElement | null>(null)
+const revealed = ref(false)
+let ctx: gsap.Context | null = null
 
 onMounted(async () => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    revealed.value = true;
-    return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    revealed.value = true
+    return
   }
 
-  await nextTick();
+  await nextTick()
 
   ctx = gsap.context(() => {
-    const infoItems = panelRef.value?.querySelectorAll(".info-reveal");
+    const infoItems = panelRef.value?.querySelectorAll('.info-reveal')
     if (infoItems?.length) {
       gsap.to(infoItems, {
         opacity: 1,
         y: 0,
         duration: 0.75,
         stagger: 0.04,
-        ease: "power2.out",
+        ease: 'power2.out',
         onComplete: () => {
-          revealed.value = true;
+          revealed.value = true
         },
-      });
-    } else {
-      revealed.value = true;
+      })
     }
-  }, panelRef.value ?? undefined);
-});
+    else {
+      revealed.value = true
+    }
+  }, panelRef.value ?? undefined)
+})
 
 onUnmounted(() => {
-  ctx?.revert();
-});
+  ctx?.revert()
+})
 </script>
 
 <template>

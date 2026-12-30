@@ -4,8 +4,8 @@ import { getProjectByPage, projects } from '~/settings/projects'
 // /projects/<page>, where <page> is the end of the project's ctaLink in app/settings/projects.ts.
 // Any other URL is a 404.
 definePageMeta({
-  key: (route) => route.fullPath,
-  validate: (route) => typeof route.params.slug === 'string' && Boolean(getProjectByPage(route.params.slug)),
+  key: route => route.fullPath,
+  validate: route => typeof route.params.slug === 'string' && Boolean(getProjectByPage(route.params.slug)),
 })
 
 const route = useRoute()
@@ -19,10 +19,10 @@ const isComingSoon = computed(() => !project.value.caseStudyVideo && !hasWriteup
 
 // "Next case study" follows the homepage order and wraps around.
 const caseStudies = [...projects]
-  .filter((p) => p.ctaLink?.startsWith('/projects/'))
+  .filter(p => p.ctaLink?.startsWith('/projects/'))
   .sort((a, b) => a.homeOrder - b.homeOrder)
 const nextProject = computed(() => {
-  const index = caseStudies.findIndex((p) => p.slug === project.value.slug)
+  const index = caseStudies.findIndex(p => p.slug === project.value.slug)
   return caseStudies[(index + 1) % caseStudies.length]
 })
 
@@ -46,7 +46,6 @@ useSeoMeta({
 
 <template>
   <div class="cs-page relative flex flex-col w-full p-0 bg-body">
-
     <div class="cs-canvas relative flex flex-col">
       <SectionSeparator class="sticky top-0 z-20" />
 
@@ -70,7 +69,6 @@ useSeoMeta({
         id="main"
         class="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-4 px-3 pt-4 pb-10 sm:gap-6 sm:px-6 md:grid-cols-[minmax(300px,5fr)_7fr] lg:grid-cols-[minmax(340px,4fr)_8fr] lg:gap-8 lg:px-10"
       >
-
         <!-- Infos and AI -->
         <CaseStudySidebar>
           <CaseStudyInfoPanel :slug="project.slug" />
@@ -143,7 +141,6 @@ useSeoMeta({
     </div>
 
     <SectionFooter />
-
   </div>
 </template>
 

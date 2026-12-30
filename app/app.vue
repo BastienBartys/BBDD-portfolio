@@ -10,7 +10,7 @@ const homeTitle = 'Bastien Bartys · From user needs to valuable products'
 const description = 'Product Owner turning user needs into valuable products: research, prioritization, specifications and prototypes.'
 const image = `${site.url}/images/og-image.jpg`
 // Matches the warm canvas behind the white cards (main.css --color-canvas).
-const color = `#F3F2EE`
+const color = '#F3F2EE'
 
 // The page's own address, without query or hash: canonical link and og:url.
 const pageUrl = computed(() => new URL(route.path, site.url).href)
@@ -32,13 +32,13 @@ useHead({
 })
 
 useSeoMeta({
-  //Basic SEO
+  // Basic SEO
   author: siteName,
   // Pages set their own title ("Holoffice Case Study · 2021–2024"); the homepage sets none.
-  titleTemplate: (title) => (title ? `${title} · ${siteName}` : homeTitle),
+  titleTemplate: title => (title ? `${title} · ${siteName}` : homeTitle),
   description,
 
-  //Open graph
+  // Open graph
   ogLocale: 'en_GB',
   ogType: 'website',
   ogSiteName: siteName,
@@ -47,17 +47,18 @@ useSeoMeta({
   ogDescription: description,
   ogImage: image,
 
-  //Twitter
+  // Twitter
   twitterCard: 'summary_large_image',
   twitterImage: image,
   twitterTitle: homeTitle,
   twitterDescription: description,
 
-  //Theme colors
+  // Theme colors
   themeColor: color,
   msapplicationTileColor: color,
 })
 </script>
+
 <template>
   <ClientOnly>
     <CustomCursor />
