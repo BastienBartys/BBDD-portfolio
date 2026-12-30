@@ -71,21 +71,22 @@ onMounted(() => {
 <template>
   <div
     ref="root"
-    class="flex flex-col gap-1"
+    class="flex flex-col gap-1.5"
     :class="isUser ? 'items-end' : 'items-start message-enter'"
   >
-    <p v-if="!isUser" class="label-sm text-black/50">
+    <p v-if="!isUser" class="msg-speaker">
       {{ CLONE_LABEL }}
     </p>
+    <p v-else class="sr-only">You</p>
 
     <p
       v-if="isUser"
-      class="body-sm max-w-[85%] px-4 py-2 rounded-full bg-black/10 italic text-black/50 whitespace-pre-wrap"
+      class="msg-user max-w-[85%] whitespace-pre-wrap"
     >
       {{ fullText }}
     </p>
 
-    <div v-else class="chat-markdown body-sm text-left text-black/75">
+    <div v-else class="chat-markdown msg-assistant text-left">
       <MDCRenderer v-if="markdown" :body="markdown.body" :data="markdown.data" />
       <p v-else class="whitespace-pre-wrap">{{ visibleText }}</p>
     </div>
@@ -93,6 +94,57 @@ onMounted(() => {
 </template>
 
 <style scoped>
+.msg-speaker {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cs-ink-3, rgba(0, 0, 0, 0.6));
+}
+
+.msg-user {
+  padding: 9px 14px;
+  border-radius: 16px 16px 4px 16px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--cs-ink, #141414);
+  background: #EEEDE7;
+  box-shadow: inset 0 0 0 0.5px var(--cs-line-strong, #D9D8D2);
+  overflow-wrap: anywhere;
+}
+
+.msg-assistant {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--cs-ink-2, rgba(0, 0, 0, 0.72));
+  overflow-wrap: anywhere;
+}
+
+.chat-markdown :deep(strong) {
+  font-weight: 600;
+  color: var(--cs-ink, #141414);
+}
+
+.chat-markdown :deep(a) {
+  color: var(--cs-green, #378137);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.chat-markdown :deep(ul) {
+  list-style: disc;
+  padding-left: 1.1em;
+}
+
+.chat-markdown :deep(ol) {
+  list-style: decimal;
+  padding-left: 1.3em;
+}
+
+.chat-markdown :deep(li)::marker {
+  color: rgba(55, 129, 55, 0.7);
+}
+
 .chat-markdown :deep(p),
 .chat-markdown :deep(ul),
 .chat-markdown :deep(ol),

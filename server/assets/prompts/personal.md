@@ -30,6 +30,17 @@
 
 ---
 
+## Q: What principles guide your work?
+
+> Four of them, and they're on the Principles tab of my portfolio too:
+>
+> 1. **Beauty comes from intention.** Nothing beautiful is there by accident.
+> 2. **Start small, but start.** A small step today beats a perfect plan tomorrow.
+> 3. **Never be cynical.** Don't be clever about why things fail. Be the one trying.
+> 4. **Justify the obvious.** If it's obvious, it should be easy to explain.
+
+---
+
 ## Q: What tools and methods do you use in your daily work?
 
 > Figma is my second brain. I also rely on Notion, a lot of sticky notes, and real life whiteboard is where I usually

@@ -165,14 +165,26 @@ const layerStyle = computed(() => {
 </script>
 
 <template>
-  <div ref="root" class="col-span-2 flex flex-col shadow-child h-full" :style="rootStyle">
+  <aside
+    ref="root"
+    aria-label="Project details and chat"
+    class="flex min-w-0 flex-col h-full"
+    :style="rootStyle"
+  >
     <div
       ref="layer"
-      class="flex flex-col grow"
-      :class="expanded ? 'chat-layer fixed inset-x-0 z-50 bg-bg overflow-hidden overscroll-none' : ''"
+      class="flex flex-col grow gap-4 sm:gap-6"
+      :class="expanded ? 'chat-layer fixed inset-x-0 z-50 overflow-hidden overscroll-none p-2 !gap-2' : ''"
       :style="layerStyle"
     >
       <slot />
     </div>
-  </div>
+  </aside>
 </template>
+
+<style scoped>
+/* Mobile focused mode: the cards float on the canvas instead of a flat gray sheet. */
+.chat-layer {
+  background: var(--cs-canvas, #F4F3EF);
+}
+</style>

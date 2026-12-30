@@ -49,6 +49,8 @@ onUnmounted(() => {
   window.removeEventListener('keydown', onKeydown)
 })
 
+const year = new Date().getFullYear()
+
 function scrollToTop(event: Event) {
   const target = event.currentTarget as HTMLElement | null
   const scrollContainer = target?.closest('[data-scroll-container="true"]') as HTMLElement | null
@@ -63,36 +65,61 @@ function scrollToTop(event: Event) {
 </script>
 
 <template>
-    <div class="grid grid-cols-8 h-auto w-full">
-        <!-- logo div -->
-      <div class="col-span-6 md:col-span-3">
-        <NuxtLink to="/" class="box-child-md flex justify-start items-center">
-          <img src="/icons/logo.svg" class="size-[24px] opacity-75 hover:opacity-100"/>
-          <p class="text-[18px] leading-[24px] text-black/75">BARTYS Bastien</p>
-          <p class="hidden md:block body-sm select-none text-black/25">|</p>
-          <p class="hidden md:block body-sm text-black/75">Product Owner</p>
-        </NuxtLink>
+  <!-- Figma footer frame: the section heading and "back to top" above a full-width
+       hairline, then the contact links and the company line. -->
+  <footer id="contact" aria-labelledby="contact-title" class="w-full">
+    <div class="paper-card-raised overflow-hidden">
+      <div class="flex flex-wrap items-start justify-between gap-6 p-6 sm:p-8">
+        <!-- Same type as <ItemSectionHeading>, without its outside-a-card padding. -->
+        <div class="flex flex-col gap-2">
+          <p class="flex items-center gap-2">
+            <span class="h-px w-6 bg-ink/45" aria-hidden="true" />
+            <span class="font-sans text-[12px] font-medium uppercase leading-none tracking-[0.08em] text-ink/45">Contact</span>
+          </p>
+          <h2 id="contact-title" class="text-balance font-serif text-[32px] font-normal leading-[1.25] text-ink">
+            Let’s Build Something that Matters.
+          </h2>
+        </div>
+        <button
+          id="back-to-top"
+          type="button"
+          class="btn btn-paper"
+          @click="scrollToTop"
+        >
+          back to top
+          <span class="keycap hidden md:inline-flex" aria-hidden="true">␣</span>
+        </button>
       </div>
 
-        <!-- to top div -->
-        <div class="col-span-2 flex items-center justify-center md:col-span-2">
-            <button
-              id="back-to-top"
-              type="button"
-              class="flex rounded-sm gap-1 p-2 bg-button shadow-button"
-              @click="scrollToTop"
-            >
-                <p class="label-sm text-black/75">back to top</p>
-                <p class="hidden md:block label-sm text-black/75" aria-hidden="true">␣</p>
-            </button>
-        </div>
-        <!-- contact div -->
-        <div class="col-span-8 row-start-1 flex items-center align-end justify-center p-4 gap-2 md:col-span-3 md:row-start-auto md:justify-end">
-            <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer" class="link-sm">e-mail</a>
-            <p class="label-sm select-none text-black/25">|</p>
-            <a href="https://linkedin.com/in/bb-dd" target="_blank" rel="noopener noreferrer" class="link-sm">linkedin</a>
-            <p class="label-sm select-none text-black/25">|</p>
-            <a href="/CV-BARTYS-BASTIEN-fr.pdf" download="CV-BARTYS-BASTIEN.pdf" class="link-sm">download my cv</a>
-        </div>
+      <div class="hairline-t flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <ul class="flex flex-wrap gap-2.5 sm:gap-4">
+          <li>
+            <a href="mailto:bastienbartys@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <img src="/icons/email.svg" alt="" width="16" height="16" class="size-4 invert" />
+              e-mail
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com/in/bb-dd" target="_blank" rel="noopener noreferrer" class="btn btn-paper">
+              <img src="/icons/linkedin.svg" alt="" width="16" height="16" class="size-4 opacity-70" />
+              linkedin
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/BastienBartys" target="_blank" rel="noopener noreferrer" class="btn btn-paper">
+              <img src="/icons/github.svg" alt="" width="16" height="16" class="size-4 opacity-70" />
+              github
+            </a>
+          </li>
+          <li>
+            <a href="/CV-BARTYS-BASTIEN-fr.pdf" download="CV-BARTYS-BASTIEN.pdf" class="btn btn-paper">
+              <img src="/icons/cv.svg" alt="" width="16" height="16" class="size-4 opacity-70" />
+              download my cv
+            </a>
+          </li>
+        </ul>
+        <p class="text-meta">SASU BB-DD (953-362-720) · © {{ year }}</p>
+      </div>
     </div>
+  </footer>
 </template>
