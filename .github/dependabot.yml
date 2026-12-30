@@ -11,8 +11,11 @@ updates:
       ai-sdk:
         patterns: ["ai", "@ai-sdk/*", "@openrouter/ai-sdk-provider"]
       # One PR per week for all other minor and patch updates, instead of one per package.
+      # The AI packages are excluded explicitly: group order alone let @ai-sdk/vue land here
+      # without ai, which installs two versions of ai (PRs #66 and #67).
       minor-and-patch:
         update-types: [minor, patch]
+        exclude-patterns: ["ai", "@ai-sdk/*", "@openrouter/ai-sdk-provider"]
 
   - package-ecosystem: github-actions
     directory: /
