@@ -13,7 +13,7 @@ export interface EntryProject {
   homeOrder: number;
   /** Pills on the homepage card (scope and tools). Defaults to the scopes, then the stack. */
   cardTags?: string[];
-  /** Side project shown in the "More Work" gray-card section instead of Selected Work. */
+  /** Side project: shown in Personal Work (Section-SideProjects.vue) instead of Selected Work. */
   isSideProject?: boolean;
   /** Case study video in public/, named after the page (/videos/<page>.mp4). */
   caseStudyVideo?: string;

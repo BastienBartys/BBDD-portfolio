@@ -24,21 +24,31 @@ const tags = computed(
 );
 
 // Under lg the pills sit on one line: when they don't fit, they run as a marquee (as
-// in the hero); when they fit, they stay still.
+// in the hero); when they fit, they stay still. The box around them is always there, so
+// it is what we watch: the static list is replaced by the marquee, and must come back
+// when the card gets wide enough again.
+const tagBox = ref<HTMLElement | null>(null);
 const tagList = ref<HTMLElement | null>(null);
 const marquee = ref(false);
+// Width the pills need on one line, measured while the static list is shown.
+let tagsWidth = 0;
 let resizeObserver: ResizeObserver | null = null;
 
 function measure() {
-  const list = tagList.value;
-  if (!list || marquee.value) return;
-  marquee.value = !window.matchMedia("(min-width: 1024px)").matches && list.scrollWidth > list.clientWidth + 1;
+  const box = tagBox.value;
+  if (!box) return;
+  if (window.matchMedia("(min-width: 1024px)").matches) {
+    marquee.value = false;
+    return;
+  }
+  if (tagList.value) tagsWidth = tagList.value.scrollWidth;
+  marquee.value = tagsWidth > box.clientWidth + 1;
 }
 
 onMounted(() => {
   measure();
   resizeObserver = new ResizeObserver(measure);
-  if (tagList.value) resizeObserver.observe(tagList.value);
+  if (tagBox.value) resizeObserver.observe(tagBox.value);
 });
 onUnmounted(() => resizeObserver?.disconnect());
 </script>
@@ -66,19 +76,21 @@ onUnmounted(() => resizeObserver?.disconnect());
           </h3>
           <p class="text-pretty font-sans text-[15px] leading-[1.5] tracking-[-0.01em] text-ink/72 lg:text-[16px]">{{ description }}</p>
 
-          <div v-if="marquee" class="hero-skills project-tags -mx-8">
-            <div class="hero-skills__track">
-              <ul class="hero-skills__group" aria-label="Scope and tools">
-                <li v-for="tag in tags" :key="tag" class="chip project-chip">{{ tag }}</li>
-              </ul>
-              <ul class="hero-skills__group" aria-hidden="true">
-                <li v-for="tag in tags" :key="tag" class="chip project-chip">{{ tag }}</li>
-              </ul>
+          <div ref="tagBox" class="min-w-0">
+            <div v-if="marquee" class="hero-skills project-tags -mx-8">
+              <div class="hero-skills__track">
+                <ul class="hero-skills__group" aria-label="Scope and tools">
+                  <li v-for="tag in tags" :key="tag" class="chip project-chip">{{ tag }}</li>
+                </ul>
+                <ul class="hero-skills__group" aria-hidden="true">
+                  <li v-for="tag in tags" :key="tag" class="chip project-chip">{{ tag }}</li>
+                </ul>
+              </div>
             </div>
+            <ul v-else ref="tagList" class="flex gap-4 overflow-hidden lg:flex-wrap" aria-label="Scope and tools">
+              <li v-for="tag in tags" :key="tag" class="chip project-chip shrink-0">{{ tag }}</li>
+            </ul>
           </div>
-          <ul v-else ref="tagList" class="flex gap-4 overflow-hidden lg:flex-wrap" aria-label="Scope and tools">
-            <li v-for="tag in tags" :key="tag" class="chip project-chip shrink-0">{{ tag }}</li>
-          </ul>
         </div>
 
         <div class="hidden justify-end lg:flex">

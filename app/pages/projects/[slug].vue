@@ -164,17 +164,18 @@ useSeoMeta({
   .cs-page {
     font-family: "Instrument Sans", sans-serif;
     color: var(--cs-ink);
-    --cs-canvas: #F4F3EF;
-    --cs-paper: #FCFCFB;
-    --cs-paper-2: #F8F8F5;
-    --cs-line: #E6E5E0;
-    --cs-line-strong: #D9D8D2;
-    --cs-ink: #141414;
+    /* The site tokens (main.css @theme), so the case study page matches the homepage. */
+    --cs-canvas: var(--color-canvas);
+    --cs-paper: var(--color-paper);
+    --cs-paper-2: var(--color-paper-2);
+    --cs-line: var(--color-hairline);
+    --cs-line-strong: var(--color-hairline-strong);
+    --cs-ink: var(--color-ink);
     --cs-ink-2: rgba(0, 0, 0, 0.72);
     /* 0.6 black on the paper stays above 4.5:1 for small secondary text. */
     --cs-ink-3: rgba(0, 0, 0, 0.6);
-    --cs-green: #378137;
-    --cs-green-soft: #E7EFE6;
+    --cs-green: var(--color-accent);
+    --cs-green-soft: var(--color-accent-soft);
     --cs-radius: 6px;
     --cs-shadow:
       0 0 0 0.5px var(--cs-line),

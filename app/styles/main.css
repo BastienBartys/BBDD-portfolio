@@ -960,13 +960,6 @@ html:has(.home-shell) {
   padding: 32px;
 }
 
-/** @deprecated used by Item-Grid only */
-.box-grid {
-  position: relative;
-  width: 100%;
-  box-shadow: inset 0 0 0 0.5px var(--color-hairline), 0 0 0 0.5px var(--color-hairline);
-}
-
 /** @deprecated use .card-hairline */
 .shadow-child {
   box-shadow: inset 0 0 0 0.5px var(--color-hairline), 0 0 0 0.5px var(--color-hairline);
