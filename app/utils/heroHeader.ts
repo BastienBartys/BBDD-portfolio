@@ -5,6 +5,6 @@
 
 /** What the hero's visibility says about the bar. */
 export function heroVisibility(isIntersecting: boolean, heroBottom: number): 'dock' | 'condense' | null {
-  if (isIntersecting) return 'dock';
-  return heroBottom <= 0 ? 'condense' : null;
+  if (isIntersecting) return 'dock'
+  return heroBottom <= 0 ? 'condense' : null
 }

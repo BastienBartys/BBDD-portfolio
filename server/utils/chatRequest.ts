@@ -1,7 +1,7 @@
 // Validation for the chat endpoints' request bodies (issue #9).
 // Pure functions, no Nitro auto-imports, so tests can import this file directly.
-import type { UIMessage } from "ai";
-import { z } from "zod";
+import type { UIMessage } from 'ai'
+import { z } from 'zod'
 
 export const CHAT_LIMITS = {
   /** Longest message a visitor can type (the chat box enforces the same limit). */
@@ -14,11 +14,11 @@ export const CHAT_LIMITS = {
   keepMessages: 20,
   /** ...as long as they fit in this many characters in total. */
   keepChars: 24000,
-} as const;
+} as const
 
-export const CHAT_LOCALES = ["en", "fr"] as const;
+export const CHAT_LOCALES = ['en', 'fr'] as const
 
-const partSchema = z.looseObject({ type: z.string().max(100) });
+const partSchema = z.looseObject({ type: z.string().max(100) })
 
 const bodySchema = z.object({
   messages: z
@@ -26,7 +26,7 @@ const bodySchema = z.object({
       z.object({
         id: z.string().max(200).optional(),
         // Only the visitor and the clone speak. A "system" turn is a forgery.
-        role: z.enum(["user", "assistant"]),
+        role: z.enum(['user', 'assistant']),
         parts: z.array(partSchema).max(100),
       }),
     )
@@ -34,15 +34,15 @@ const bodySchema = z.object({
     .max(CHAT_LIMITS.maxMessages),
   projectSlug: z.string().max(100).optional(),
   locale: z.enum(CHAT_LOCALES).optional(),
-});
+})
 
 export type ChatBody = {
-  messages: UIMessage[];
-  projectSlug?: string;
-  locale?: (typeof CHAT_LOCALES)[number];
-};
+  messages: UIMessage[]
+  projectSlug?: string
+  locale?: (typeof CHAT_LOCALES)[number]
+}
 
-export type ParseResult = { ok: true; body: ChatBody } | { ok: false; reason: string };
+export type ParseResult = { ok: true, body: ChatBody } | { ok: false, reason: string }
 
 /**
  * Checks a chat request body and rebuilds the conversation from its text only.
@@ -51,52 +51,52 @@ export type ParseResult = { ok: true; body: ChatBody } | { ok: false; reason: st
  */
 export function parseChatBody(
   raw: unknown,
-  options: { projectSlugs: readonly string[]; lastRole?: "user" | "assistant" },
+  options: { projectSlugs: readonly string[], lastRole?: 'user' | 'assistant' },
 ): ParseResult {
-  const parsed = bodySchema.safeParse(raw);
-  if (!parsed.success) return { ok: false, reason: "malformed body" };
-  const { projectSlug, locale } = parsed.data;
+  const parsed = bodySchema.safeParse(raw)
+  if (!parsed.success) return { ok: false, reason: 'malformed body' }
+  const { projectSlug, locale } = parsed.data
 
   if (projectSlug !== undefined && !options.projectSlugs.includes(projectSlug)) {
-    return { ok: false, reason: "unknown projectSlug" };
+    return { ok: false, reason: 'unknown projectSlug' }
   }
 
   // Keep only text: tool calls, files, reasoning and metadata never go back to the model.
-  const messages: UIMessage[] = [];
+  const messages: UIMessage[] = []
   for (const [index, message] of parsed.data.messages.entries()) {
-    const texts: string[] = [];
+    const texts: string[] = []
     for (const part of message.parts) {
-      if (part.type !== "text") continue;
-      if (typeof part.text !== "string") return { ok: false, reason: "text part without text" };
-      texts.push(part.text);
+      if (part.type !== 'text') continue
+      if (typeof part.text !== 'string') return { ok: false, reason: 'text part without text' }
+      texts.push(part.text)
     }
-    const text = texts.join("");
-    const max = message.role === "user" ? CHAT_LIMITS.userChars : CHAT_LIMITS.assistantChars;
-    if (text.length > max) return { ok: false, reason: `${message.role} message too long` };
-    if (!text.trim()) continue;
-    messages.push({ id: message.id ?? `m${index}`, role: message.role, parts: [{ type: "text", text }] });
+    const text = texts.join('')
+    const max = message.role === 'user' ? CHAT_LIMITS.userChars : CHAT_LIMITS.assistantChars
+    if (text.length > max) return { ok: false, reason: `${message.role} message too long` }
+    if (!text.trim()) continue
+    messages.push({ id: message.id ?? `m${index}`, role: message.role, parts: [{ type: 'text', text }] })
   }
 
-  if (messages.length === 0) return { ok: false, reason: "no text" };
+  if (messages.length === 0) return { ok: false, reason: 'no text' }
   if (options.lastRole && messages.at(-1)!.role !== options.lastRole) {
-    return { ok: false, reason: `last message must be from ${options.lastRole}` };
+    return { ok: false, reason: `last message must be from ${options.lastRole}` }
   }
 
-  return { ok: true, body: { messages: keepRecent(messages), projectSlug, locale } };
+  return { ok: true, body: { messages: keepRecent(messages), projectSlug, locale } }
 }
 
 /** The most recent messages that fit the limits. The model forgets the oldest turns of a long chat. */
 function keepRecent(messages: UIMessage[]): UIMessage[] {
-  const kept: UIMessage[] = [];
-  let chars = 0;
+  const kept: UIMessage[] = []
+  let chars = 0
   for (let i = messages.length - 1; i >= 0 && kept.length < CHAT_LIMITS.keepMessages; i--) {
-    const message = messages[i]!;
-    const length = message.parts.reduce((sum, part) => sum + (part.type === "text" ? part.text.length : 0), 0);
-    if (kept.length > 0 && chars + length > CHAT_LIMITS.keepChars) break;
-    chars += length;
-    kept.unshift(message);
+    const message = messages[i]!
+    const length = message.parts.reduce((sum, part) => sum + (part.type === 'text' ? part.text.length : 0), 0)
+    if (kept.length > 0 && chars + length > CHAT_LIMITS.keepChars) break
+    chars += length
+    kept.unshift(message)
   }
-  return kept;
+  return kept
 }
 
 /**
@@ -106,8 +106,8 @@ function keepRecent(messages: UIMessage[]): UIMessage[] {
  * fake their address by sending their own X-Forwarded-For.
  */
 export function clientIp(forwardedFor: string | undefined, socketAddress: string | undefined): string {
-  const entries = forwardedFor?.split(",").map((entry) => entry.trim()).filter(Boolean) ?? [];
-  return entries.at(-1) || socketAddress || "unknown";
+  const entries = forwardedFor?.split(',').map(entry => entry.trim()).filter(Boolean) ?? []
+  return entries.at(-1) || socketAddress || 'unknown'
 }
 
 /**
@@ -115,5 +115,5 @@ export function clientIp(forwardedFor: string | undefined, socketAddress: string
  * chat from their pages. (Scripts can skip the header: the rate limits cover those.)
  */
 export function isCrossSiteRequest(secFetchSite: string | undefined): boolean {
-  return secFetchSite === "cross-site";
+  return secFetchSite === 'cross-site'
 }

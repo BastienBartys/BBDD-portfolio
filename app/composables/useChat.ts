@@ -1,6 +1,6 @@
-import { nextTick, onMounted, reactive } from "vue";
-import { useChat as useAiChat } from "@ai-sdk/vue";
-import { DefaultChatTransport } from "ai";
+import { nextTick, onMounted, reactive } from 'vue'
+import { useChat as useAiChat } from '@ai-sdk/vue'
+import { DefaultChatTransport } from 'ai'
 
 export const useChat = (projectSlug?: string) => {
   // reactive() unwraps the composable's refs, so components read chat.messages and
@@ -8,35 +8,35 @@ export const useChat = (projectSlug?: string) => {
   const chat = reactive(
     useAiChat({
       transport: new DefaultChatTransport({
-        api: "/api/chat",
+        api: '/api/chat',
         body: projectSlug ? { projectSlug } : {},
       }),
     }),
-  );
+  )
 
-  const messageInput = ref("");
-  const messageTextarea = ref();
+  const messageInput = ref('')
+  const messageTextarea = ref()
 
   const submitMessage = (e: Event) => {
-    e.preventDefault();
+    e.preventDefault()
     if (messageInput.value.trim()) {
-      chat.sendMessage({ text: messageInput.value.trim() });
-      messageInput.value = "";
+      chat.sendMessage({ text: messageInput.value.trim() })
+      messageInput.value = ''
     }
-  };
+  }
 
   const adjustTextareaHeight = () => {
     nextTick(() => {
       if (messageTextarea.value) {
-        messageTextarea.value.style.height = "auto";
-        messageTextarea.value.style.height = messageTextarea.value.scrollHeight + "px";
+        messageTextarea.value.style.height = 'auto'
+        messageTextarea.value.style.height = messageTextarea.value.scrollHeight + 'px'
       }
-    });
-  };
+    })
+  }
 
-  onMounted(adjustTextareaHeight);
+  onMounted(adjustTextareaHeight)
 
-  watch(messageInput, adjustTextareaHeight);
+  watch(messageInput, adjustTextareaHeight)
 
   return {
     chat,
@@ -44,5 +44,5 @@ export const useChat = (projectSlug?: string) => {
     messageTextarea,
     submitMessage,
     adjustTextareaHeight,
-  };
-};
+  }
+}

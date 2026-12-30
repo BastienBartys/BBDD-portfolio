@@ -11,10 +11,10 @@ useHead({
     innerHTML: JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Person',
-      name: 'Bastien Bartys',
-      url: site.url,
-      image: `${site.url}/images/profile_pic.png`,
-      sameAs: ['https://www.linkedin.com/in/bb-dd', 'https://github.com/BastienBartys'],
+      'name': 'Bastien Bartys',
+      'url': site.url,
+      'image': `${site.url}/images/profile_pic.png`,
+      'sameAs': ['https://www.linkedin.com/in/bb-dd', 'https://github.com/BastienBartys'],
     }),
   }],
 })
@@ -32,14 +32,14 @@ onMounted(() => {
   ctx = gsap.context(() => {
     const below = gsap.utils
       .toArray<HTMLElement>('[data-reveal]')
-      .filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.92)
+      .filter(el => el.getBoundingClientRect().top > window.innerHeight * 0.92)
     if (!below.length) return
 
     gsap.set(below, { opacity: 0, y: 28 })
     ScrollTrigger.batch(below, {
       start: 'top 90%',
       once: true,
-      onEnter: (batch) =>
+      onEnter: batch =>
         gsap.to(batch, {
           opacity: 1,
           y: 0,

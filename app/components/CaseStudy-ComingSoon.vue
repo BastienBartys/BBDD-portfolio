@@ -1,14 +1,14 @@
 <!-- Placeholder for a case study whose write-up and media aren't ready yet (issue #18). -->
 <script setup lang="ts">
 defineProps<{
-  company: string;
-  imageSrc?: string;
-  imageAlt?: string;
-}>();
+  company: string
+  imageSrc?: string
+  imageAlt?: string
+}>()
 
 // The chat textfield lives in CaseStudy-Chat.vue. Focusing it also opens the mobile focused mode.
 function askClone() {
-  document.getElementById("case-study-chat-input")?.focus();
+  document.getElementById('case-study-chat-input')?.focus()
 }
 </script>
 

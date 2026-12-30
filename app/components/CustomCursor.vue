@@ -15,9 +15,9 @@ let onMove: ((e: MouseEvent) => void) | null = null
 let onLeave: (() => void) | null = null
 
 async function initCursor() {
-  const canUseCustomCursor =
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const canUseCustomCursor
+    = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   if (!canUseCustomCursor) return
 

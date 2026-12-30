@@ -1,34 +1,34 @@
 <script setup lang="ts">
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { getTextFromMessage } from "@nuxt/ui/utils/ai";
-import { useChat } from "~/composables/useChat";
-import { CHAT_MESSAGE_MAX_CHARS, chatErrorKind } from "~/utils/chatError";
-import { CLONE_LABEL } from "~/settings/copy";
+import { getTextFromMessage } from '@nuxt/ui/utils/ai'
+import { useChat } from '~/composables/useChat'
+import { CHAT_MESSAGE_MAX_CHARS, chatErrorKind } from '~/utils/chatError'
+import { CLONE_LABEL } from '~/settings/copy'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const props = withDefaults(defineProps<{
-  project: string;
-  projectSlug?: string;
-  suggestionsSlug?: string;
-  entryAnimate?: boolean;
-  entryDelay?: number;
-  scrollTrigger?: boolean;
+  project: string
+  projectSlug?: string
+  suggestionsSlug?: string
+  entryAnimate?: boolean
+  entryDelay?: number
+  scrollTrigger?: boolean
 }>(), {
   projectSlug: undefined,
   suggestionsSlug: undefined,
   entryAnimate: false,
   entryDelay: 0,
   scrollTrigger: false,
-});
+})
 
-const { chat, messageInput, messageTextarea } = useChat(props.projectSlug);
+const { chat, messageInput, messageTextarea } = useChat(props.projectSlug)
 
 const { suggestionList, isLoadingSuggestions, isBusy } = useChatSuggestions(chat, {
   suggestionsSlug: () => props.suggestionsSlug ?? props.projectSlug,
   projectSlug: () => props.projectSlug,
-});
+})
 
 const root = ref<HTMLElement | null>(null)
 const messagesScroll = ref<HTMLElement | null>(null)
@@ -38,11 +38,11 @@ let ctx: gsap.Context | null = null
 const lastMessage = computed(() => chat.messages.at(-1))
 const showLoadingBubble = computed(() => {
   if (!isBusy.value) return false
-  return !lastMessage.value || lastMessage.value.role === "user"
+  return !lastMessage.value || lastMessage.value.role === 'user'
 })
 
 const isStreamingAssistant = computed(() => {
-  return isBusy.value && lastMessage.value?.role === "assistant"
+  return isBusy.value && lastMessage.value?.role === 'assistant'
 })
 
 const showInlineSuggestions = computed(() => {
@@ -57,7 +57,7 @@ const hasSuggestionsBlock = computed(() => {
 
 // Mobile "focused" mode: while the textfield is active, the sidebar becomes a fixed layer over
 // the page and the message list becomes the only scrollable area.
-const MOBILE_QUERY = "(width < 48rem)" // below Tailwind `md`
+const MOBILE_QUERY = '(width < 48rem)' // below Tailwind `md`
 const layout = useCaseStudyChatLayout()
 const isInputFocused = ref(false)
 const isExpanded = computed(() => isInputFocused.value)
@@ -78,7 +78,7 @@ function onInputEscape() {
 // Header "Typing…" state and aria-busy on the log: a request is in flight or a reply is still being typed out.
 const isReplying = computed(() => {
   if (isBusy.value) return true
-  return chat.status !== "error" && lastMessage.value?.role === "assistant" && !typewriterComplete.value
+  return chat.status !== 'error' && lastMessage.value?.role === 'assistant' && !typewriterComplete.value
 })
 
 // The suggestions remount when they move between the scroll area and the footer.
@@ -119,7 +119,7 @@ function scrollToBottom(smooth = true) {
     if (!container) return
     container.scrollTo({
       top: container.scrollHeight,
-      behavior: smooth ? "smooth" : "auto",
+      behavior: smooth ? 'smooth' : 'auto',
     })
   })
 }
@@ -130,19 +130,19 @@ function onTypewriterComplete() {
 }
 
 const sendSuggestion = (text: string) => {
-  if (isBusy.value) return;
+  if (isBusy.value) return
   typewriterComplete.value = false
-  chat.sendMessage({ text });
+  chat.sendMessage({ text })
   scrollToBottom()
-};
+}
 
-const hasError = computed(() => chat.status === "error")
+const hasError = computed(() => chat.status === 'error')
 const errorText = computed(() => {
   switch (chatErrorKind(chat.error)) {
-    case "rate_limited":
+    case 'rate_limited':
       return "You've sent a lot of messages in a short time. Please wait a few minutes and try again."
-    case "daily_budget":
-      return "The clone has answered all the questions it can for today. Come back tomorrow!"
+    case 'daily_budget':
+      return 'The clone has answered all the questions it can for today. Come back tomorrow!'
     default:
       return "Sorry, I couldn't answer that. Please try again in a moment."
   }
@@ -150,32 +150,32 @@ const errorText = computed(() => {
 
 // Resends the last question (and drops a reply that broke off mid-stream).
 const retry = () => {
-  if (isBusy.value) return;
+  if (isBusy.value) return
   typewriterComplete.value = false
-  chat.regenerate();
+  chat.regenerate()
   scrollToBottom()
-};
+}
 
 watch(hasError, (value) => {
   if (value) scrollToBottom()
 })
 
 const sendMessage = (e?: Event) => {
-  e?.preventDefault();
-  if (!messageInput.value.trim() || isBusy.value) return;
+  e?.preventDefault()
+  if (!messageInput.value.trim() || isBusy.value) return
   typewriterComplete.value = false
-  chat.sendMessage({ text: messageInput.value.trim() });
-  messageInput.value = "";
+  chat.sendMessage({ text: messageInput.value.trim() })
+  messageInput.value = ''
   scrollToBottom()
-};
+}
 
 watch(
   () => lastMessage.value?.id,
   (id, previousId) => {
     if (!id || id === previousId) return
 
-    const message = chat.messages.find((item) => item.id === id)
-    if (message?.role === "assistant") {
+    const message = chat.messages.find(item => item.id === id)
+    if (message?.role === 'assistant') {
       typewriterComplete.value = false
     }
 
@@ -184,7 +184,7 @@ watch(
 )
 
 watch(
-  () => lastMessage.value ? getTextFromMessage(lastMessage.value) : "",
+  () => lastMessage.value ? getTextFromMessage(lastMessage.value) : '',
   () => {
     if (isStreamingAssistant.value) {
       scrollToBottom()
@@ -214,11 +214,13 @@ onMounted(async () => {
       delay: props.entryDelay,
       stagger: 0.08,
       ease: 'power2.out',
-      scrollTrigger: props.scrollTrigger ? {
-        trigger: root.value,
-        start: 'top 85%',
-        once: true,
-      } : undefined,
+      scrollTrigger: props.scrollTrigger
+        ? {
+            trigger: root.value,
+            start: 'top 85%',
+            once: true,
+          }
+        : undefined,
       onComplete: () => {
         entered.value = true
       },
@@ -347,7 +349,6 @@ onUnmounted(() => {
       class="shrink-0 flex flex-col gap-3 px-5 pt-3 pb-5 lg:px-6"
       :class="chat.messages.length ? 'chat-footer' : ''"
     >
-
       <CaseStudyChatSuggestions
         v-if="hasSuggestionsBlock && isExpanded"
         data-shared="suggestions"

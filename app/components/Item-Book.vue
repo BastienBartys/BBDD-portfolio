@@ -4,7 +4,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  bookImage: '/images/alt.jpg'
+  bookImage: '/images/alt.jpg',
 })
 </script>
 

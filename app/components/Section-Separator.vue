@@ -3,7 +3,7 @@
 <!-- A thin paper band with ruler ticks between hairlines. Case study pages pin it to the
      top and bottom of the content. It appears several times per page: no id. -->
 <template>
-    <div class="separator-band h-8 w-full" aria-hidden="true"></div>
+  <div class="separator-band h-8 w-full" aria-hidden="true"></div>
 </template>
 
 <style scoped>

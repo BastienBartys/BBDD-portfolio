@@ -1,71 +1,71 @@
 <script setup lang="ts">
-import gsap from "gsap";
-import type { UIMessage } from "ai";
-import type { MDCParserResult } from "@nuxtjs/mdc";
-import { parseMarkdown } from "@nuxtjs/mdc/runtime";
-import { getTextFromMessage } from "@nuxt/ui/utils/ai";
-import { CLONE_LABEL } from "~/settings/copy";
+import gsap from 'gsap'
+import type { UIMessage } from 'ai'
+import type { MDCParserResult } from '@nuxtjs/mdc'
+import { parseMarkdown } from '@nuxtjs/mdc/runtime'
+import { getTextFromMessage } from '@nuxt/ui/utils/ai'
+import { CLONE_LABEL } from '~/settings/copy'
 
 const props = defineProps<{
-  message: UIMessage;
-  animate?: boolean;
-  isStreaming?: boolean;
-}>();
+  message: UIMessage
+  animate?: boolean
+  isStreaming?: boolean
+}>()
 
 const emit = defineEmits<{
-  complete: [];
-}>();
+  complete: []
+}>()
 
-const isUser = computed(() => props.message.role === "user");
-const fullText = computed(() => getTextFromMessage(props.message));
+const isUser = computed(() => props.message.role === 'user')
+const fullText = computed(() => getTextFromMessage(props.message))
 const shouldAnimate = computed(
-  () => props.animate && props.message.role === "assistant",
-);
+  () => props.animate && props.message.role === 'assistant',
+)
 
 const { displayed, isComplete } = useTypewriter(fullText, {
   active: () => props.isStreaming ?? false,
-  mode: "word",
-});
+  mode: 'word',
+})
 
 watch([isComplete, () => props.isStreaming], ([complete, streaming]) => {
   if (complete && shouldAnimate.value && !streaming) {
-    emit("complete");
+    emit('complete')
   }
-});
+})
 
 const visibleText = computed(() =>
   shouldAnimate.value && !isComplete.value ? displayed.value : fullText.value,
-);
+)
 
 // The previous AST stays rendered until the next parse resolves, so the text never blanks out.
-const markdown = shallowRef<MDCParserResult | null>(null);
-let parseId = 0;
+const markdown = shallowRef<MDCParserResult | null>(null)
+let parseId = 0
 
 watch(
   visibleText,
   async (text) => {
-    if (isUser.value) return;
-    const id = ++parseId;
-    const result = await parseMarkdown(text);
-    if (id === parseId) markdown.value = result;
+    if (isUser.value) return
+    const id = ++parseId
+    const result = await parseMarkdown(text)
+    if (id === parseId) markdown.value = result
   },
   { immediate: true },
-);
+)
 
-const root = ref<HTMLElement | null>(null);
+const root = ref<HTMLElement | null>(null)
 
 onMounted(() => {
-  if (!isUser.value || !root.value) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!isUser.value || !root.value) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
   gsap.from(root.value, {
     y: 24,
     opacity: 0,
     duration: 0.45,
-    ease: "power3.out",
-    clearProps: "transform,opacity",
-  });
-});
+    ease: 'power3.out',
+    clearProps: 'transform,opacity',
+  })
+})
 </script>
 
 <template>

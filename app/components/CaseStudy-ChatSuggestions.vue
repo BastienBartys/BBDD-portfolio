@@ -1,28 +1,28 @@
 <script setup lang="ts">
-import gsap from "gsap";
+import gsap from 'gsap'
 
 const props = defineProps<{
-  suggestions: string[];
-  loading?: boolean;
-  disabled?: boolean;
-  skipEnter?: boolean;
-}>();
+  suggestions: string[]
+  loading?: boolean
+  disabled?: boolean
+  skipEnter?: boolean
+}>()
 
 const emit = defineEmits<{
-  select: [text: string];
-}>();
+  select: [text: string]
+}>()
 
-const root = ref<HTMLElement | null>(null);
-let animationCtx: gsap.Context | null = null;
+const root = ref<HTMLElement | null>(null)
+let animationCtx: gsap.Context | null = null
 
 function animateIn() {
-  if (!root.value || props.loading || props.skipEnter || !props.suggestions.length) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!root.value || props.loading || props.skipEnter || !props.suggestions.length) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-  animationCtx?.revert();
+  animationCtx?.revert()
 
-  const items = root.value.querySelectorAll<HTMLElement>(".suggestion-item");
-  if (!items.length) return;
+  const items = root.value.querySelectorAll<HTMLElement>('.suggestion-item')
+  if (!items.length) return
 
   animationCtx = gsap.context(() => {
     gsap.fromTo(
@@ -34,25 +34,25 @@ function animateIn() {
         x: 0,
         duration: 0.45,
         stagger: 0.1,
-        ease: "power2.out",
+        ease: 'power2.out',
       },
-    );
-  }, root.value);
+    )
+  }, root.value)
 }
 
 watch(
   () => [props.suggestions, props.loading] as const,
   ([suggestions, loading]) => {
     if (!loading && suggestions.length) {
-      nextTick(animateIn);
+      nextTick(animateIn)
     }
   },
-  { flush: "post", immediate: true },
-);
+  { flush: 'post', immediate: true },
+)
 
 onUnmounted(() => {
-  animationCtx?.revert();
-});
+  animationCtx?.revert()
+})
 </script>
 
 <template>
