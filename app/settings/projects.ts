@@ -177,7 +177,8 @@ export const projects: EntryProject[] = [
     description:
       "Nozaiko is a semi-automated workspace to simplify inventory tracking without the need for a spreadsheet.",
     ctaLabel: "Preview case study →",
-    ctaLink: "/projects/nozaiko",
+    // No page yet (issue #70): the card shows but isn't a link. Add back
+    // ctaLink and previewCaseStudyLink ("/projects/nozaiko") when the page is ready.
     imageSrc: "/images/projects/nozaiko/nozaiko-thumbnail.svg",
     imageAlt: "Nozaiko placeholder visual",
 
@@ -185,7 +186,6 @@ export const projects: EntryProject[] = [
       "Nozaiko is a multi-user inventory app for small teams: items, quantities, low-stock alerts and an activity trail, designed to work as well on a phone as on a laptop.",
       "I designed and built the first version end to end — data model, flows, interface and the installable PWA — as a solo side project.",
     ],
-    previewCaseStudyLink: "/projects/nozaiko",
     previewTeam: ["Solo project"],
     previewRole: ["Product designer", "Developer"],
     previewScope: ["Design and build a multi-user inventory app"],
@@ -202,7 +202,8 @@ export const projects: EntryProject[] = [
     description:
       "Nippit is a desktop music library that turns a\nfolder of downloads into a tidy archive: trim,\ntag, sort by tempo, and export playlists.",
     ctaLabel: "Preview case study →",
-    ctaLink: "/projects/nippit",
+    // No page yet (issue #70): the card shows but isn't a link. Add back
+    // ctaLink and previewCaseStudyLink ("/projects/nippit") when the page is ready.
     imageSrc: "/images/projects/nippit/nippit-thumbnail.svg",
     imageAlt: "Nippit placeholder visual",
 
@@ -210,7 +211,6 @@ export const projects: EntryProject[] = [
       "Nippit is a single-user desktop app for collecting music from YouTube, trimming intros and outros, fixing tags with AI help, measuring BPM and building tempo-ordered playlists.",
       "It is a personal tool built around a keyboard-heavy workflow: bulk downloads, a waveform trimmer, and plain JSON data that stays next to the music.",
     ],
-    previewCaseStudyLink: "/projects/nippit",
     previewTeam: ["Solo project"],
     previewRole: ["Product designer", "Developer"],
     previewScope: ["Design and build a personal music library tool"],
@@ -227,7 +227,8 @@ export const projects: EntryProject[] = [
     description:
       "Tree of Chess is an opening visual data analysis tool aiming at spotting strengths and weaknesses of high level players.",
     ctaLabel: "Preview case study →",
-    ctaLink: "/projects/tree-of-chess",
+    // No page yet (issue #70): the card shows but isn't a link. Add back
+    // ctaLink and previewCaseStudyLink ("/projects/tree-of-chess") when the page is ready.
     imageSrc: "/images/projects/tree-of-chess/tree-of-chess-thumbnail.svg",
     imageAlt: "Tree of Chess placeholder visual",
 
@@ -235,7 +236,6 @@ export const projects: EntryProject[] = [
       "Tree of Chess turns a collection of PGN games into an interactive 3D tree: each move is a node, each branch an opening, and every node carries the games and statistics behind it.",
       "Built as a prototype to explore how chess players read opening data — a three-dimensional graph, filters, and a dashboard for the selected move.",
     ],
-    previewCaseStudyLink: "/projects/tree-of-chess",
     previewTeam: ["Solo project"],
     previewRole: ["Product designer", "Developer"],
     previewScope: ["Design and build an opening-analysis prototype"],

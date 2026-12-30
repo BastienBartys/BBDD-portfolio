@@ -3,7 +3,8 @@ import { projects } from "../settings/projects";
 
 // Personal Work (Figma frames): the side projects as a row of cards in a tray that
 // scrolls sideways, the next card peeking at the edge. They are still real project
-// entries (case study page, AI-clone context, chat suggestions).
+// entries (AI-clone context, chat suggestions); their case study pages stay hidden
+// until they have real content (issue #70).
 const sideProjects = [...projects]
     .filter((project) => project.isSideProject)
     .sort((a, b) => a.homeOrder - b.homeOrder);
