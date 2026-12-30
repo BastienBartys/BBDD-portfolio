@@ -33,8 +33,8 @@ describe("SEO", () => {
   });
 
   it("has a site URL and a sitemap that robots.txt points to", () => {
-    expect(config).toMatch(/modules:\s*\[[^\]]*"@nuxtjs\/sitemap"/);
-    expect(config).toMatch(/url:\s*"https:\/\/bastienbartys\.com"/);
+    expect(config).toMatch(/modules:\s*\[[^\]]*["']@nuxtjs\/sitemap["']/);
+    expect(config).toMatch(/url:\s*["']https:\/\/bastienbartys\.com["']/);
     // Case study URLs come from projects.ts, so a new project is listed automatically.
     expect(config).toMatch(/urls:\s*projects/);
     // One locale, so one sitemap: /sitemap.xml, not a /sitemap_index.xml of per-locale sitemaps.

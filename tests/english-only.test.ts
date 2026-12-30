@@ -19,10 +19,12 @@ describe("English only (issue #22)", () => {
   });
 
   it("old /fr URLs redirect permanently to the same English page", () => {
-    expect(config).toMatch(/"\/fr":\s*\{\s*redirect:\s*\{\s*to:\s*"\/",\s*statusCode:\s*301\s*\}/);
-    expect(config).toMatch(/"\/fr\/\*\*":\s*\{\s*redirect:\s*\{\s*to:\s*"\/\*\*",\s*statusCode:\s*301\s*\}/);
+    // Quotes may be single or double (the formatter decides, issue #74).
+    expect(config).toMatch(/["']\/fr["']:\s*\{\s*redirect:\s*\{\s*to:\s*["']\/["'],\s*statusCode:\s*301\s*\}/);
+    expect(config).toMatch(/["']\/fr\/\*\*["']:\s*\{\s*redirect:\s*\{\s*to:\s*["']\/\*\*["'],\s*statusCode:\s*301\s*\}/);
     // Any other /fr rule would take precedence and send visitors somewhere else.
-    expect(config.match(/"\/fr[^"]*":/g)).toEqual(['"/fr":', '"/fr/**":']);
+    const frRules = config.match(/["']\/fr[^"']*["']:/g)?.map((rule) => rule.replace(/["':]/g, ""));
+    expect(frRules).toEqual(["/fr", "/fr/**"]);
   });
 
   it("the chat doesn't send the UI locale for follow-up suggestions", () => {

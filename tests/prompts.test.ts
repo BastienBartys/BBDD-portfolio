@@ -91,7 +91,7 @@ describe("current page", () => {
   it("names each project as the site does", () => {
     const block = builder.match(/PROJECT_NAMES[^{]*\{([^}]*)\}/)?.[1] ?? "";
     const names = Object.fromEntries(
-      [...block.matchAll(/["']?([\w-]+)["']?:\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]),
+      [...block.matchAll(/["']?([\w-]+)["']?:\s*["']([^"']+)["']/g)].map((m) => [m[1], m[2]]),
     );
     expect(names).toEqual(Object.fromEntries(projects.map((p) => [p.slug, p.company])));
   });

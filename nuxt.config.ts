@@ -89,6 +89,13 @@ export default defineNuxtConfig({
     // Keep console.error: chat failures are logged on the server.
     removeLoggers: false,
   },
+  // ESLint is also the formatter (issue #74): `pnpm lint:fix` formats, `pnpm lint` fails
+  // on unformatted code. The rules are @nuxt/eslint's stylistic defaults.
+  eslint: {
+    config: {
+      stylistic: true,
+    },
+  },
   fonts: {
     defaults: {
       weights: [400, 500, 700],

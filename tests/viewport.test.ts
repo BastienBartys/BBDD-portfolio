@@ -18,7 +18,12 @@ describe("viewport", () => {
 
   it("the inline script applies the same rule", () => {
     for (const [width, height, landscape] of [[360, 780, false], [390, 844, false], [768, 1024, false], [390, 844, true]] as const) {
-      const meta = { content: "", setAttribute(_: string, value: string) { this.content = value; } };
+      const meta = {
+        content: "",
+        setAttribute(_: string, value: string) {
+          this.content = value;
+        },
+      };
       const document = { querySelector: () => meta };
       const window = { matchMedia: () => ({ matches: landscape }), addEventListener: () => {} };
       const screen = { width, height };
