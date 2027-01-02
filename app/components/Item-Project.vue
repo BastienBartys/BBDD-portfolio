@@ -13,8 +13,6 @@ const props = defineProps<{
 }>()
 
 const ctaText = computed(() => props.project.ctaLabel.replace(/\s*→\s*$/, ''))
-// The description is written with hard line breaks for an older layout; let it flow.
-const description = computed(() => props.project.description.replace(/\s*\n\s*/g, ' '))
 const tags = computed(
   () =>
     props.project.cardTags ?? [
@@ -65,16 +63,10 @@ onUnmounted(() => resizeObserver?.disconnect())
         class="flex min-w-0 flex-col gap-4 p-8 lg:col-span-5 lg:justify-between lg:gap-8"
         :class="flipped ? 'lg:col-start-8' : 'lg:col-start-1'"
       >
-        <div class="flex items-start justify-between gap-4 font-sans text-label uppercase lg:min-h-11">
-          <p class="font-medium text-accent/75">{{ project.company }}</p>
-          <p class="tabular-nums text-ink/45">{{ project.date }}</p>
-        </div>
+        <ItemProjectMeta :project="project" class="lg:min-h-11" />
 
         <div class="flex flex-col gap-4">
-          <h3 class="text-balance font-serif text-title-lg font-normal text-ink lg:text-title-xl">
-            <NuxtLink :to="project.ctaLink" class="stretched-link">{{ project.title }}</NuxtLink>
-          </h3>
-          <p class="text-pretty font-sans text-copy text-ink/72 lg:text-copy-lg">{{ description }}</p>
+          <ItemProjectIntro :project="project" />
 
           <div ref="tagBox" class="min-w-0">
             <div v-if="marquee" class="hero-skills project-tags -mx-8">
