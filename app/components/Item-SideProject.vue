@@ -7,12 +7,9 @@ import type { EntryProject } from '../settings/projects'
 // With a page (`ctaLink`), the whole card is one link (the title's stretched link) and
 // the arrow is its visible cue. Without one (issue #70), the card is plain and a
 // "Coming soon" tag takes the arrow's place.
-const props = defineProps<{
+defineProps<{
   project: EntryProject
 }>()
-
-// The description is written with hard line breaks for an older layout; let it flow.
-const description = computed(() => props.project.description.replace(/\s*\n\s*/g, ' '))
 </script>
 
 <template>
@@ -21,17 +18,10 @@ const description = computed(() => props.project.description.replace(/\s*\n\s*/g
     :class="{ 'group paper-card-interactive': project.ctaLink }"
   >
     <div class="flex flex-col gap-4 border-b border-hairline-strong p-8">
-      <div class="flex items-start justify-between gap-4 font-sans text-[12px] uppercase leading-none tracking-[0.08em]">
-        <p class="font-medium text-accent/75">{{ project.company }}</p>
-        <p class="tabular-nums text-ink/45">{{ project.date }}</p>
-      </div>
+      <ItemProjectMeta :project="project" />
 
       <div class="flex flex-col gap-4">
-        <h3 class="text-balance font-serif text-[36px] font-normal leading-[1.25] text-ink lg:text-[40px]">
-          <NuxtLink v-if="project.ctaLink" :to="project.ctaLink" class="stretched-link" draggable="false">{{ project.title }}</NuxtLink>
-          <template v-else>{{ project.title }}</template>
-        </h3>
-        <p class="text-pretty font-sans text-[15px] leading-[1.5] tracking-[-0.01em] text-ink/72 lg:text-[16px]">{{ description }}</p>
+        <ItemProjectIntro :project="project" no-link-drag />
       </div>
     </div>
 

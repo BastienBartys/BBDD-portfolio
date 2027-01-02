@@ -8,6 +8,9 @@ const PORT = 3100
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
+  // Each homepage runs a WebGL gradient and loads large photos: more than two browsers
+  // at once time out on a laptop. Two is also what CI's runners use.
+  workers: 2,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',

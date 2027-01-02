@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import gsap from 'gsap'
 
-const LINK_SELECTOR = 'a, .link-sm, button, [role=button]'
+const LINK_SELECTOR = 'a, button, [role=button]'
 // Text fields keep the native caret (see main.css), so the dot hides over them.
 const TEXT_FIELD_SELECTOR = 'textarea, input'
 

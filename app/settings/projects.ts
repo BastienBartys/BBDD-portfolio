@@ -4,6 +4,7 @@ export interface EntryProject {
   company: string
   date: string
   scopes: string
+  /** One or two sentences on the project cards. No hard line breaks: the cards let it flow. */
   description: string
   ctaLabel: string
   ctaLink?: string
@@ -37,7 +38,7 @@ export const projects: EntryProject[] = [
     date: '2021–2024',
     scopes: 'Branding · Product Design',
     description:
-      'Holoffice is a virtual workspace that recreates\nthe social dynamics of a physical office for remote teams\nthrough shared digital spaces.',
+      'Holoffice is a virtual workspace that recreates the social dynamics of a physical office for remote teams through shared digital spaces.',
     ctaLabel: 'Read case study →',
     ctaLink: '/projects/holoffice',
     caseStudyVideo: '/videos/holoffice.mp4',
@@ -78,7 +79,7 @@ export const projects: EntryProject[] = [
     date: '2022–Present',
     scopes: 'Branding · E-Commerce',
     description:
-      'Debby Drago is an independent artist creating\nhandmade dragons, jewelry, and collectible pieces\nfor an international audience.',
+      'Debby Drago is an independent artist creating handmade dragons, jewelry, and collectible pieces for an international audience.',
     ctaLabel: 'Read case study →',
     ctaLink: '/projects/debbydrago',
     imageSrc: '/images/projects/debby/debby-thumbnail.png',
@@ -109,7 +110,7 @@ export const projects: EntryProject[] = [
     date: '2021–2023',
     scopes: 'Product Design',
     description:
-      'Sève is a SaaS platform that helps fashion stylists\nmanage the logistics behind their work,\nfrom garment loans to brand contacts and returns.',
+      'Sève is a SaaS platform that helps fashion stylists manage the logistics behind their work, from garment loans to brand contacts and returns.',
     ctaLabel: 'Read case study →',
     ctaLink: '/projects/seve',
     caseStudyVideo: '/videos/seve.mp4',
@@ -141,7 +142,7 @@ export const projects: EntryProject[] = [
     date: '2024–2025',
     scopes: 'Product Design · Business Management',
     description:
-      'ARMoni is a decision making platform that helps\nemergency dispatch operators take important decisions\nin critical situations by sharing key information in real-time.',
+      'ARMoni is a decision making platform that helps emergency dispatch operators take important decisions in critical situations by sharing key information in real-time.',
     ctaLabel: 'Read case study →',
     ctaLink: '/projects/armoni',
     imageSrc: '/images/projects/armoni/armoni-thumbnail.png',
@@ -200,7 +201,7 @@ export const projects: EntryProject[] = [
     date: '2026',
     scopes: 'Product Design · Development',
     description:
-      'Nippit is a desktop music library that turns a\nfolder of downloads into a tidy archive: trim,\ntag, sort by tempo, and export playlists.',
+      'Nippit is a desktop music library that turns a folder of downloads into a tidy archive: trim, tag, sort by tempo, and export playlists.',
     ctaLabel: 'Preview case study →',
     // No page yet (issue #70): the card shows but isn't a link. Add back
     // ctaLink and previewCaseStudyLink ("/projects/nippit") when the page is ready.

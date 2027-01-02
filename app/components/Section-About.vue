@@ -274,7 +274,7 @@ function ratingValue(rating: string) {
               >{{ principle.numeral }}</span>
               <div class="flex min-w-0 flex-col justify-center gap-1 p-5 sm:p-8">
                 <h3 class="text-pretty font-serif text-[26px] font-normal italic leading-[1.25] text-ink sm:text-[32px]">{{ principle.title }}</h3>
-                <p class="text-pretty font-sans text-[15px] leading-[1.5] tracking-[-0.01em] text-ink/72 sm:text-[16px]">{{ principle.line }}</p>
+                <p class="text-pretty font-sans text-copy text-ink/72 sm:text-copy-lg">{{ principle.line }}</p>
               </div>
             </li>
           </ol>

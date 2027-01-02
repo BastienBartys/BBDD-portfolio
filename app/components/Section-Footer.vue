@@ -74,9 +74,9 @@ function scrollToTop(event: Event) {
         <div class="flex flex-col gap-2">
           <p class="flex items-center gap-2">
             <span class="h-px w-6 bg-ink/45" aria-hidden="true" />
-            <span class="font-sans text-[12px] font-medium uppercase leading-none tracking-[0.08em] text-ink/45">Contact</span>
+            <span class="font-sans text-label font-medium uppercase text-ink/45">Contact</span>
           </p>
-          <h2 id="contact-title" class="text-balance font-serif text-[32px] font-normal leading-[1.25] text-ink">
+          <h2 id="contact-title" class="text-balance font-serif text-title font-normal text-ink">
             Let’s Build Something that Matters.
           </h2>
         </div>

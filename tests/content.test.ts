@@ -66,6 +66,12 @@ describe('projects (app/settings/projects.ts)', () => {
     expect(exists(`public${project.imageSrc}`), `public${project.imageSrc}`).toBe(true)
   })
 
+  // The cards render the description as one flowing paragraph (Item-ProjectIntro.vue).
+  it.each(projects.map(p => [p.slug, p] as const))('%s has a description without hard line breaks', (_slug, project) => {
+    expect(project.description).not.toMatch(/\n/)
+    expect(project.description.trim()).not.toBe('')
+  })
+
   it.each(projects.map(p => [p.slug] as const))('%s has starter chat suggestions', (slug) => {
     const items = chatSuggestions[slug] ?? []
     expect(items.length, `chatSuggestions["${slug}"] in app/settings/copy.ts`).toBeGreaterThan(0)
