@@ -56,7 +56,7 @@ onUnmounted(() => clearInterval(timer))
               </ul>
             </div>
           </div>
-          <p class="font-sans text-[16px] leading-[1.5] tracking-[-0.01em] text-ink/72 lg:max-w-[420px] lg:text-[20px] lg:leading-[30px] lg:tracking-[-0.012em] lg:text-ink/70">
+          <p class="font-sans text-copy-lg text-ink/72 lg:max-w-[420px] lg:text-[20px] lg:leading-[30px] lg:tracking-[-0.012em] lg:text-ink/70">
             I transform user needs into delivered products:<br class="hidden min-[440px]:inline">
             research, prioritization, specifications,<br class="hidden min-[440px]:inline">
             and prototypes.
@@ -74,7 +74,7 @@ onUnmounted(() => clearInterval(timer))
             <ItemPastPresentFuture />
           </div>
           <div class="flex flex-col gap-1 lg:gap-0">
-            <span class="font-sans text-[12px] font-medium uppercase leading-none tracking-[0.08em] text-ink/45 lg:text-[11px] lg:leading-4">Local time</span>
+            <span class="font-sans text-label font-medium uppercase text-ink/45 lg:text-[11px] lg:leading-4">Local time</span>
             <span class="font-sans text-[14px] font-medium leading-none tracking-[-0.01em] tabular-nums text-ink lg:text-[15px] lg:leading-[22px] lg:tracking-normal">
               <time>{{ localTime }}</time>
               <span class="font-normal text-ink/45"> · Paris</span>

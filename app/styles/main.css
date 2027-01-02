@@ -54,6 +54,24 @@
     0 36px 64px -28px rgb(22 22 20 / 0.26);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Type scale: text-label, text-title, ... set the size, line height and letter
+     spacing together. Add font-sans or font-serif, weight and colour as needed. */
+  --text-label: 12px; /* small uppercase labels: add `uppercase` */
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.08em;
+  --text-copy: 15px; /* body text */
+  --text-copy--line-height: 1.5;
+  --text-copy--letter-spacing: -0.01em;
+  --text-copy-lg: 16px;
+  --text-copy-lg--line-height: 1.5;
+  --text-copy-lg--letter-spacing: -0.01em;
+  --text-title: 32px; /* section titles */
+  --text-title--line-height: 1.25;
+  --text-title-lg: 36px; /* card titles */
+  --text-title-lg--line-height: 1.25;
+  --text-title-xl: 40px;
+  --text-title-xl--line-height: 1.25;
 }
 
 /* 2. Base elements -------------------------------------------------------- */

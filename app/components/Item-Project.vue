@@ -65,16 +65,16 @@ onUnmounted(() => resizeObserver?.disconnect())
         class="flex min-w-0 flex-col gap-4 p-8 lg:col-span-5 lg:justify-between lg:gap-8"
         :class="flipped ? 'lg:col-start-8' : 'lg:col-start-1'"
       >
-        <div class="flex items-start justify-between gap-4 font-sans text-[12px] uppercase leading-none tracking-[0.08em] lg:min-h-11">
+        <div class="flex items-start justify-between gap-4 font-sans text-label uppercase lg:min-h-11">
           <p class="font-medium text-accent/75">{{ project.company }}</p>
           <p class="tabular-nums text-ink/45">{{ project.date }}</p>
         </div>
 
         <div class="flex flex-col gap-4">
-          <h3 class="text-balance font-serif text-[36px] font-normal leading-[1.25] text-ink lg:text-[40px]">
+          <h3 class="text-balance font-serif text-title-lg font-normal text-ink lg:text-title-xl">
             <NuxtLink :to="project.ctaLink" class="stretched-link">{{ project.title }}</NuxtLink>
           </h3>
-          <p class="text-pretty font-sans text-[15px] leading-[1.5] tracking-[-0.01em] text-ink/72 lg:text-[16px]">{{ description }}</p>
+          <p class="text-pretty font-sans text-copy text-ink/72 lg:text-copy-lg">{{ description }}</p>
 
           <div ref="tagBox" class="min-w-0">
             <div v-if="marquee" class="hero-skills project-tags -mx-8">
